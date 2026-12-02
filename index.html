@@ -219,8 +219,11 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* grid: four project cards, two to a row (one on phones). Each card is a 16:10 image with a glass name chip on its
    lower left and room underneath for a one-line description, which rises in on hover / focus (always shown on
    touch screens, which cannot hover) */
-.xp-scroll { margin-top: 42px; overscroll-behavior: contain; }   /* clears the close button above the top-right card */
-.xp-cards { list-style: none; margin: 0; padding: 4px 2px 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(16px, 2.2vw, 28px); }
+.xp-scroll { margin-top: 0; overflow-y: auto; display: grid; align-content: center; scrollbar-width: none; }   /* all four cards fit (xpLayout); only a very short screen, like a phone on its side, scrolls */
+/* Interfaces has no × button: Escape or a click outside the panel closes it, and Back leaves a project */
+.popup[data-page="experience"] .popup__bar { display: none; }
+.popup[data-page="experience"] .proj-bar { padding-right: 0; }
+.xp-cards { list-style: none; margin: 0; padding: 4px 2px; display: grid; grid-template-columns: repeat(2, var(--card-w, minmax(0, 1fr))); justify-content: center; gap: var(--card-gap, 12px) clamp(12px, 2.2vw, 28px); }   /* --card-w from xpLayout: two rows fit the panel */
 .xp-card { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-glass); }
 .xp-card__img { position: relative; width: 100%; aspect-ratio: 16 / 10; box-shadow: var(--shadow-resting); transition: box-shadow 250ms var(--ease-hover), translate 250ms var(--ease-out); }
 .xp-card__chip {
@@ -267,7 +270,9 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 
 /* phones: one column; each image carries its own name, and the project figure sticks to the top as frost */
 @media (max-width: 720px) {
-  .xp-cards, .proj-grid { grid-template-columns: minmax(0, 1fr); }
+  .proj-grid { grid-template-columns: minmax(0, 1fr); }
+  .xp-card__chip { left: 6px; bottom: 6px; padding: 4px 8px; }
+  .xp-card__chip, .xp-card__chip small, .xp-card__desc { font-size: 12px; }
   .proj-main { padding-top: 24px; }
   .proj-figure {
     order: -1; z-index: 1; top: -4px; width: 100%; height: var(--fig-h, 200px); margin: 0; padding: 6px; box-sizing: border-box;
@@ -1199,6 +1204,7 @@ class SeasonsScene {
     const xp = pop.querySelector('[data-xp]'); if (!xp) return;
     this.xpRO = new ResizeObserver(() => this.xpLayout(xp)); this.xpRO.observe(xp);
     this.xpLayout(xp);
+    xp.querySelector('.xp-card')?.focus({ preventScroll: true });   // no × here: focus starts on the first project
   }
   // the case-study figure: 16:10 like the cards, up to 46% of the panel's width, centred in the page's height
   xpLayout(xp) {
@@ -1210,6 +1216,12 @@ class SeasonsScene {
     set('--proj-h', ph); set('--shot-w', sw); set('--shot-h', sh);
     set('--fig-top', narrow ? 0 : Math.max(0, (ph - sh) / 2));
     set('--fig-h', Math.min(ph * 0.36, w / 1.6 + 12));
+    // cards: two columns and two rows that fit the panel without scrolling; the width is the smaller of half the
+    // row and what the height allows once each card's room underneath (description) is set aside
+    const desc = Math.max(...[...xp.querySelectorAll('.xp-card__desc')].map(d => d.offsetHeight)) || 40;
+    const gapX = Math.min(28, Math.max(12, w * 0.022)), gapY = 12;
+    const byW = (w - 4 - gapX) / 2, byH = ((list.clientHeight - 8 - gapY) / 2 - 10 - desc) * 1.6;
+    set('--card-w', Math.max(80, Math.min(byW, byH)));
   }
   projSync(pv) {
     const sc = pv.querySelector('[data-proj-scroll]'); if (!sc) return;
