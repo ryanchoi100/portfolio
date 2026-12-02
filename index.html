@@ -219,13 +219,18 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* grid: four project cards, two to a row (one on phones). Each card is a 16:10 image with a glass name chip on its
    lower left and room underneath for a one-line description, which rises in on hover / focus (always shown on
    touch screens, which cannot hover) */
-.xp-scroll { margin-top: 0; overflow-y: auto; display: grid; align-content: center; scrollbar-width: none; }   /* all four cards fit (xpLayout); only a very short screen, like a phone on its side, scrolls */
+.xp-scroll { flex: 1; min-height: 0; margin: 0; padding: 0; overflow: visible; }   /* visible: a lifted card and its shadow are never clipped */
 /* Interfaces has no × button: Escape or a click outside the panel closes it, and Back leaves a project */
 .popup[data-page="experience"] .popup__bar { display: none; }
 .popup[data-page="experience"] .proj-bar { padding-right: 0; }
-.xp-cards { list-style: none; margin: 0; padding: 4px 2px; display: grid; grid-template-columns: repeat(2, var(--card-w, minmax(0, 1fr))); justify-content: center; gap: var(--card-gap, 12px) clamp(12px, 2.2vw, 28px); }   /* --card-w from xpLayout: two rows fit the panel */
-.xp-card { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-glass); }
-.xp-card__img { position: relative; width: 100%; aspect-ratio: 16 / 10; box-shadow: var(--shadow-resting); transition: box-shadow 250ms var(--ease-hover), translate 250ms var(--ease-out); }
+/* the four projects fill the panel's content box as a 2 × 2 grid; the gap between them equals the panel's padding,
+   so every project has the same margin all round (to the panel edge and to its neighbours) on every screen. The
+   image takes whatever height is left above its description, so card proportions adapt to the screen. */
+.xp-cards { list-style: none; margin: 0; padding: 0; height: 100%; box-sizing: border-box; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--panel-pad); }
+.xp-cards > li { display: flex; min-height: 0; }
+.xp-card { display: flex; flex-direction: column; gap: 10px; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-glass); }
+.xp-card__img { position: relative; width: 100%; flex: 1; min-height: 0; box-shadow: var(--shadow-resting); transition: box-shadow 250ms var(--ease-hover), translate 250ms var(--ease-out); }
 .xp-card__chip {
   position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px;
   font-size: 13px; line-height: 1.2; text-transform: none; letter-spacing: 0; border-radius: var(--radius-glass);
@@ -273,6 +278,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
   .proj-grid { grid-template-columns: minmax(0, 1fr); }
   .xp-card__chip { left: 6px; bottom: 6px; padding: 4px 8px; }
   .xp-card__chip, .xp-card__chip small, .xp-card__desc { font-size: 12px; }
+  .xp-card__desc { min-height: 4.35em; padding: 0 2px; }   /* three short lines fit under a phone-sized card */
   .proj-main { padding-top: 24px; }
   .proj-figure {
     order: -1; z-index: 1; top: -4px; width: 100%; height: var(--fig-h, 200px); margin: 0; padding: 6px; box-sizing: border-box;
@@ -1216,12 +1222,6 @@ class SeasonsScene {
     set('--proj-h', ph); set('--shot-w', sw); set('--shot-h', sh);
     set('--fig-top', narrow ? 0 : Math.max(0, (ph - sh) / 2));
     set('--fig-h', Math.min(ph * 0.36, w / 1.6 + 12));
-    // cards: two columns and two rows that fit the panel without scrolling; the width is the smaller of half the
-    // row and what the height allows once each card's room underneath (description) is set aside
-    const desc = Math.max(...[...xp.querySelectorAll('.xp-card__desc')].map(d => d.offsetHeight)) || 40;
-    const gapX = Math.min(28, Math.max(12, w * 0.022)), gapY = 12;
-    const byW = (w - 4 - gapX) / 2, byH = ((list.clientHeight - 8 - gapY) / 2 - 10 - desc) * 1.6;
-    set('--card-w', Math.max(80, Math.min(byW, byH)));
   }
   projSync(pv) {
     const sc = pv.querySelector('[data-proj-scroll]'); if (!sc) return;
