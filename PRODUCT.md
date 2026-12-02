@@ -38,7 +38,7 @@ Professional positioning comes from the resume: UI/UX, brand and motion design a
 - The Resume pop-up shows the PDF page itself (a subtle fade and zoom in), sized to fit a desktop screen without scrolling, with Open PDF and Download.
 - Deploy: GitHub Pages from `main`; a custom domain is planned for later.
 - Undecided:
-  - the remaining case studies: BCAN has a full draft written from the owner's own text; Blue Hill Observatory, Sagetopia (motion and web, 2026), Sagetopia (brand identity, 2025) and IT Concepts have short pages built only from the resume, marked "Full case study in progress". Rainfall and Recreon were removed to match the November 2026 resume (they remain in git history)
+  - the remaining case studies: Interfaces shows four projects, BHO (Blue Hill Observatory), BCAN, Contice and Amealgo. BCAN has a full draft written from the owner's own text and Blue Hill a short page from the resume; Contice and Amealgo are labelled placeholders (names only) until the owner supplies their details. Sagetopia and IT Concepts were removed from Interfaces at the owner's request (they remain on the resume and in About Me)
   - whether a Contact page or mailbox is added later (explicitly not now)
 
 ## Brand Commitments

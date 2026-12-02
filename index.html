@@ -200,10 +200,10 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .paper__shadow { position: absolute; inset: 0; border-radius: var(--radius-paper); box-shadow: 0 18px 48px rgba(20, 28, 38, 0.28), 0 3px 10px rgba(20, 28, 38, 0.16); }
 .paper__flat { position: absolute; inset: 0; border-radius: var(--radius-paper); background: var(--paper) url("resume/resume-page-2026-11.webp") 0 0 / 100% 100% no-repeat; }
 /* ======================================================================
-   EXPERIENCE — two views stacked in one grid cell of the panel. Sizes come from JS (xpLayout):
-   --list-h / --proj-h = the two scrollers' heights, --shot-w / --shot-h = one image size shared by the
-   list and the project figure (so the image keeps its size through the morph), --row-h = name row,
-   --fig-top = where the sticky project figure rests.
+   INTERFACES (the "experience" page) — two views stacked in one grid cell of the panel: the project grid and
+   one case-study page. Sizes come from JS (xpLayout): --proj-h = the page scroller's height, --shot-w /
+   --shot-h = the case-study figure (16:10, like the cards, so a card morphs into it without distortion),
+   --fig-top = where the sticky figure rests.
    ====================================================================== */
 .xp { --xp-gap: clamp(20px, 3vw, 48px); flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .xp-view { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -216,52 +216,28 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* list: names (left) travel with the images (right); the centred image's name is lit */
-.popup[data-page="experience"] .popup__panel { overflow: hidden; }   /* the list bleeds to the panel's edges; clip it to the rounded glass */
-.xp-view[data-xp-view="list"] { margin-block: calc(-1 * var(--panel-pad)); }
-.xp-scroll { margin-top: 0; scroll-snap-type: y proximity; scrollbar-width: none; overscroll-behavior: contain; }
-/* images appear out of the glass instead of being cut by its edges. The fade sits on the list view, not on the
-   scroller itself, so the browser can keep scrolling on the compositor (a mask reads only alpha). */
-.xp-view[data-xp-view="list"] {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--lake-ink) 14%, var(--lake-ink) 86%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, var(--lake-ink) 14%, var(--lake-ink) 86%, transparent);
+/* grid: four project cards, two to a row (one on phones). Each card is a 16:10 image with a glass name chip on its
+   lower left and room underneath for a one-line description, which rises in on hover / focus (always shown on
+   touch screens, which cannot hover) */
+.xp-scroll { margin-top: 42px; overscroll-behavior: contain; }   /* clears the close button above the top-right card */
+.xp-cards { list-style: none; margin: 0; padding: 4px 2px 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(16px, 2.2vw, 28px); }
+.xp-card { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-glass); }
+.xp-card__img { position: relative; width: 100%; aspect-ratio: 16 / 10; box-shadow: var(--shadow-resting); transition: box-shadow 250ms var(--ease-hover), translate 250ms var(--ease-out); }
+.xp-card__chip {
+  position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px;
+  font-size: 13px; line-height: 1.2; text-transform: none; letter-spacing: 0; border-radius: var(--radius-glass);
 }
-.xp-scroll::-webkit-scrollbar { display: none; }
-.xp-grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--shot-w, 40%); gap: var(--xp-gap); }
-/* the names take the middle three quarters of the height and fade out at both ends */
-.xp-names-wrap {
-  position: sticky; top: calc(var(--list-h, 0px) * 0.125); align-self: start; margin-top: calc(var(--list-h, 0px) * 0.125);
-  height: calc(var(--list-h, 100%) * 0.75); overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--lake-ink) 22%, var(--lake-ink) 78%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, var(--lake-ink) 22%, var(--lake-ink) 78%, transparent);
+.xp-card__chip [data-xp-title] { font-weight: 600; color: var(--lake-ink); transform-origin: 0 0; }
+.xp-card__chip small { font-size: 13px; color: var(--lake-ink-muted); font-variant-numeric: tabular-nums; }
+.xp-card__desc {
+  min-height: 2.9em; margin: 0; padding: 0 4px; font-size: 13px; line-height: 1.45; color: var(--lake-ink-muted); text-wrap: pretty;
+  opacity: 0; translate: 0 -4px; transition: opacity 260ms var(--ease-out), translate 260ms var(--ease-out);
 }
-.xp-names { list-style: none; margin: 0; padding: 0 0 0 4px; }
-.xp-names li { height: var(--row-h, 64px); }
-.xp-name, .xp-cap {
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px;
-  box-sizing: border-box; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--radius-thumb);
-  background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
-}
-/* name and meta on one baseline, centred in the row; the meta gives way (ellipsis) when space runs out */
-.xp-name { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; align-content: center; column-gap: 28px; opacity: max(var(--o, 1), var(--hov, 0)); }
-.xp-name__title {
-  display: block; max-width: 100%; font-size: clamp(20px, 1.9vw, 26px); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform-origin: 0 0;
-}
-.xp-name__meta {
-  display: block; max-width: 100%; font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--lake-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: var(--m, 1);
-}
-.xp-name:focus-visible { --hov: 1; }
-.xp-shots { display: flex; flex-direction: column; gap: var(--xp-gap); padding-block: calc((var(--list-h, 0px) - var(--shot-h, 0px)) / 2); }
-.xp-shot {
-  width: var(--shot-w); height: var(--shot-h); scroll-snap-align: center; cursor: pointer;
-  scale: var(--s, 1);   /* set per frame by xpSync: images away from the middle sit slightly smaller */
-  transition: translate 250ms var(--ease-out), box-shadow 250ms var(--ease-hover);
-}
-.xp-cap { display: none; }
+.xp-card:focus-visible { outline: none; }
+.xp-card:focus-visible .xp-card__img { outline: 2px solid var(--lake-ink); outline-offset: 2px; }
+.xp-card:focus-visible .xp-card__desc { opacity: 1; translate: none; }
+@media (hover: none) { .xp-card__desc { opacity: 1; translate: none; } }
 
-/* project: back bar, then a scroller with the story (left) and the sticky figure (right) */
 .proj-bar { display: flex; align-items: center; gap: 14px; min-height: 44px; padding-right: 52px; }
 .proj-back {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px;
@@ -291,12 +267,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 
 /* phones: one column; each image carries its own name, and the project figure sticks to the top as frost */
 @media (max-width: 720px) {
-  .xp-grid, .proj-grid { grid-template-columns: minmax(0, 1fr); }
-  .xp-names-wrap { display: none; }
-  .xp-scroll { scroll-snap-type: none; }
-  .xp-shots { padding-block: 0 8px; gap: 28px; }
-  .xp-shot { width: 100%; }
-  .xp-cap { display: flex; height: auto; min-height: 44px; padding-top: 12px; }
+  .xp-cards, .proj-grid { grid-template-columns: minmax(0, 1fr); }
   .proj-main { padding-top: 24px; }
   .proj-figure {
     order: -1; z-index: 1; top: -4px; width: 100%; height: var(--fig-h, 200px); margin: 0; padding: 6px; box-sizing: border-box;
@@ -397,8 +368,8 @@ button, input, select, textarea { font-family: inherit; }
   .pop-row:hover { background: color-mix(in srgb, var(--frost) 65%, transparent); }   /* static rows: a faint frost tint only */
   a.pop-row:hover { background: var(--frost-dense); border-color: var(--frost-edge); box-shadow: var(--shadow-lamplit); }
   a.pop-row:hover .pop-row__go { transform: translateX(3px); }
-  .xp-name:hover { --hov: 1; }
-  .xp-shot:hover { translate: 0 -3px; box-shadow: var(--shadow-lifted); }
+  .xp-card:hover .xp-card__img { translate: 0 -3px; box-shadow: var(--shadow-lifted); }
+  .xp-card:hover .xp-card__desc { opacity: 1; translate: none; }
   .proj-back:hover { background: var(--frost-lit); box-shadow: var(--shadow-lamplit); }
   .proj-back:hover > span { transform: translateX(-3px); }
 }
@@ -413,8 +384,9 @@ button, input, select, textarea { font-family: inherit; }
   .pop-row__go, .popup__close, .pop-button { transition-property: box-shadow, background-color; }
   .pop-row:hover .pop-row__go { transform: none; }
   .popup__close:active, .pop-button:active { transform: none; }
-  .xp-shot, .proj-back > span { transition-property: box-shadow; }
-  .xp-shot:hover { translate: none; }
+  .xp-card__img, .proj-back > span { transition-property: box-shadow; }
+  .xp-card__desc { translate: none; transition-property: opacity; }
+  .xp-card:hover .xp-card__img { translate: none; }
   .proj-back:hover > span, .proj-back:active { transform: none; }
   .proj-figure > .shot { transform: none; transition: opacity 150ms ease; }
 }
@@ -646,37 +618,35 @@ button, input, select, textarea { font-family: inherit; }
   </template>
 
   <!-- Interfaces (internally the "experience" page) — opened from the boat (the snowman in winter); content from resume/RyanChoi_DesignResume.pdf.
-       Two stacked views share the panel: the list (names on the left travel with the images on the right) and one
-       project page at a time, cloned from <template data-project="id">. openProject() / closeProject() morph
-       between them (the name becomes the title, the image keeps its place on the right).
-       The list runs from the panel's top edge to its bottom edge and loops: xpInit clones the items (and names)
-       once above and once below the originals, and the scroll wraps by one set, so it never ends.
-       IMAGES: every .shot is a labelled placeholder. To use a real image, put it inside the .shot:
-       <div class="shot"><img src="projects/bcan/cover.webp" alt="…"></div>. The list image and a project's
-       first figure image should be the same picture so the morph is seamless. -->
+       Two stacked views share the panel: a grid of four project cards and one project page at a time, cloned from
+       <template data-project="id">. openProject() / closeProject() morph between them (the card's image becomes
+       the page's figure and its name the page title). Each card's description appears on hover.
+       IMAGES: every .shot is a labelled placeholder. To use a real image, put an <img> inside the .shot (it
+       covers it), e.g. <img src="projects/bcan/cover.webp" alt="…">. A card's image and its page's first figure
+       image should be the same picture so the morph is seamless. -->
   <template data-popup-page="experience">
     <div class="xp" data-xp data-view="list">
       <div class="xp-view" data-xp-view="list">
         <h2 id="popup-title" class="sr-only">Interfaces</h2>
         <div class="pop-scroll xp-scroll" data-xp-scroll data-reveal>
-          <div class="xp-grid">
-            <div class="xp-names-wrap">
-              <ol class="xp-names" data-xp-names>
-                <li><button class="xp-name" type="button" data-open-project="bluehill"><span class="xp-name__title" data-xp-title>Blue Hill · Weather Records</span><span class="xp-name__meta">UX · Accessibility · 2026</span></button></li>
-                <li><button class="xp-name" type="button" data-open-project="sagetopia-motion"><span class="xp-name__title" data-xp-title>Sagetopia · Motion &amp; Web</span><span class="xp-name__meta">Motion · Web · 2026</span></button></li>
-                <li><button class="xp-name" type="button" data-open-project="bcan"><span class="xp-name__title" data-xp-title>BCAN · Grant Tracker</span><span class="xp-name__meta">UX · Accessibility · 2026</span></button></li>
-                <li><button class="xp-name" type="button" data-open-project="sagetopia"><span class="xp-name__title" data-xp-title>Sagetopia · Brand Identity</span><span class="xp-name__meta">Brand · Logos · 2025</span></button></li>
-                <li><button class="xp-name" type="button" data-open-project="itconcepts"><span class="xp-name__title" data-xp-title>IT Concepts · UI/UX</span><span class="xp-name__meta">UI/UX · Testing · 2024</span></button></li>
-              </ol>
-            </div>
-            <div class="xp-shots">
-              <div class="xp-item"><div class="shot xp-shot" data-open-project="bluehill" data-xp-shot style="--tint:rgba(124,146,150,0.42)">Image coming · Blue Hill weather records</div><button class="xp-cap" type="button" data-open-project="bluehill"><span class="xp-name__title" data-xp-title>Blue Hill · Weather Records</span><span class="xp-name__meta">Design lead · 2026</span></button></div>
-              <div class="xp-item"><div class="shot xp-shot" data-open-project="sagetopia-motion" data-xp-shot style="--tint:rgba(168,88,52,0.42)">Image coming · Sagetopia logo animations</div><button class="xp-cap" type="button" data-open-project="sagetopia-motion"><span class="xp-name__title" data-xp-title>Sagetopia · Motion &amp; Web</span><span class="xp-name__meta">UI &amp; motion associate · 2026</span></button></div>
-              <div class="xp-item"><div class="shot xp-shot" data-open-project="bcan" data-xp-shot style="--tint:rgba(158,182,160,0.42)">Image coming · BCAN grant tracker</div><button class="xp-cap" type="button" data-open-project="bcan"><span class="xp-name__title" data-xp-title>BCAN · Grant Tracker</span><span class="xp-name__meta">Design lead · 2026</span></button></div>
-              <div class="xp-item"><div class="shot xp-shot" data-open-project="sagetopia" data-xp-shot style="--tint:rgba(64,78,112,0.42)">Image coming · Sagetopia identities</div><button class="xp-cap" type="button" data-open-project="sagetopia"><span class="xp-name__title" data-xp-title>Sagetopia · Brand Identity</span><span class="xp-name__meta">Design intern · 2025</span></button></div>
-              <div class="xp-item"><div class="shot xp-shot" data-open-project="itconcepts" data-xp-shot style="--tint:rgba(236,196,128,0.42)">Image coming · IT Concepts interfaces</div><button class="xp-cap" type="button" data-open-project="itconcepts"><span class="xp-name__title" data-xp-title>IT Concepts · UI/UX</span><span class="xp-name__meta">UI/UX designer intern · 2024</span></button></div>
-            </div>
-          </div>
+          <ul class="xp-cards">
+            <li><button class="xp-card" type="button" data-open-project="bluehill">
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(124,146,150,0.42)">Image coming · Blue Hill Observatory<span class="xp-card__chip glass"><span data-xp-title>BHO</span><small aria-hidden="true">·</small><small>2026</small></span></span>
+              <span class="xp-card__desc">An accessible home for 141 years of Boston weather records.</span>
+            </button></li>
+            <li><button class="xp-card" type="button" data-open-project="bcan">
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)">Image coming · BCAN grant tracker<span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>2026</small></span></span>
+              <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for an elderly audience.</span>
+            </button></li>
+            <li><button class="xp-card" type="button" data-open-project="contice">
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(236,196,128,0.42)">Image coming · Contice<span class="xp-card__chip glass"><span data-xp-title>Contice</span></span></span>
+              <span class="xp-card__desc">Case study coming soon. Placeholder until the details are added.</span>
+            </button></li>
+            <li><button class="xp-card" type="button" data-open-project="amealgo">
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(208,128,96,0.42)">Image coming · Amealgo<span class="xp-card__chip glass"><span data-xp-title>Amealgo</span></span></span>
+              <span class="xp-card__desc">Case study coming soon. Placeholder until the details are added.</span>
+            </button></li>
+          </ul>
         </div>
       </div>
       <div class="xp-view xp-view--project" data-xp-view="project" inert></div>
@@ -725,47 +695,6 @@ button, input, select, textarea { font-family: inherit; }
           <div class="shot" style="--tint:rgba(124,146,150,0.42)">Image coming · Blue Hill weather records</div>
           <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · Site map and wireframes</div>
           <div class="shot" style="--tint:rgba(158,182,160,0.42)">Image coming · Hi-fi prototypes</div>
-        </figure>
-      </div>
-    </div>
-  </template>
-
-  <template data-project="sagetopia-motion">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
-    <div class="pop-scroll proj-scroll" data-proj-scroll>
-      <div class="proj-grid">
-        <div class="proj-main">
-          <header class="proj-head">
-            <p class="proj-kicker" data-proj-in>Role · Summer–Fall 2026</p>
-            <h2 class="proj-title" id="project-title" data-proj-title>Sagetopia · Motion &amp; Web</h2>
-            <p class="proj-lede" data-proj-in>Back at Sagetopia as a <span class="hl">UI and motion design associate</span>: <span class="hl">logo animations</span>, web pages and print. Full case study in progress.</p>
-            <dl class="proj-meta" data-proj-in>
-              <div><dt>Role</dt><dd>UI and motion design associate</dd></div>
-              <div><dt>Where</dt><dd>Leesburg, VA</dd></div>
-              <div><dt>When</dt><dd>Jun – Nov 2026</dd></div>
-              <div><dt>Tools</dt><dd>After Effects, Webflow, Wix, Squarespace, Photoshop, Illustrator</dd></div>
-            </dl>
-          </header>
-          <section class="proj-sec" data-shot="0" data-proj-in>
-            <p class="proj-kicker">Motion</p>
-            <h3 class="proj-h">Logos that move.</h3>
-            <p>I animated logos and vector backgrounds in After Effects for clients.</p>
-          </section>
-          <section class="proj-sec" data-shot="1">
-            <p class="proj-kicker">Web</p>
-            <h3 class="proj-h">Pages built with a team of six.</h3>
-            <p>I collaborated with a team of six designers to design engaging, interactive web pages using Webflow, Wix and Squarespace.</p>
-          </section>
-          <section class="proj-sec" data-shot="2">
-            <p class="proj-kicker">Print</p>
-            <h3 class="proj-h">Small things, made with care.</h3>
-            <p>I created graphic designs like bookmarks and holiday cards using Photoshop and Illustrator.</p>
-          </section>
-        </div>
-        <figure class="proj-figure" data-proj-figure>
-          <div class="shot" style="--tint:rgba(168,88,52,0.42)">Image coming · Sagetopia logo animations</div>
-          <div class="shot" style="--tint:rgba(208,128,96,0.42)">Image coming · Client web pages</div>
-          <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · Bookmarks and holiday cards</div>
         </figure>
       </div>
     </div>
@@ -853,83 +782,47 @@ button, input, select, textarea { font-family: inherit; }
     </div>
   </template>
 
-  <template data-project="sagetopia">
+  <template data-project="contice">
     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll>
       <div class="proj-grid">
         <div class="proj-main">
           <header class="proj-head">
-            <p class="proj-kicker" data-proj-in>Internship · Summer 2025</p>
-            <h2 class="proj-title" id="project-title" data-proj-title>Sagetopia · Brand Identity</h2>
-            <p class="proj-lede" data-proj-in>Building <span class="hl">company identities</span>, from the name to the logo. Full case study in progress.</p>
-            <dl class="proj-meta" data-proj-in>
-              <div><dt>Role</dt><dd>Design intern</dd></div>
-              <div><dt>Where</dt><dd>Leesburg, VA</dd></div>
-              <div><dt>When</dt><dd>Jul – Aug 2025</dd></div>
-              <div><dt>Tools</dt><dd>Illustrator, Photoshop, After Effects, Figma</dd></div>
-            </dl>
+            <p class="proj-kicker" data-proj-in>Project · placeholder</p>
+            <h2 class="proj-title" id="project-title" data-proj-title>Contice</h2>
+            <p class="proj-lede" data-proj-in>Full case study <span class="hl">coming soon</span>. This page is a placeholder until the details are added.</p>
           </header>
           <section class="proj-sec" data-shot="0" data-proj-in>
-            <p class="proj-kicker">The team</p>
-            <h3 class="proj-h">Logos made together.</h3>
-            <p>I worked with the Creative Director and six peers to co-create logos.</p>
-          </section>
-          <section class="proj-sec" data-shot="1">
-            <p class="proj-kicker">The work</p>
-            <h3 class="proj-h">Two companies, from name to palette to mark.</h3>
-            <p>I built two company identities: naming, ADA-compliant colour palettes and logo design.</p>
-          </section>
-          <section class="proj-sec" data-shot="2">
-            <p class="proj-kicker">The craft</p>
-            <h3 class="proj-h">Learning the tools on real deliverables.</h3>
-            <p>Client work sharpened my Illustrator, Photoshop, After Effects and Figma skills.</p>
+            <p class="proj-kicker">In progress</p>
+            <h3 class="proj-h">The story of Contice goes here.</h3>
+            <p>Placeholder text. Replace it with the brief, the process and the outcome.</p>
           </section>
         </div>
         <figure class="proj-figure" data-proj-figure>
-          <div class="shot" style="--tint:rgba(64,78,112,0.42)">Image coming · Sagetopia identities</div>
-          <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · Palettes and marks</div>
-          <div class="shot" style="--tint:rgba(208,128,96,0.42)">Image coming · Client deliverables</div>
+          <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · Contice</div>
         </figure>
       </div>
     </div>
   </template>
 
-  <template data-project="itconcepts">
+  <template data-project="amealgo">
     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll>
       <div class="proj-grid">
         <div class="proj-main">
           <header class="proj-head">
-            <p class="proj-kicker" data-proj-in>Internship · Spring 2024</p>
-            <h2 class="proj-title" id="project-title" data-proj-title>IT Concepts · UI/UX</h2>
-            <p class="proj-lede" data-proj-in>My first UI/UX role, at <span class="hl">IT Concepts Incorporated</span>. Full case study in progress.</p>
-            <dl class="proj-meta" data-proj-in>
-              <div><dt>Role</dt><dd>UI/UX designer intern</dd></div>
-              <div><dt>Where</dt><dd>Vienna, VA</dd></div>
-              <div><dt>When</dt><dd>May – Jun 2024</dd></div>
-              <div><dt>Tools</dt><dd>Figma</dd></div>
-            </dl>
+            <p class="proj-kicker" data-proj-in>Project · placeholder</p>
+            <h2 class="proj-title" id="project-title" data-proj-title>Amealgo</h2>
+            <p class="proj-lede" data-proj-in>Full case study <span class="hl">coming soon</span>. This page is a placeholder until the details are added.</p>
           </header>
           <section class="proj-sec" data-shot="0" data-proj-in>
-            <p class="proj-kicker">Interfaces</p>
-            <h3 class="proj-h">Designing for people first.</h3>
-            <p>I collaborated with peers to design user-friendly interfaces.</p>
-          </section>
-          <section class="proj-sec" data-shot="1">
-            <p class="proj-kicker">Foundations</p>
-            <h3 class="proj-h">Figma, from the ground up.</h3>
-            <p>I learned foundational UI skills in Figma through Udemy courses.</p>
-          </section>
-          <section class="proj-sec" data-shot="2">
-            <p class="proj-kicker">Testing</p>
-            <h3 class="proj-h">A usability test that found a security gap.</h3>
-            <p>Usability testing I ran identified a critical admin-access vulnerability.</p>
+            <p class="proj-kicker">In progress</p>
+            <h3 class="proj-h">The story of Amealgo goes here.</h3>
+            <p>Placeholder text. Replace it with the brief, the process and the outcome.</p>
           </section>
         </div>
         <figure class="proj-figure" data-proj-figure>
-          <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · IT Concepts interfaces</div>
-          <div class="shot" style="--tint:rgba(124,146,150,0.42)">Image coming · Figma studies</div>
-          <div class="shot" style="--tint:rgba(64,78,112,0.42)">Image coming · Usability test</div>
+          <div class="shot" style="--tint:rgba(208,128,96,0.42)">Image coming · Amealgo</div>
         </figure>
       </div>
     </div>
@@ -1295,105 +1188,28 @@ class SeasonsScene {
     else if (!pop.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
   }
   // ======================================================================
-  // EXPERIENCE — list view + project view stacked in the panel (see the experience template).
-  // xpLayout sizes both from the panel; xpSync moves the names with the images (the image nearest the
-  // middle lights its name); projSync swaps the sticky figure to the image of the section being read.
-  // openProject / closeProject morph between the views (FLIP, transform + opacity only): the name grows
-  // into the page title and the image keeps its place on the right while everything else fades.
+  // INTERFACES — project grid + project page stacked in the panel (see the experience template).
+  // xpLayout sizes the case-study figure; projSync swaps it to the image of the section being read.
+  // openProject / closeProject morph between the views (FLIP, transform + opacity only): the card's name grows
+  // into the page title and its image glides into the figure while everything else fades.
   // ======================================================================
   XP_MOVE = 'cubic-bezier(0.32, 0.72, 0, 1)'; // the morph: quick to leave, long soft landing
   xpProject = null; xpBusy = false;
   xpInit(pop) {
     const xp = pop.querySelector('[data-xp]'); if (!xp) return;
-    const list = xp.querySelector('[data-xp-scroll]'), shots = xp.querySelector('.xp-shots'), ol = xp.querySelector('[data-xp-names]');
-    // Endless loop: COPIES sets of the projects above the originals and COPIES below, so even a long fling never
-    // reaches a real end. Every item and name carries data-k (its absolute position); the originals are the middle
-    // set. Copies are hidden from assistive tech and the Tab order but still clickable.
-    const N = this.xpN = shots.children.length, COPIES = 3, base = this.xpBase = COPIES * N;
-    const mark = (n, k, copy) => { n.dataset.k = k; if (copy) { n.setAttribute('aria-hidden', 'true'); n.querySelectorAll('button').forEach(b => { b.tabIndex = -1; }); } };
-    [shots, ol].forEach(box => {
-      const orig = [...box.children]; orig.forEach((n, i) => mark(n, base + i));
-      const before = [], after = [];
-      for (let c = 0; c < COPIES; c++) orig.forEach((n, i) => {
-        const x = n.cloneNode(true); mark(x, c * N + i, true); before.push(x);
-        const y = n.cloneNode(true); mark(y, base + N + c * N + i, true); after.push(y);
-      });
-      box.prepend(...before); box.append(...after);
-    });
-    this.xpItems = [...xp.querySelectorAll('.xp-item')]; this.xpNames = [...xp.querySelectorAll('.xp-name')];
-    this.xpMetas = this.xpNames.map(b => b.querySelector('.xp-name__meta'));
-    // Scroll handling stays cheap: the visual sync runs at most once per frame (no layout reads, all sizes are
-    // cached in xpLayout), and the loop only jumps back to the middle set once scrolling has come to rest, so a
-    // jump never interrupts trackpad momentum, a smooth scroll or snapping.
-    let raf = 0, idle = 0;
-    const wrapWhenIdle = () => {
-      if (this.xpBusy || this.xpProject) return;
-      const S = this.xpS, k = list.scrollTop / S, shift = Math.round((k - (base + (N - 1) / 2)) / N);
-      if (shift) list.scrollTop -= shift * N * S;    // same picture, same spot: invisible
-    };
-    list.addEventListener('scroll', () => {
-      // safety net: a very long continuous scroll that nears a real end jumps back right away
-      if (!this.xpBusy && !this.xpProject) {
-        const k = list.scrollTop / this.xpS;
-        if (k < N * 1.2 || k > base + N + (COPIES - 1.2) * N) wrapWhenIdle();
-      }
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; this.xpSync(xp); });
-      clearTimeout(idle); idle = setTimeout(wrapWhenIdle, 180);
-    }, { passive: true });
-    // keyboard: a focused name brings its image to the middle
-    ol.addEventListener('focusin', e => {
-      const b = e.target.closest('.xp-name'); if (!b || !b.matches(':focus-visible')) return;
-      list.scrollTo({ top: +b.closest('[data-k]').dataset.k * this.xpS, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-    // keep the same project in the middle when the panel resizes
-    this.xpRO = new ResizeObserver(() => {
-      const k = Math.round(list.scrollTop / (this.xpS || 1)); this.xpLayout(xp);
-      if (!this.xpProject) list.scrollTop = k * this.xpS; this.xpSync(xp);
-    });
+    this.xpRO = new ResizeObserver(() => this.xpLayout(xp)); this.xpRO.observe(xp);
     this.xpLayout(xp);
-    list.scrollTop = base * this.xpS; // start on the first original project
-    this.xpSync(xp);
-    this.xpRO.observe(xp);
   }
-  xpStride(xp) { // distance between two images (item k is centred at scrollTop = k × stride); measured, then cached
-    const it = xp.querySelectorAll('.xp-item'); return this.xpS = (it.length > 1 ? it[1].offsetTop - it[0].offsetTop : 1);
-  }
+  // the case-study figure: 16:10 like the cards, up to 46% of the panel's width, centred in the page's height
   xpLayout(xp) {
     const list = xp.querySelector('[data-xp-scroll]'), proj = xp.querySelector('[data-proj-scroll]');
     const narrow = matchMedia('(max-width: 720px)').matches, cs = getComputedStyle(list);
-    const lh = list.clientHeight, w = list.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const gap = parseFloat(getComputedStyle(xp.querySelector('.xp-grid')).columnGap) || 32;
-    let sw, sh;
-    if (narrow) { sw = w; sh = Math.min(lh * 0.62, w * 1.05); }
-    else { sh = Math.min(lh * 0.68, (w - gap) * 0.42 / 0.8); sw = sh * 0.8; } // 4:5 images: about two thirds of the height, at most 42% of the width
-    const ph = proj ? proj.clientHeight : lh;
+    const w = list.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph = proj ? proj.clientHeight : list.clientHeight;
+    const sw = narrow ? w : Math.min(w * 0.46, ph * 0.7 * 1.6), sh = sw / 1.6;
     const set = (k, v) => xp.style.setProperty(k, Math.round(v) + 'px');
-    set('--list-h', lh); set('--proj-h', ph); set('--shot-w', sw); set('--shot-h', sh);
-    set('--row-h', Math.max(56, Math.min(84, lh / 6.5)));
+    set('--proj-h', ph); set('--shot-w', sw); set('--shot-h', sh);
     set('--fig-top', narrow ? 0 : Math.max(0, (ph - sh) / 2));
-    set('--fig-h', Math.min(ph * 0.36, w * 0.66));
-    this.xpStride(xp);
-    const ol = xp.querySelector('[data-xp-names]');
-    this.xpRowH = ol?.firstElementChild?.offsetHeight || 0; this.xpWinH = ol?.parentElement?.clientHeight || 0; this.xpListH = lh;
-  }
-  xpSync(xp) {
-    const list = xp.querySelector('[data-xp-scroll]'), ol = xp.querySelector('[data-xp-names]');
-    const items = this.xpItems, names = this.xpNames;
-    if (!items?.length || !this.xpRowH) return; // phones: no names column
-    const S = this.xpS, f = Math.max(0, Math.min(items.length - 1, list.scrollTop / S));
-    const cur = this.xpBase + (((Math.round(f) - this.xpBase) % this.xpN) + this.xpN) % this.xpN; // aria-current marks the original
-    ol.style.transform = `translate3d(0, ${(this.xpWinH / 2 - (f + 0.5) * this.xpRowH).toFixed(1)}px, 0)`;
-    // only the few items and names near the middle can change; skip the rest
-    const lo = Math.max(0, Math.floor(f) - 3), hi = Math.min(items.length - 1, Math.ceil(f) + 3);
-    for (let i = lo; i <= hi; i++) {
-      const d = Math.abs(i - f);
-      items[i].firstElementChild.style.setProperty('--s', (1 - Math.min(1, d) * 0.07).toFixed(4));
-      names[i].style.setProperty('--o', (1 - Math.min(1, d) * 0.62).toFixed(3));
-      this.xpMetas[i].style.setProperty('--m', Math.max(0, 1 - d * 2).toFixed(3));
-    }
-    if (this.xpCur !== cur) {
-      names[this.xpCur]?.removeAttribute('aria-current'); names[cur]?.setAttribute('aria-current', 'true'); this.xpCur = cur;
-    }
+    set('--fig-h', Math.min(ph * 0.36, w / 1.6 + 12));
   }
   projSync(pv) {
     const sc = pv.querySelector('[data-proj-scroll]'); if (!sc) return;
@@ -1402,11 +1218,10 @@ class SeasonsScene {
     pv.querySelectorAll('.proj-sec[data-shot]').forEach(s => { if (s.getBoundingClientRect().top <= line) k = +s.dataset.shot; });
     shots.forEach((n, i) => n.toggleAttribute('data-on', i === k));
   }
-  // item k's visible name (names column on desktop, caption on phones) and image
-  xpParts(lv, k) {
-    const item = lv.querySelector(`.xp-item[data-k="${k}"]`), name = lv.querySelector(`.xp-names [data-k="${k}"] .xp-name`);
-    const btn = name && name.getClientRects().length ? name : item?.querySelector('.xp-cap');
-    return { btn, title: btn?.querySelector('[data-xp-title]'), shot: item?.querySelector('[data-xp-shot]') };
+  // a card's name (in its chip) and image
+  xpParts(lv, id) {
+    const btn = lv.querySelector(`.xp-card[data-open-project="${id}"]`);
+    return { btn, title: btn?.querySelector('[data-xp-title]'), shot: btn?.querySelector('[data-xp-shot]') };
   }
   flip(from, to, scale) { // transform that puts `to` exactly over `from`
     const sx = scale ? scale[0] : from.width / to.width, sy = scale ? scale[1] : from.height / to.height;
@@ -1417,9 +1232,7 @@ class SeasonsScene {
     const tpl = this.rootRef.current?.querySelector(`template[data-project="${id}"]`);
     if (!xp || !tpl || this.xpProject || this.xpBusy) return;
     const lv = xp.querySelector('[data-xp-view="list"]'), pv = xp.querySelector('[data-xp-view="project"]');
-    const k = +(trigger?.closest('[data-k]')?.dataset.k ?? this.xpBase);
-    const src = this.xpParts(lv, k); if (!src.title || !src.shot) return;
-    this.xpK = k;
+    const src = this.xpParts(lv, id); if (!src.title || !src.shot) return;
     const a = src.title.getBoundingClientRect(), s1 = src.shot.getBoundingClientRect(), fa = parseFloat(getComputedStyle(src.title).fontSize);
     pv.replaceChildren(tpl.content.cloneNode(true));
     pv.querySelector('[data-proj-figure] > .shot')?.setAttribute('data-on', '');
@@ -1460,11 +1273,8 @@ class SeasonsScene {
     const b = title.getBoundingClientRect(), s2 = fig.getBoundingClientRect(), fb = parseFloat(getComputedStyle(title).fontSize);
     const sc = pv.querySelector('[data-proj-scroll]').getBoundingClientRect(), titleOnScreen = b.bottom > sc.top + 8 && b.top < sc.bottom;
     delete lv.dataset.hidden; lv.inert = false; pv.inert = true;
-    // bring this project's original (middle-set) image back to the middle of the list before measuring
-    const list = lv.querySelector('[data-xp-scroll]'), k = this.xpBase + (((this.xpK - this.xpBase) % this.xpN) + this.xpN) % this.xpN;
-    list.style.scrollSnapType = 'none'; list.scrollTop = k * this.xpS; list.style.scrollSnapType = '';
-    this.xpSync(xp);
-    const dst = this.xpParts(lv, k);
+    const dst = this.xpParts(lv, this.xpProject);
+    dst.btn.scrollIntoView({ block: 'nearest' });     // its card in view before measuring where things land
     const a = dst.title.getBoundingClientRect(), s1 = dst.shot.getBoundingClientRect(), fa = parseFloat(getComputedStyle(dst.title).fontSize);
     this.xpProject = null; xp.dataset.view = 'list';
     pop.setAttribute('aria-labelledby', 'popup-title');
@@ -1477,9 +1287,7 @@ class SeasonsScene {
     } else {
       title.style.visibility = fig.style.visibility = 'hidden';
       dst.shot.style.transformOrigin = '0 0';
-      const others = [...lv.querySelectorAll('.xp-item, .xp-names li')]
-        .filter(n => !n.contains(dst.shot) && !n.contains(dst.btn));
-      if (dst.btn.classList.contains('xp-name')) others.push(dst.btn.querySelector('.xp-name__meta'));
+      const others = [...lv.querySelectorAll('.xp-cards > li')].filter(n => !n.contains(dst.btn));
       anims = [
         pv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }),
         titleOnScreen
