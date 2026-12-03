@@ -110,23 +110,23 @@
     "crop": [
       0,
       0,
-      3700,
+      3764,
       1317
     ],
     "size": [
-      3700,
+      3764,
       1317
     ],
     "files": [
       {
         "file": "cashflow-1200.webp",
         "w": 1200,
-        "h": 427
+        "h": 420
       },
       {
         "file": "cashflow-2400.webp",
         "w": 2400,
-        "h": 854
+        "h": 840
       }
     ]
   },
@@ -136,22 +136,22 @@
       0,
       0,
       5584,
-      1310
+      1317
     ],
     "size": [
       5584,
-      1310
+      1317
     ],
     "files": [
       {
         "file": "login-signup-1200.webp",
         "w": 1200,
-        "h": 282
+        "h": 283
       },
       {
         "file": "login-signup-2400.webp",
         "w": 2400,
-        "h": 563
+        "h": 566
       }
     ]
   },
@@ -332,6 +332,31 @@
         "file": "grants-edit-1200.webp",
         "w": 942,
         "h": 1064
+      }
+    ]
+  },
+  "signin-pages": {
+    "source": "Login-&-Signup.png",
+    "crop": [
+      0,
+      0,
+      5584,
+      4968
+    ],
+    "size": [
+      5584,
+      4968
+    ],
+    "files": [
+      {
+        "file": "signin-pages-1200.webp",
+        "w": 1200,
+        "h": 1068
+      },
+      {
+        "file": "signin-pages-2400.webp",
+        "w": 2400,
+        "h": 2135
       }
     ]
   }

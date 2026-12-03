@@ -122,7 +122,7 @@ window.BCAN_CASE = {
       ['Atoms', 'Icons, inputs, buttons, toggles and status tags, each with its default, error and disabled states.', 'components-atoms', 3889, 4813, 'Atoms: icons, text inputs in normal and error states, buttons, filter chips, password rules and status tags.'],
       ['Molecules', 'Grant cards, navigation, filters, contact cards and stat tiles, composed from those atoms.', 'components-molecules', 1780, 3148, 'Molecules: grant cards with status tags, the navigation, filter popovers, contact cards, stat tiles and cash-position cards.'],
       ['Organisms', 'Sidebars, grant details, add-contact and add-document dialogs, revenue forms and the 36-month projection.', 'components-organisms', 6226, 3729, 'Organisms: sidebar states, grant detail and edit panels, dialogs, revenue and cost forms and cash-flow projection charts.'],
-      ['Pages', '…which assemble into every screen, starting with sign in.', 'login-signup', 5584, 1310, 'The high-fidelity log-in pages: empty, wrong password and unregistered account.'],
+      ['Pages', '…which assemble into every screen, starting with sign in.', 'signin-pages', 5584, 4968, 'The high-fidelity sign-in pages: log in, forgot password and sign up, each with its error and success states.'],
     ],
   },
 
@@ -131,7 +131,7 @@ window.BCAN_CASE = {
     head: 'Five screens, one system.',
     screens: [
       { name: 'Log in & sign up', head: 'Errors that explain themselves.', body: 'Inline messages and live password rules tell users exactly what went wrong, in plain words.',
-        img: 'login-signup', imgW: 5584, imgH: 1310, alt: 'Three log-in states: empty, “Your username or password is incorrect”, and “This account is not registered”.' },
+        img: 'login-signup', imgW: 5584, imgH: 1317, alt: 'Three log-in states: empty, “Your username or password is incorrect”, and “This account is not registered”.' },
       { name: 'Dashboard', head: 'Every number earns its chart.', body: 'Clear dollar values, legends, and “since last month” changes marked with arrows as well as color.',
         img: 'dashboard', imgW: 1728, imgH: 1117, alt: 'The redesigned dashboard: four stat cards, money applied for, money received by year, success rate, grant year status and a timeline.',
         fixes: ['flaw-charts', 'Charts Without Answers'] },
@@ -139,7 +139,7 @@ window.BCAN_CASE = {
         img: 'grants', imgW: 5584, imgH: 3751, alt: 'The redesigned grants page: a list of grant cards with status tags beside the selected grant’s details, plus add and filter dialogs.',
         fixes: ['flaw-signals', 'Competing Signals', 'flaw-buried', 'Buried, Cramped Details'] },
       { name: 'Cashflow', head: 'Three years ahead, at a glance.', body: 'Revenue and costs feed a 36-month projection with its final balance and lowest point.',
-        img: 'cashflow', imgW: 3700, imgH: 1317, alt: 'The cashflow page: current cash, revenue and cost forms, and a 36-month cash flow projection chart.' },
+        img: 'cashflow', imgW: 3764, imgH: 1317, alt: 'The cashflow page: current cash, revenue and cost forms, and a 36-month cash flow projection chart.' },
       { name: 'Settings', head: 'The small stuff, done consistently.', body: 'Profile and password changes reuse the same inputs, buttons and validation as everywhere else.',
         img: 'settings', imgW: 5584, imgH: 2506, alt: 'The settings page: profile picture, personal information and change-password dialogs with validation.' },
     ],

@@ -376,15 +376,16 @@ button, input, select, textarea { font-family: inherit; }
   --cs-red: #d7263d; --cs-pink: rgba(255, 196, 204, 0.75);
   --cs-orange: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;
   position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
-  min-height: 100%; box-sizing: border-box; padding: clamp(32px, 4.5vw, 64px) clamp(20px, 4vw, 64px) 80px; border-radius: 0;
+  --cs-pad: clamp(24px, 3.5vw, 48px);   /* one gutter: the panel's left and top edges to the side menu, at rest and while scrolling */
+  min-height: 100%; box-sizing: border-box; padding: var(--cs-pad) var(--cs-pad) 80px; border-radius: 0;
   background: var(--cs-bg); color: var(--cs-ink); transition: background-color 700ms var(--ease-out), color 700ms var(--ease-out);
 }
 .cs[data-phase="after"] { --cs-bg: #ffffff; --cs-ink: var(--cs-dark); --cs-muted: #5f6870; --cs-line: rgba(33, 37, 41, 0.1); }
 .cs b { font-weight: 600; color: var(--cs-ink); }
 /* sticky section list */
-.cs-nav { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+.cs-nav { position: sticky; top: var(--cs-pad); align-self: start; display: flex; flex-direction: column; gap: 2px; }
 .cs-back {
-  display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; min-height: 40px; margin: 0 0 18px -8px; padding: 0 8px; border: 0; border-radius: 6px;
+  display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; min-height: 32px; margin: 0 0 18px -8px; padding: 0 10px 0 8px; border: 0; border-radius: 6px;   /* padding for the focus ring; the negative margin keeps the arrow on the gutter */
   background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--cs-ink); cursor: pointer;
 }
 .cs-back span { display: inline-block; font-size: 18px; transition: transform var(--dur-hover) var(--ease-out); }
@@ -392,11 +393,12 @@ button, input, select, textarea { font-family: inherit; }
 @media (hover: hover) and (pointer: fine) { .cs-back:hover span { transform: translateX(-3px); } }
 .cs-back--top { display: none; }
 .cs-nav button:not(.cs-back) {
-  display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 6px;
+  display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0; margin-left: 0; border: 0; border-radius: 6px;
   background: none; font: inherit; font-size: 13px; color: var(--cs-muted); text-align: left; cursor: pointer;
   transition: color 200ms ease, background-color 200ms ease;
 }
-.cs-nav button::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity 200ms ease; }
+.cs-nav button:not(.cs-back) { position: relative; }
+.cs-nav button:not(.cs-back)::before { content: ""; position: absolute; left: -13px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity 200ms ease; }   /* outside the text's edge, so every label lines up with Back */
 .cs-nav button[aria-current="true"] { color: var(--cs-ink); font-weight: 600; }
 .cs-nav button[aria-current="true"]::before { opacity: 1; background: var(--cs-red); }
 .cs[data-phase="after"] .cs-nav button[aria-current="true"]::before { background: var(--cs-orange); }
@@ -489,24 +491,22 @@ button, input, select, textarea { font-family: inherit; }
 .cs-screen__text h3 { font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 .cs-screen__text p { font-size: 15px; line-height: 1.6; color: var(--cs-muted); }
 .cs-fixes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.cs-fix { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 0;
-  background: var(--cs-orange); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: filter 200ms ease, transform 120ms var(--ease-out); }
-.cs-fix:hover { filter: brightness(1.06); }
+.cs-fix { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--cs-orange);
+  background: transparent; color: var(--cs-orange); font: inherit; font-size: 14px; font-weight: 400; cursor: pointer; transition: background-color 200ms ease, transform 120ms var(--ease-out); }
+.cs-fix:hover { background: rgba(225, 111, 57, 0.08); }
 .cs-fix:active { transform: scale(0.97); }
 .cs-fix:focus-visible { outline: 2px solid var(--cs-dark); outline-offset: 2px; }
 /* outcome */
-.cs-outcome__band { display: flex; flex-direction: column; gap: 14px; padding: clamp(28px, 4vw, 48px);
-  border-radius: var(--radius-glass); background: var(--cs-orange); color: #fff; }
-.cs-outcome__band .cs-label, .cs-outcome__band .cs-head, .cs-outcome__band .cs-body, .cs-outcome__band b { color: #fff; }
-.cs-outcome__band .cs-head { font-size: clamp(30px, 4vw, 52px); }
-.cs-outcome__band .cs-body { opacity: 0.95; max-width: 46ch; }
-.cs-outcome__band > div { display: flex; flex-direction: column; gap: 14px; }
-.cs-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-.cs-pillar { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-glass); background: #fdf1eb; }
-.cs-pillar__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #f2f2f2; }
-.cs-pillar__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-.cs-pillar__text { padding: 16px 18px 18px; }
-.cs-pillar strong { display: block; font-size: 19px; font-weight: 600; color: var(--cs-dark); }
+.cs-pillars { display: grid; gap: 18px; margin-top: 44px; align-items: start; }
+/* images are shown whole on an even padded mat: the wide filter bar spans the row; the two below share one height
+   (their columns are proportional to their aspect ratios) */
+.cs-pillars { grid-template-columns: 1.55fr 0.885fr; }
+.cs-pillar:nth-child(2) { grid-column: 1 / -1; order: -1; }
+.cs-pillar { display: flex; flex-direction: column; border-radius: var(--radius-glass); background: #f4f4f4; padding: 14px; gap: 12px; }
+.cs-pillar__img { overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(20, 28, 38, 0.08); }
+.cs-pillar__img img { display: block; width: 100%; height: auto; }
+.cs-pillar__text { padding: 2px 4px 2px; }
+.cs-pillar strong { display: block; font-size: 18px; font-weight: 600; color: var(--cs-dark); }
 .cs-pillar span { display: block; margin-top: 4px; font-size: 14px; color: var(--cs-muted); }
 .cs-main .cs-outcome > .cs-body { margin-top: 32px; }
 /* finale */
@@ -531,7 +531,7 @@ button, input, select, textarea { font-family: inherit; }
   .cs-intro, .cs-pair, .cs-card, .cs-step, .cs-screen, .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   .cs-screen:nth-child(even) > .cs-screen__text { order: 0; }
   .cs-card { padding: 22px 0 0 22px; }
-  .cs-facts, .cs-stats, .cs-pillars, .cs-outcome__band { grid-template-columns: minmax(0, 1fr); }
+  .cs-facts, .cs-stats, .cs-pillars { grid-template-columns: minmax(0, 1fr); }
   .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1435,7 +1435,7 @@ class SeasonsScene {
   // ======================================================================
   csRender(pv) {
     const C = window.BCAN_CASE, mount = pv.querySelector('[data-cs-mount]'); if (!C || !mount) return;
-    const A = 'assets/bcan/', big = new Set(['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail', 'grants-main']);
+    const A = 'assets/bcan/', big = new Set(['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail', 'grants-main', 'signin-pages']);
     const img = (name, w, h, alt, sizes = '(max-width: 720px) 92vw, 760px', eager = false) => {
       const ratio = h / w, s1 = `${A}${name}-1200.webp`;
       const srcset = big.has(name) ? ` srcset="${s1} 1200w, ${A}${name}-2400.webp ${Math.min(2400, w)}w" sizes="${sizes}"` : '';
@@ -1511,8 +1511,8 @@ class SeasonsScene {
             }).join('')}</div>
           </section>
           <section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">
-            <div class="cs-outcome__band" data-cs-reveal><div>${label(O.label)}<h3 class="cs-head">${O.head}</h3></div><p class="cs-body">${O.body}</p></div>
-            <div class="cs-pillars" data-cs-reveal>${O.pillars.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 300px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>
+            <div class="cs-intro" data-cs-reveal>${label(O.label)}<h3 class="cs-head">${O.head}</h3><p class="cs-body">${O.body}</p></div>
+            <div class="cs-pillars" data-cs-reveal>${O.pillars.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0;--ar:${(w / h).toFixed(4)}"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>
             <p class="cs-body" data-cs-reveal>${O.after}</p>
           </section>
           <section class="cs-sec cs-demo" id="cs-demo" tabindex="-1">
