@@ -1,0 +1,273 @@
+{
+  "_note": "Each key is an output name used by the case study; \"source\" is the original filename in the Google Drive folder, \"crop\" the region taken from it (source pixels, left/top/right/bottom), \"files\" the optimised WebP sizes.",
+  "before-1": {
+    "source": "BCAN_Before1.png",
+    "crop": null,
+    "size": [
+      1280,
+      1296
+    ],
+    "files": [
+      {
+        "file": "before-1-1200.webp",
+        "w": 1200,
+        "h": 1215
+      }
+    ]
+  },
+  "before-2": {
+    "source": "BCAN_Before2.png",
+    "crop": null,
+    "size": [
+      1280,
+      2141
+    ],
+    "files": [
+      {
+        "file": "before-2-1200.webp",
+        "w": 1200,
+        "h": 2007
+      }
+    ]
+  },
+  "before-3": {
+    "source": "BCAN_Before3.png",
+    "crop": null,
+    "size": [
+      1280,
+      1375
+    ],
+    "files": [
+      {
+        "file": "before-3-1200.webp",
+        "w": 1200,
+        "h": 1289
+      }
+    ]
+  },
+  "dashboard": {
+    "source": "Dashboard.png",
+    "crop": null,
+    "size": [
+      1728,
+      1117
+    ],
+    "files": [
+      {
+        "file": "dashboard-1200.webp",
+        "w": 1200,
+        "h": 776
+      },
+      {
+        "file": "dashboard-2400.webp",
+        "w": 1728,
+        "h": 1117
+      }
+    ]
+  },
+  "grants": {
+    "source": "Grants.png",
+    "crop": null,
+    "size": [
+      5584,
+      3751
+    ],
+    "files": [
+      {
+        "file": "grants-1200.webp",
+        "w": 1200,
+        "h": 806
+      },
+      {
+        "file": "grants-2400.webp",
+        "w": 2400,
+        "h": 1612
+      }
+    ]
+  },
+  "settings": {
+    "source": "Settings.png",
+    "crop": null,
+    "size": [
+      5584,
+      2506
+    ],
+    "files": [
+      {
+        "file": "settings-1200.webp",
+        "w": 1200,
+        "h": 539
+      },
+      {
+        "file": "settings-2400.webp",
+        "w": 2400,
+        "h": 1077
+      }
+    ]
+  },
+  "cashflow": {
+    "source": "CashFlow.png",
+    "crop": [
+      0,
+      0,
+      3700,
+      1317
+    ],
+    "size": [
+      3700,
+      1317
+    ],
+    "files": [
+      {
+        "file": "cashflow-1200.webp",
+        "w": 1200,
+        "h": 427
+      },
+      {
+        "file": "cashflow-2400.webp",
+        "w": 2400,
+        "h": 854
+      }
+    ]
+  },
+  "login-signup": {
+    "source": "Login-&-Signup.png",
+    "crop": [
+      0,
+      0,
+      5584,
+      1310
+    ],
+    "size": [
+      5584,
+      1310
+    ],
+    "files": [
+      {
+        "file": "login-signup-1200.webp",
+        "w": 1200,
+        "h": 282
+      },
+      {
+        "file": "login-signup-2400.webp",
+        "w": 2400,
+        "h": 563
+      }
+    ]
+  },
+  "components-atoms": {
+    "source": "Components_Atoms.png",
+    "crop": null,
+    "size": [
+      3889,
+      4813
+    ],
+    "files": [
+      {
+        "file": "components-atoms-1200.webp",
+        "w": 1200,
+        "h": 1485
+      },
+      {
+        "file": "components-atoms-2400.webp",
+        "w": 2400,
+        "h": 2970
+      }
+    ]
+  },
+  "components-molecules": {
+    "source": "Components_Molecules.png",
+    "crop": null,
+    "size": [
+      1780,
+      3148
+    ],
+    "files": [
+      {
+        "file": "components-molecules-1200.webp",
+        "w": 1200,
+        "h": 2122
+      },
+      {
+        "file": "components-molecules-2400.webp",
+        "w": 1780,
+        "h": 3148
+      }
+    ]
+  },
+  "components-organisms": {
+    "source": "Components_Organisms.png",
+    "crop": null,
+    "size": [
+      6226,
+      3729
+    ],
+    "files": [
+      {
+        "file": "components-organisms-1200.webp",
+        "w": 1200,
+        "h": 719
+      },
+      {
+        "file": "components-organisms-2400.webp",
+        "w": 2400,
+        "h": 1437
+      }
+    ]
+  },
+  "design-style": {
+    "source": "Design Style.png",
+    "crop": null,
+    "size": [
+      1202,
+      1202
+    ],
+    "files": [
+      {
+        "file": "design-style-1200.webp",
+        "w": 1200,
+        "h": 1200
+      }
+    ]
+  },
+  "lofis": {
+    "source": "Lofis.png",
+    "crop": null,
+    "size": [
+      2282,
+      2284
+    ],
+    "files": [
+      {
+        "file": "lofis-1200.webp",
+        "w": 1200,
+        "h": 1201
+      },
+      {
+        "file": "lofis-2400.webp",
+        "w": 2282,
+        "h": 2284
+      }
+    ]
+  },
+  "thumbnail": {
+    "source": "Thumbnail.png",
+    "crop": null,
+    "size": [
+      1500,
+      1000
+    ],
+    "files": [
+      {
+        "file": "thumbnail-1200.webp",
+        "w": 1200,
+        "h": 800
+      },
+      {
+        "file": "thumbnail-2400.webp",
+        "w": 1500,
+        "h": 1000
+      }
+    ]
+  }
+}

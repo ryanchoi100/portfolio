@@ -7,7 +7,7 @@
 <title>Seasons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- Adobe Fonts: to use Myriad Pro itself, add the web project's kit link here, e.g.
      <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css">. --font-sans already names myriad-pro first. -->
 <style>html,body{margin:0;height:100%;overflow:hidden;background:var(--night-water);color:var(--lake-ink);overscroll-behavior:none}a{color:var(--lake-ink)}a:hover{color:var(--lake-ink)}</style>
@@ -362,6 +362,159 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* Buttons don't inherit the page font by default: make every control use Myriad too */
 button, input, select, textarea { font-family: inherit; }
 
+/* ======================================================================
+   BCAN CASE STUDY (cs-*) — rendered into the BCAN project page by csRender() from assets/bcan/content.js.
+   Pacing after a long-form portfolio case study: a sticky section list on the left, small uppercase labels,
+   big sentence-case heads, short copy, generous space. The page starts on a muted grey ("before") and turns
+   white with BostonCAN orange and Inter ("after", the owner's own design system) at "So here's what I changed".
+   ====================================================================== */
+.popup[data-page="experience"] .proj-scroll:has(.cs) { margin-top: 10px; padding: 0; margin-inline: 0; }
+.cs {
+  --cs-ink: var(--lake-ink); --cs-muted: var(--lake-ink-muted); --cs-line: var(--hairline); --cs-bg: rgba(246, 244, 243, 0.94);
+  --cs-red: #d7263d; --cs-pink: rgba(255, 196, 204, 0.75);
+  --cs-orange: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;
+  position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 3.5vw, 52px) 72px; border-radius: var(--radius-glass);
+  background: var(--cs-bg); color: var(--cs-ink); transition: background-color 700ms var(--ease-out), color 700ms var(--ease-out);
+}
+.cs[data-phase="after"] { --cs-bg: #ffffff; --cs-ink: var(--cs-dark); --cs-muted: #5f6870; --cs-line: rgba(33, 37, 41, 0.1); }
+.cs b { font-weight: 600; color: var(--cs-ink); }
+/* sticky section list */
+.cs-nav { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+.cs-nav button {
+  display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 6px;
+  background: none; font: inherit; font-size: 13px; color: var(--cs-muted); text-align: left; cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+.cs-nav button::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity 200ms ease; }
+.cs-nav button[aria-current="true"] { color: var(--cs-ink); font-weight: 600; }
+.cs-nav button[aria-current="true"]::before { opacity: 1; background: var(--cs-red); }
+.cs[data-phase="after"] .cs-nav button[aria-current="true"]::before { background: var(--cs-orange); }
+.cs-nav button:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 0; }
+.cs-main { min-width: 0; display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); }
+.cs-main :is(h2, h3, h4, p) { margin: 0; }
+.cs-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-head { font-size: clamp(26px, 3vw, 40px); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.cs-body { font-size: 17px; line-height: 1.6; color: var(--cs-muted); max-width: 52ch; text-wrap: pretty; }
+.cs-sec:focus { outline: none; }
+.cs-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px clamp(24px, 4vw, 56px); align-items: start; }
+.cs-intro .cs-label { grid-column: 1 / -1; }
+/* hero */
+.cs-hero { display: flex; flex-direction: column; gap: 18px; }
+.cs-hero .proj-title { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.02em; max-width: 16ch; }
+.cs-hero .proj-lede { font-size: 19px; max-width: 46ch; }
+.cs-hero__fig { position: relative; margin: 18px 0 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-glass); box-shadow: 0 18px 40px rgba(20, 28, 38, 0.16); }
+.cs-hero__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cs-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; margin: 0; padding-top: 26px; border-top: 1px solid var(--cs-line); }
+.cs-facts dt { margin-bottom: 8px; }
+.cs-facts dd { margin: 0; font-size: 15px; line-height: 1.45; }
+.cs-main .cs-about { margin-top: 32px; }
+/* pull line */
+.cs-pull { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; padding-left: 18px; border-left: 3px solid var(--cs-red); max-width: 24ch; }
+.cs-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(24px, 4vw, 56px); align-items: end; }
+.cs-pair + .cs-pair { margin-top: 72px; }
+.cs-pair > div { display: flex; flex-direction: column; gap: 16px; }
+/* BEFORE cards: grey card, pink fading in from the right, red dot, title, one line; the screenshot on the right with
+   numbered red outlines drawn over it (not baked into the image) */
+.cs-cards { display: flex; flex-direction: column; gap: 28px; margin-top: 44px; }
+.cs-card {
+  display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 28px; align-items: center; overflow: hidden;
+  padding: clamp(22px, 3vw, 40px) 0 clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px); border-radius: var(--radius-glass);
+  border: 1px solid rgba(20, 28, 38, 0.06);
+  background: linear-gradient(to right, #f3f3f3 0%, #f3f3f3 48%, var(--cs-pink) 100%);
+}
+.cs-card__text { display: flex; flex-direction: column; gap: 12px; }
+.cs-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cs-red); box-shadow: 0 0 0 5px rgba(215, 38, 61, 0.14); margin-bottom: 8px; }
+.cs-card h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: #232323; }
+.cs-card p { font-size: 15px; line-height: 1.55; color: #6b6b6b; max-width: 34ch; }
+.cs-points { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: #4f4f4f; }
+.cs-points li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
+.cs-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1.5px solid var(--cs-red); color: var(--cs-red); font-size: 11px; font-weight: 700; line-height: 1; }
+.cs-shot { position: relative; overflow: hidden; border-radius: 8px 0 0 8px; background: #fff; box-shadow: -10px 14px 32px rgba(20, 28, 38, 0.12); }
+.cs-shot > img { position: absolute; max-width: none; }
+.cs-box { position: absolute; border: 2px solid var(--cs-red); border-radius: 4px; box-shadow: 0 0 0 3px rgba(215, 38, 61, 0.12); pointer-events: none;
+  opacity: 0; transform: scale(1.06); transition: opacity 420ms var(--ease-out), transform 520ms var(--ease-out); transition-delay: calc(250ms + var(--k, 0) * 110ms); }
+.cs-box .cs-num { position: absolute; left: -10px; top: -10px; }
+.is-in .cs-box { opacity: 1; transform: none; }
+/* the shift: before / after compare */
+.cs-shift .cs-intro { grid-template-columns: minmax(0, 1fr); }
+.cs-shift .cs-head { font-size: clamp(34px, 4.6vw, 60px); max-width: 14ch; }
+.cs-compare { position: relative; margin-top: 36px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-glass); box-shadow: 0 18px 40px rgba(20, 28, 38, 0.14); --x: 50%; }
+.cs-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cs-compare__before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.cs-compare__bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 28, 38, 0.2); pointer-events: none; }
+.cs-compare__knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--cs-dark); box-shadow: 0 4px 14px rgba(20, 28, 38, 0.25); font-size: 15px; }
+.cs-compare__tag { position: absolute; top: 12px; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.92); color: var(--cs-dark); pointer-events: none; }
+.cs-compare__tag--b { left: 12px; } .cs-compare__tag--a { right: 12px; }
+.cs-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.cs-compare:has(input:focus-visible) { outline: 2px solid var(--cs-dark); outline-offset: 3px; }
+.cs-hint { margin-top: 12px; font-size: 13px; color: var(--cs-muted); }
+/* AFTER: Inter, BostonCAN orange */
+.cs-after { display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); font-family: 'Inter', var(--font-sans); }
+.cs-after .cs-label { color: var(--cs-orange); }
+.cs-after .cs-pull { border-color: var(--cs-orange); }
+.cs-figure { margin: 0; overflow: hidden; border-radius: var(--radius-glass); background: #f2f2f2; box-shadow: 0 14px 34px rgba(20, 28, 38, 0.12); }
+.cs-figure img { display: block; width: 100%; height: auto; }
+.cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.cs-stat { padding: 18px 18px 16px; border-radius: var(--radius-glass); background: #fdf1eb; }
+.cs-stat strong { display: block; font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--cs-orange); letter-spacing: -0.02em; line-height: 1.05; }
+.cs-stat span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--cs-muted); }
+/* design system ladder: each level reveals in turn along a line */
+.cs-ladder { list-style: none; margin: 40px 0 0; padding: 0 0 0 28px; position: relative; display: flex; flex-direction: column; gap: 56px; }
+.cs-ladder::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--cs-orange), rgba(225, 111, 57, 0.15)); }
+.cs-step { position: relative; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+.cs-step::before { content: ""; position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--cs-orange); box-sizing: border-box; }
+.cs-step h4 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.cs-step p { font-size: 15px; line-height: 1.55; color: var(--cs-muted); }
+.cs-step .cs-figure { max-height: 460px; }
+.cs-step .cs-figure img { object-fit: cover; object-position: top; max-height: 460px; }
+/* final screens: alternating */
+.cs-screens { display: flex; flex-direction: column; gap: 96px; margin-top: 52px; }
+.cs-screen { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(24px, 3.5vw, 48px); align-items: center; }
+.cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr); }
+.cs-screen:nth-child(even) > .cs-screen__text { order: 2; }
+.cs-screen__text { display: flex; flex-direction: column; gap: 12px; }
+.cs-screen__text h3 { font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.cs-screen__text p { font-size: 15px; line-height: 1.6; color: var(--cs-muted); }
+.cs-fixes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.cs-fix { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(225, 111, 57, 0.35);
+  background: #fdf1eb; color: #a3451b; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 200ms ease; }
+.cs-fix:hover { background: #fbe2d5; }
+.cs-fix:focus-visible { outline: 2px solid var(--cs-dark); outline-offset: 2px; }
+/* outcome */
+.cs-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.cs-pillar { padding: 22px; border-radius: var(--radius-glass); background: var(--cs-dark); color: #fff; }
+.cs-pillar strong { display: block; font-size: 20px; font-weight: 600; }
+.cs-pillar span { display: block; margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.72); }
+.cs-main .cs-outcome .cs-body:last-child { margin-top: 28px; }
+/* finale */
+.cs-demo { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.cs-demo .cs-body { margin-inline: auto; }
+.cs-player { width: 100%; margin: 18px 0 0; }
+.cs-player video { display: block; width: 100%; height: auto; border-radius: var(--radius-glass); background: #111; box-shadow: 0 24px 50px rgba(20, 28, 38, 0.2); }
+.cs-player figcaption { margin-top: 12px; font-size: 13px; color: var(--cs-muted); }
+.cs-closing { margin-top: 36px !important; font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.01em; max-width: 26ch; text-wrap: balance; }
+/* scroll reveal */
+[data-cs-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }
+[data-cs-reveal].is-in { opacity: 1; transform: none; }
+/* narrower panels: no section list; phones: one column everywhere */
+@media (max-width: 1080px) {
+  .cs { grid-template-columns: minmax(0, 1fr); }
+  .cs-nav { display: none; }
+}
+@media (max-width: 720px) {
+  .cs { padding: 24px 16px 56px; }
+  .cs-intro, .cs-pair, .cs-card, .cs-step, .cs-screen, .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .cs-screen:nth-child(even) > .cs-screen__text { order: 0; }
+  .cs-card { padding: 22px 0 0 22px; }
+  .cs-facts, .cs-stats, .cs-pillars { grid-template-columns: minmax(0, 1fr); }
+  .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cs-reveal] { transform: none; transition: opacity 150ms ease; }
+  .cs-box { transform: none; transition: opacity 150ms ease; transition-delay: 0ms; }
+  .cs, .cs-nav button, .cs-nav button::before { transition: none; }
+}
 /* Keyboard access to the scene objects: invisible until a key-user tabs into it, then shown as glass chips */
 .scene-nav { position: absolute; top: 12px; left: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); }
 .scene-nav:not(:focus-within):not([data-held]) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
@@ -651,7 +804,7 @@ button, input, select, textarea { font-family: inherit; }
               <span class="xp-card__desc">An accessible home for 141 years of Boston weather records.</span>
             </button></li>
             <li><button class="xp-card" type="button" data-open-project="bcan">
-              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)">Image coming · BCAN grant tracker<span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>2026</small></span></span>
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>2026</small></span></span>
               <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for an elderly audience.</span>
             </button></li>
             <li><button class="xp-card" type="button" data-open-project="contice">
@@ -716,86 +869,10 @@ button, input, select, textarea { font-family: inherit; }
     </div>
   </template>
 
+  <!-- BCAN — the full case study. Its copy lives in assets/bcan/content.js; csRender() builds it into the mount below. -->
   <template data-project="bcan">
     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
-    <div class="pop-scroll proj-scroll" data-proj-scroll>
-      <div class="proj-grid">
-        <div class="proj-main">
-          <header class="proj-head">
-            <p class="proj-kicker" data-proj-in>Case study · Spring 2026</p>
-            <h2 class="proj-title" id="project-title" data-proj-title>BCAN · Grant Tracker</h2>
-            <p class="proj-lede" data-proj-in>Redesigning a <span class="hl">grant tracker and cashflow page</span> so an <span class="hl">elderly audience</span> can use them with confidence.</p>
-            <dl class="proj-meta" data-proj-in>
-              <div><dt>Scope</dt><dd>Accessibility for elderly users</dd></div>
-              <div><dt>Client</dt><dd>Boston Climate Action Network</dd></div>
-              <div><dt>Year</dt><dd>Spring 2026</dd></div>
-              <div><dt>Industry</dt><dd>Climate action</dd></div>
-              <div><dt>Role</dt><dd>Design lead</dd></div>
-              <div><dt>Tools</dt><dd>FigJam, Figma</dd></div>
-            </dl>
-          </header>
-          <section class="proj-sec" data-shot="0" data-proj-in>
-            <p class="proj-kicker">The client</p>
-            <h3 class="proj-h">A coalition working for climate justice in Boston.</h3>
-            <p>Boston Climate Action Network brings community organizations, policymakers and the City of Boston together to advance climate justice and environmental equity.</p>
-            <p>Its work runs on advocacy, community engagement and inclusive policy, so climate action serves both sustainability and social impact.</p>
-          </section>
-          <section class="proj-sec" data-shot="1">
-            <p class="proj-kicker">The challenge</p>
-            <h3 class="proj-h">Built for people who rely on what feels familiar.</h3>
-            <p>BCAN’s grant tracker and cashflow page are used by an elderly audience.</p>
-            <p>The goal: make both pages more accessible and easier to use, without asking anyone to learn a new way of working.</p>
-          </section>
-          <section class="proj-sec" data-shot="2">
-            <p class="proj-kicker">My role</p>
-            <h3 class="proj-h">Design lead, building a system others can grow.</h3>
-            <p>I organized every component with an atomic structure, so future designers can pick up the system and build on it.</p>
-            <p>Key interactions stayed clear and direct: filters you can always see, and cards you edit in place.</p>
-          </section>
-          <section class="proj-sec" data-shot="3">
-            <p class="proj-kicker">Research</p>
-            <h3 class="proj-h">Borrowing clarity from tools people already know.</h3>
-            <p>We started by studying existing websites and gathering inspiration on Pinterest.</p>
-            <p>Outlook and NEUSearch showed which features make information easier to read and act on.</p>
-          </section>
-          <section class="proj-sec" data-shot="4">
-            <p class="proj-kicker">Exploration</p>
-            <h3 class="proj-h">Three prototypes. One bento.</h3>
-            <p>I built three low-fidelity prototypes of the grant tracker and cashflow pages and presented them to the client.</p>
-            <p>He chose a bento-style layout, close to his original concept.</p>
-          </section>
-          <section class="proj-sec" data-shot="5">
-            <p class="proj-kicker">Refinement</p>
-            <h3 class="proj-h">Everything visible. Nothing hidden.</h3>
-            <p>I refined the bento layout so every piece of information stays on screen.</p>
-            <p>Interactions got simpler, and each card can be edited directly, with no menus to dig through.</p>
-          </section>
-          <section class="proj-sec" data-shot="6">
-            <p class="proj-kicker">Collaboration</p>
-            <h3 class="proj-h">Designers and developers, side by side.</h3>
-            <p>Components were used the same way across every screen, so the system could scale.</p>
-            <p>Designers and developers worked in parallel. Weekly meetings kept us aligned, and feedback from the whole team shaped each iteration.</p>
-          </section>
-          <section class="proj-sec" data-shot="7">
-            <p class="proj-kicker">Outcome</p>
-            <h3 class="proj-h">Approved after playtesting.</h3>
-            <p>The final design is an intuitive, accessible interface the client approved after playtesting.</p>
-            <p>Familiar layouts, visible filters and direct interactions let elderly users move through the site efficiently.</p>
-            <p>And the atomic component structure gives the next designers a clear foundation to build on.</p>
-          </section>
-        </div>
-        <figure class="proj-figure" data-proj-figure>
-          <div class="shot" style="--tint:rgba(158,182,160,0.42)">Image coming · BCAN grant tracker</div>
-          <div class="shot" style="--tint:rgba(124,146,150,0.42)">Image coming · The original pages</div>
-          <div class="shot" style="--tint:rgba(158,182,160,0.42)">Image coming · Atomic component library</div>
-          <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · Research board</div>
-          <div class="shot" style="--tint:rgba(208,128,96,0.42)">Image coming · Three low-fidelity prototypes</div>
-          <div class="shot" style="--tint:rgba(158,182,160,0.42)">Image coming · The bento layout</div>
-          <div class="shot" style="--tint:rgba(64,78,112,0.42)">Image coming · Design and dev handoff</div>
-          <div class="shot" style="--tint:rgba(124,146,150,0.42)">Image coming · Final tracker and cashflow</div>
-        </figure>
-      </div>
-    </div>
+    <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <template data-project="contice">
@@ -878,6 +955,7 @@ button, input, select, textarea { font-family: inherit; }
     </div>
   </template>
 </div>
+<script src="assets/bcan/content.js"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1185,6 +1263,7 @@ class SeasonsScene {
       this.paperAnims?.forEach(a => a.cancel()); this.paperAnims = null; delete pop.dataset.variant;
       this.xpRO?.disconnect(); this.xpRO = null; this.xpAnims?.forEach(a => a.cancel()); this.xpAnims = null;
       this.xpProject = null; this.xpBusy = false; pop.setAttribute('aria-labelledby', 'popup-title');
+      this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
       this.playStop(pop);
       delete el.querySelector('[data-scene-nav]')?.dataset.held; // focus is back on the nav, so :focus-within keeps it shown
     };
@@ -1252,6 +1331,7 @@ class SeasonsScene {
     const src = this.xpParts(lv, id); if (!src.title || !src.shot) return;
     const a = src.title.getBoundingClientRect(), s1 = src.shot.getBoundingClientRect(), fa = parseFloat(getComputedStyle(src.title).fontSize);
     pv.replaceChildren(tpl.content.cloneNode(true));
+    if (id === 'bcan') this.csRender(pv);
     pv.querySelector('[data-proj-figure] > .shot')?.setAttribute('data-on', '');
     pv.querySelector('[data-proj-scroll]').addEventListener('scroll', () => this.projSync(pv), { passive: true });
     delete pv.dataset.hidden; pv.inert = false; lv.inert = true;
@@ -1261,6 +1341,7 @@ class SeasonsScene {
     const title = pv.querySelector('[data-proj-title]'), fig = pv.querySelector('[data-proj-figure]');
     const b = title.getBoundingClientRect(), s2 = fig.getBoundingClientRect(), fb = parseFloat(getComputedStyle(title).fontSize);
     pv.querySelector('[data-proj-back]').focus({ preventScroll: true });
+    if (id === 'bcan') this.csWire(pv);
     const OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
     let anims;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1315,9 +1396,144 @@ class SeasonsScene {
       ];
     }
     this.xpRun(anims, () => {
+      this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
       pv.dataset.hidden = ''; pv.replaceChildren(); anims[0].cancel();
       dst.shot.style.transformOrigin = '';
     });
+  }
+  // ======================================================================
+  // BCAN CASE STUDY — csRender(pv) builds the case study from window.BCAN_CASE (assets/bcan/content.js) into the
+  // project page; csWire(pv) adds its behaviour, all scoped to the page's own scroller:
+  //   reveals (IntersectionObserver adds .is-in; the Before callouts draw in one by one), the sticky section list
+  //   (scroll-spy + buttons that scroll to a section), the before/after compare (range input), the palette shift
+  //   (data-phase="after" once "So here's what I changed" reaches the middle), and the finale video (muted
+  //   autoplay while in view). Reduced motion: no autoplay and no slider sweep; reveals become short fades.
+  // ======================================================================
+  csRender(pv) {
+    const C = window.BCAN_CASE, mount = pv.querySelector('[data-cs-mount]'); if (!C || !mount) return;
+    const A = 'assets/bcan/', big = new Set(['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail']);
+    const img = (name, w, h, alt, sizes = '(max-width: 720px) 92vw, 760px', eager = false) => {
+      const ratio = h / w, s1 = `${A}${name}-1200.webp`;
+      const srcset = big.has(name) ? ` srcset="${s1} 1200w, ${A}${name}-2400.webp ${Math.min(2400, w)}w" sizes="${sizes}"` : '';
+      return `<img src="${s1}"${srcset} width="1200" height="${Math.round(1200 * ratio)}" alt="${alt}" ${eager ? '' : 'loading="lazy" '}decoding="async">`;
+    };
+    const label = t => `<p class="cs-label">${t}</p>`;
+    const cards = C.problem.cards.map(c => {
+      const [x0, y0, x1, y1] = c.crop, cw = x1 - x0, ch = y1 - y0;
+      const pc = (v, base) => (v / base * 100).toFixed(3) + '%';
+      const boxes = c.boxes.map(([n, a, b, r, d], k) => `<span class="cs-box" style="--k:${k};left:${pc(a - x0, cw)};top:${pc(b - y0, ch)};width:${pc(r - a, cw)};height:${pc(d - b, ch)}"><span class="cs-num">${n}</span></span>`).join('');
+      return `<article class="cs-card" id="${c.id}" tabindex="-1" data-cs-reveal>
+        <div class="cs-card__text"><span class="cs-dot" aria-hidden="true"></span><h3>${c.title}</h3><p>${c.desc}</p>
+          <ol class="cs-points">${c.points.map((t, i) => `<li><span class="cs-num" aria-hidden="true">${i + 1}</span><span>${t}</span></li>`).join('')}</ol></div>
+        <div class="cs-shot" style="aspect-ratio:${cw} / ${ch}" role="img" aria-label="${c.alt} Numbered outlines mark the flaws listed beside it.">
+          <img src="${A}${c.img}-1200.webp" alt="" loading="lazy" decoding="async" style="width:${pc(c.w, cw)};left:${pc(-x0, cw)};top:${pc(-y0, ch)}">${boxes}</div>
+      </article>`;
+    }).join('');
+    const pair = (o, id) => `<section class="cs-sec cs-pair" id="${id}" tabindex="-1" data-cs-reveal>
+        <div>${label(o.label)}<h3 class="cs-head">${o.head}</h3><p class="cs-body">${o.body}</p></div><p class="cs-pull">${o.pull}</p></section>`;
+    const P = C.process, S = C.system, F = C.final, O = C.outcome, D = C.demo, SH = C.shift;
+    mount.outerHTML = `<div class="cs" data-cs data-phase="before">
+      <nav class="cs-nav" aria-label="Case study sections">${C.nav.map(([id, t]) => `<button type="button" data-cs-go="${id}">${t}</button>`).join('')}</nav>
+      <div class="cs-main">
+        <header class="cs-hero cs-sec" id="cs-overview" tabindex="-1">
+          <p class="cs-label" data-proj-in>${C.hero.kicker}</p>
+          <h2 class="proj-title" id="project-title" data-proj-title>${C.hero.title}</h2>
+          <p class="proj-lede" data-proj-in>${C.hero.lede}</p>
+          <figure class="cs-hero__fig" data-proj-figure>${img(C.hero.img, C.hero.imgW, C.hero.imgH, C.hero.alt, '(max-width: 720px) 92vw, 860px', true)}</figure>
+          <div data-cs-reveal><dl class="cs-facts">${C.facts.map(([k, v]) => `<div><dt class="cs-label">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          <p class="cs-body cs-about">${C.about}</p></div>
+        </header>
+        <div class="cs-sec" id="cs-context" tabindex="-1">${pair(C.context, 'cs-context-a')}${pair(C.challenge, 'cs-challenge')}</div>
+        <section class="cs-sec" id="cs-problem" tabindex="-1">
+          <div class="cs-intro" data-cs-reveal>${label(C.problem.label)}<h3 class="cs-head">${C.problem.head}</h3><p class="cs-body">${C.problem.body}</p></div>
+          <div class="cs-cards">${cards}</div>
+        </section>
+        <section class="cs-sec cs-shift" id="cs-shift" tabindex="-1" data-cs-shift>
+          <div class="cs-intro" data-cs-reveal>${label(SH.label)}<h3 class="cs-head">${SH.head}</h3><p class="cs-body">${SH.body}</p></div>
+          <div class="cs-compare" data-cs-compare data-cs-reveal>
+            <img src="${A}${SH.after}-1200.webp" alt="${SH.afterAlt}" loading="lazy" decoding="async">
+            <img class="cs-compare__before" src="${A}${SH.before}-1200.webp" alt="${SH.beforeAlt}" loading="lazy" decoding="async">
+            <span class="cs-compare__tag cs-compare__tag--b" aria-hidden="true">Before</span><span class="cs-compare__tag cs-compare__tag--a" aria-hidden="true">After</span>
+            <span class="cs-compare__bar" aria-hidden="true"><span class="cs-compare__knob">⇆</span></span>
+            <input type="range" min="0" max="100" value="50" aria-label="${SH.hint}" aria-valuetext="50% before">
+          </div>
+          <p class="cs-hint">${SH.hint}</p>
+        </section>
+        <div class="cs-after">
+          <section class="cs-sec" id="cs-process" tabindex="-1">
+            <div class="cs-intro" data-cs-reveal>${label(P.label)}<h3 class="cs-head">${P.head}</h3><p class="cs-body">${P.body}</p></div>
+            <div class="cs-pair" style="margin-top:44px;align-items:center" data-cs-reveal>
+              <figure class="cs-figure">${img(P.img, P.imgW, P.imgH, P.alt, '(max-width: 720px) 92vw, 420px')}</figure>
+              <div class="cs-stats" style="grid-template-columns:1fr">${P.stats.map(([n, t]) => `<div class="cs-stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div>
+            </div>
+            ${P.beats.map(([h, b]) => `<div class="cs-pair" style="margin-top:72px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
+          </section>
+          <section class="cs-sec" id="cs-system" tabindex="-1">
+            <div class="cs-intro" data-cs-reveal>${label(S.label)}<h3 class="cs-head">${S.head}</h3><p class="cs-body">${S.body}</p></div>
+            <ol class="cs-ladder">${S.levels.map(([t, d, im, w, h, alt]) => `<li class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure">${img(im, w, h, alt, '(max-width: 720px) 88vw, 520px')}</figure></li>`).join('')}</ol>
+          </section>
+          <section class="cs-sec" id="cs-final" tabindex="-1">
+            <div class="cs-intro" data-cs-reveal>${label(F.label)}<h3 class="cs-head">${F.head}</h3></div>
+            <div class="cs-screens">${F.screens.map(sc => {
+              const fx = sc.fixes ? `<div class="cs-fixes">${sc.fixes.reduce((a, v, i, arr) => (i % 2 ? a : a.concat([[v, arr[i + 1]]])), []).map(([id, n]) => `<button class="cs-fix" type="button" data-cs-go="${id}">Fixes “${n}” <span aria-hidden="true">↑</span></button>`).join('')}</div>` : '';
+              return `<article class="cs-screen" data-cs-reveal><div class="cs-screen__text"><p class="cs-label">${sc.name}</p><h3>${sc.head}</h3><p>${sc.body}</p>${fx}</div>
+                <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, '(max-width: 720px) 92vw, 620px')}</figure></article>`;
+            }).join('')}</div>
+          </section>
+          <section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">
+            <div class="cs-intro" data-cs-reveal>${label(O.label)}<h3 class="cs-head">${O.head}</h3><p class="cs-body">${O.body}</p></div>
+            <div class="cs-pillars" data-cs-reveal>${O.pillars.map(([t, s]) => `<div class="cs-pillar"><strong>${t}</strong><span>${s}</span></div>`).join('')}</div>
+            <p class="cs-body" data-cs-reveal>${O.after}</p>
+          </section>
+          <section class="cs-sec cs-demo" id="cs-demo" tabindex="-1">
+            ${label(D.label)}<h3 class="cs-head">${D.head}</h3>
+            <figure class="cs-player" data-cs-reveal><video data-cs-video src="${A}${D.video}" poster="${A}${D.poster}" width="${D.w}" height="${D.h}" muted playsinline loop controls preload="none"></video>
+              <figcaption>${D.caption}</figcaption></figure>
+            <p class="cs-closing" data-cs-reveal>${D.closing}</p>
+          </section>
+        </div>
+      </div>
+    </div>`;
+  }
+  csWire(pv) {
+    const root = pv.querySelector('[data-cs]'), sc = pv.querySelector('[data-proj-scroll]'); if (!root || !sc) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, obs = [];
+    // reveals
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { root: sc, threshold: 0.18 });
+    root.querySelectorAll('[data-cs-reveal]').forEach(n => io.observe(n)); obs.push(io);
+    // section list: scroll-spy and jump buttons (also the "Fixes …" links back to the teardown)
+    const nav = [...root.querySelectorAll('.cs-nav [data-cs-go]')];
+    const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.forEach(b => b.setAttribute('aria-current', String(b.dataset.csGo === e.target.id))); }),
+      { root: sc, rootMargin: '-35% 0px -60% 0px' });
+    nav.forEach(b => { const t = root.querySelector('#' + b.dataset.csGo); if (t) spy.observe(t); }); obs.push(spy);
+    root.addEventListener('click', e => {
+      const b = e.target.closest('[data-cs-go]'); if (!b) return;
+      const t = root.querySelector('#' + b.dataset.csGo); if (!t) return;
+      sc.scrollTo({ top: sc.scrollTop + t.getBoundingClientRect().top - sc.getBoundingClientRect().top - 16, behavior: reduce ? 'auto' : 'smooth' });
+      t.focus({ preventScroll: true });
+    });
+    // palette shift at "So here's what I changed": muted grey before, white + BostonCAN orange after
+    const shift = root.querySelector('[data-cs-shift]');
+    const onScroll = () => { root.dataset.phase = shift.getBoundingClientRect().top < sc.getBoundingClientRect().top + sc.clientHeight * 0.5 ? 'after' : 'before'; };
+    sc.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // before / after compare: the slider moves the divide; it sweeps once from mostly-before to the middle on reveal
+    const cmp = root.querySelector('[data-cs-compare]'), range = cmp?.querySelector('input');
+    const setX = v => { cmp.style.setProperty('--x', v + '%'); range.value = v; range.setAttribute('aria-valuetext', `${Math.round(v)}% before`); };
+    range?.addEventListener('input', () => setX(+range.value));
+    if (cmp && !reduce) {
+      const once = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; once.disconnect();
+        const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - k, 3); setX(88 - 38 * e); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step); }, { root: sc, threshold: 0.6 });
+      once.observe(cmp); obs.push(once);
+    }
+    // finale: muted autoplay while at least half the player is in view; pause when it leaves
+    const vid = root.querySelector('[data-cs-video]');
+    if (vid) {
+      const vio = new IntersectionObserver(es => { const e = es[0];
+        if (e.isIntersecting && !reduce) { vid.preload = 'auto'; vid.play().catch(() => {}); } else if (!e.isIntersecting) vid.pause(); }, { root: sc, threshold: 0.5 });
+      vio.observe(vid); obs.push(vio);
+    }
+    this.csObs = obs;
   }
   xpRun(anims, done) {
     this.xpBusy = true; this.xpAnims = anims;

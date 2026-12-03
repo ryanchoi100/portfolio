@@ -68,6 +68,11 @@ typography:
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.7
+  case-study:
+    fontFamily: "Inter, myriad-pro, Source Sans 3, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
   glass: "9px"
   thumb: "6px"
@@ -243,6 +248,9 @@ One gently curved corner (`rounded.glass`, 9px) on every glass surface: label, p
 
 ### Project Grid (Interfaces)
 *Four projects, each a picture with its name pinned on.* The boat's page is a grid of four project cards (2 × 2 on desktop, one column on phones): BHO (Blue Hill Observatory), BCAN, Contice and Amealgo. Each card is an image with the site's 9px corners and the resting shadow. A frost chip on its lower left carries the name (600) and year (muted), if known. Interfaces has no × button: Escape or a click outside the panel closes it, Back leaves a project, and focus starts on the first card. On desktop the four images fill the panel's content box as a 2 × 2 grid with no scrolling. The gap between images equals the panel's padding, so every image has the same margin all round, to the panel's edge and to its neighbours (about 36px). Image proportions adapt to the screen, and real images cover their box. The one-line description appears in the gap just below its image (8px down, cut to one line), so it never changes the spacing. The grid never clips, so a lifted card and its shadow always show in full. On phones (720px and below) the cards stack in one scrolling column of 16:10 images, each with its description always shown below, separated by the same panel-padding gap (about 18px). Below each image is room for a one-line description (body small, muted). It is hidden at rest and rises 4px into view over 260ms on hover or keyboard focus. Touch screens, which cannot hover, always show it. Hovering also lifts the image 3px with the Lifted shadow. Clicking a card opens its case study. Contice and Amealgo have labelled placeholder pages until their details are added. Reduced motion: the description fades with no rise, and the image doesn't lift.
+
+### BCAN Case Study (signature)
+*A before/after story in two palettes.* The BCAN card opens a long-form case study inside the project page, built from `assets/bcan/content.js`. A sticky section list sits on the left (hidden below 1080px). Sections are small uppercase labels with big sentence-case heads and one or two sentences of copy, with pull lines and stat tiles carrying the weight. The teardown is a stack of three Before cards: a grey card with pink fading in from the right, a red dot, a bold 2–3 word problem, one muted line and a numbered list, beside the cropped Before screenshot. Numbered red outlines are drawn over the screenshot (not baked in) and draw in one by one on reveal; the numbers match the list, so colour is never the only signal. At "So here's what I changed" the whole page shifts from muted grey to white, and from the site's type to the owner's own design system: Inter, with BostonCAN orange #E16F39. A drag slider compares the old and new dashboards and sweeps once on reveal. Then come the process (lo-fi wireframes and stat tiles), the design system as an atoms → molecules → organisms → pages ladder, and five final screens alternating left and right, each linking back to the flaw it fixes. It ends with the outcome pillars and a muted walkthrough video that autoplays in view, with controls. Reveals are 600ms fade-ups; under reduced motion they are 150ms fades, with no slider sweep and no autoplay.
 
 ### Case Study (signature)
 *The card becomes the page.* A project opens inside the same panel. A frost Back button and the "Interfaces" crumb sit top-left (Interfaces has no × button). Below them the story (left) scrolls past a sticky 16:10 figure (right), the same shape as the cards so a card morphs into it without distortion. The story is a kicker, the Display title, a lede, a hairline-topped meta grid (Scope, Client, Year…), then generous sections, each made of a kicker, a Heading headline and two or three short Body long paragraphs. The figure cross-fades (450ms, settling from 1.03 scale) to the image of the section crossing the middle of the scroller. On phones the figure sticks to the top on paper-back so the story scrolls under it.
