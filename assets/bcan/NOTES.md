@@ -21,6 +21,6 @@ The first option in each list is the one on the page. Swap any of them in `conte
 | Finale | See it in motion. | The tracker, live. · Walk through it. |
 
 ## Flagged in the designs (not changed)
-- “Fixes …” buttons use #E16F39 text on white to match the design system; that pairing is about 3.2:1 contrast, below the 4.5:1 guideline for 14px text. A darker orange, or 18px+ bold text, would pass.
+- Section labels use #E16F39 on white to match the design system; that pairing is about 3.2:1 contrast, below the 4.5:1 guideline for 15px semibold text. A darker orange (for example #B8531F) or 18px+ bold labels would pass.
 - The final Dashboard's legends read “Recieved” / “Unrecieved” (same typo as the old design). The teardown therefore doesn't call out that typo.
 - The final Dashboard's “Money Received by Year” labels two bars “2025”.

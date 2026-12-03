@@ -107,26 +107,21 @@
   },
   "cashflow": {
     "source": "CashFlow.png",
-    "crop": [
-      0,
-      0,
-      3764,
-      1317
-    ],
+    "crop": "all four frames rearranged into a 2 x 2 grid with 100px spacing",
     "size": [
-      3764,
-      1317
+      3756,
+      2534
     ],
     "files": [
       {
         "file": "cashflow-1200.webp",
         "w": 1200,
-        "h": 420
+        "h": 810
       },
       {
         "file": "cashflow-2400.webp",
         "w": 2400,
-        "h": 840
+        "h": 1619
       }
     ]
   },
@@ -273,24 +268,24 @@
   "grants-main": {
     "source": "Grants.png",
     "crop": [
-      98,
-      98,
-      1829,
-      1215
+      100,
+      100,
+      1828,
+      1217
     ],
     "size": [
-      1731,
+      1728,
       1117
     ],
     "files": [
       {
         "file": "grants-main-1200.webp",
         "w": 1200,
-        "h": 774
+        "h": 776
       },
       {
         "file": "grants-main-2400.webp",
-        "w": 1731,
+        "w": 1728,
         "h": 1117
       }
     ]
@@ -298,40 +293,50 @@
   "grants-filters": {
     "source": "Grants.png",
     "crop": [
-      436,
-      2583,
-      1815,
-      2914
+      100,
+      2534,
+      1828,
+      3651
     ],
     "size": [
-      1379,
-      331
+      1728,
+      1117
     ],
     "files": [
       {
         "file": "grants-filters-1200.webp",
         "w": 1200,
-        "h": 288
+        "h": 776
+      },
+      {
+        "file": "grants-filters-2400.webp",
+        "w": 1728,
+        "h": 1117
       }
     ]
   },
   "grants-edit": {
     "source": "Grants.png",
     "crop": [
-      489,
-      1344,
-      1431,
-      2408
+      100,
+      1317,
+      1828,
+      2434
     ],
     "size": [
-      942,
-      1064
+      1728,
+      1117
     ],
     "files": [
       {
         "file": "grants-edit-1200.webp",
-        "w": 942,
-        "h": 1064
+        "w": 1200,
+        "h": 776
+      },
+      {
+        "file": "grants-edit-2400.webp",
+        "w": 1728,
+        "h": 1117
       }
     ]
   },
