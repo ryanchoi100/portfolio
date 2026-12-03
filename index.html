@@ -368,20 +368,30 @@ button, input, select, textarea { font-family: inherit; }
    big sentence-case heads, short copy, generous space. The page starts on a muted grey ("before") and turns
    white with BostonCAN orange and Inter ("after", the owner's own design system) at "So here's what I changed".
    ====================================================================== */
-.popup[data-page="experience"] .proj-scroll:has(.cs) { margin-top: 10px; padding: 0; margin-inline: 0; }
+.popup[data-page="experience"] .popup__panel:has(.xp[data-view="project"] .cs) { padding: 0; overflow: hidden; }   /* the case study fills the pop-up */
+.xp-view--project:has(.cs) > .proj-bar { display: none; }   /* Back lives in the section list instead */
+.popup[data-page="experience"] .proj-scroll:has(.cs) { margin: 0; padding: 0; }
 .cs {
   --cs-ink: var(--lake-ink); --cs-muted: var(--lake-ink-muted); --cs-line: var(--hairline); --cs-bg: rgba(246, 244, 243, 0.94);
   --cs-red: #d7263d; --cs-pink: rgba(255, 196, 204, 0.75);
   --cs-orange: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;
   position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
-  padding: clamp(28px, 4vw, 56px) clamp(20px, 3.5vw, 52px) 72px; border-radius: var(--radius-glass);
+  min-height: 100%; box-sizing: border-box; padding: clamp(32px, 4.5vw, 64px) clamp(20px, 4vw, 64px) 80px; border-radius: 0;
   background: var(--cs-bg); color: var(--cs-ink); transition: background-color 700ms var(--ease-out), color 700ms var(--ease-out);
 }
 .cs[data-phase="after"] { --cs-bg: #ffffff; --cs-ink: var(--cs-dark); --cs-muted: #5f6870; --cs-line: rgba(33, 37, 41, 0.1); }
 .cs b { font-weight: 600; color: var(--cs-ink); }
 /* sticky section list */
-.cs-nav { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
-.cs-nav button {
+.cs-nav { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+.cs-back {
+  display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; min-height: 40px; margin: 0 0 18px -8px; padding: 0 8px; border: 0; border-radius: 6px;
+  background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--cs-ink); cursor: pointer;
+}
+.cs-back span { display: inline-block; font-size: 18px; transition: transform var(--dur-hover) var(--ease-out); }
+.cs-back:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 0; }
+@media (hover: hover) and (pointer: fine) { .cs-back:hover span { transform: translateX(-3px); } }
+.cs-back--top { display: none; }
+.cs-nav button:not(.cs-back) {
   display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 6px;
   background: none; font: inherit; font-size: 13px; color: var(--cs-muted); text-align: left; cursor: pointer;
   transition: color 200ms ease, background-color 200ms ease;
@@ -393,6 +403,8 @@ button, input, select, textarea { font-family: inherit; }
 .cs-nav button:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 0; }
 .cs-main { min-width: 0; display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); }
 .cs-main :is(h2, h3, h4, p) { margin: 0; }
+.cs :is(p, li, figcaption, dd, span) { text-wrap: pretty; }
+.cs :is(h2, h3, h4) { text-wrap: balance; }
 .cs-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-muted); }
 .cs-head { font-size: clamp(26px, 3vw, 40px); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
 .cs-body { font-size: 17px; line-height: 1.6; color: var(--cs-muted); max-width: 52ch; text-wrap: pretty; }
@@ -401,8 +413,8 @@ button, input, select, textarea { font-family: inherit; }
 .cs-intro .cs-label { grid-column: 1 / -1; }
 /* hero */
 .cs-hero { display: flex; flex-direction: column; gap: 18px; }
-.cs-hero .proj-title { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.02em; max-width: 16ch; }
-.cs-hero .proj-lede { font-size: 19px; max-width: 46ch; }
+.cs-hero .proj-title { font-size: clamp(28px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; max-width: none; text-wrap: nowrap; }
+.cs-hero .proj-lede { font-size: clamp(17px, 1.6vw, 21px); max-width: 60ch; }
 .cs-hero__fig { position: relative; margin: 18px 0 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-glass); box-shadow: 0 18px 40px rgba(20, 28, 38, 0.16); }
 .cs-hero__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cs-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; margin: 0; padding-top: 26px; border-top: 1px solid var(--cs-line); }
@@ -466,8 +478,8 @@ button, input, select, textarea { font-family: inherit; }
 .cs-step::before { content: ""; position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--cs-orange); box-sizing: border-box; }
 .cs-step h4 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
 .cs-step p { font-size: 15px; line-height: 1.55; color: var(--cs-muted); }
-.cs-step .cs-figure { max-height: 460px; }
-.cs-step .cs-figure img { object-fit: cover; object-position: top; max-height: 460px; }
+.cs-step .cs-figure--tall { max-height: 460px; }
+.cs-step .cs-figure--tall img { object-fit: cover; object-position: top; max-height: 460px; }
 /* final screens: alternating */
 .cs-screens { display: flex; flex-direction: column; gap: 96px; margin-top: 52px; }
 .cs-screen { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(24px, 3.5vw, 48px); align-items: center; }
@@ -477,16 +489,26 @@ button, input, select, textarea { font-family: inherit; }
 .cs-screen__text h3 { font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 .cs-screen__text p { font-size: 15px; line-height: 1.6; color: var(--cs-muted); }
 .cs-fixes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.cs-fix { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(225, 111, 57, 0.35);
-  background: #fdf1eb; color: #a3451b; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 200ms ease; }
-.cs-fix:hover { background: #fbe2d5; }
+.cs-fix { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 0;
+  background: var(--cs-orange); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: filter 200ms ease, transform 120ms var(--ease-out); }
+.cs-fix:hover { filter: brightness(1.06); }
+.cs-fix:active { transform: scale(0.97); }
 .cs-fix:focus-visible { outline: 2px solid var(--cs-dark); outline-offset: 2px; }
 /* outcome */
-.cs-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
-.cs-pillar { padding: 22px; border-radius: var(--radius-glass); background: var(--cs-dark); color: #fff; }
-.cs-pillar strong { display: block; font-size: 20px; font-weight: 600; }
-.cs-pillar span { display: block; margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.72); }
-.cs-main .cs-outcome .cs-body:last-child { margin-top: 28px; }
+.cs-outcome__band { display: flex; flex-direction: column; gap: 14px; padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius-glass); background: var(--cs-orange); color: #fff; }
+.cs-outcome__band .cs-label, .cs-outcome__band .cs-head, .cs-outcome__band .cs-body, .cs-outcome__band b { color: #fff; }
+.cs-outcome__band .cs-head { font-size: clamp(30px, 4vw, 52px); }
+.cs-outcome__band .cs-body { opacity: 0.95; max-width: 46ch; }
+.cs-outcome__band > div { display: flex; flex-direction: column; gap: 14px; }
+.cs-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.cs-pillar { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-glass); background: #fdf1eb; }
+.cs-pillar__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #f2f2f2; }
+.cs-pillar__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.cs-pillar__text { padding: 16px 18px 18px; }
+.cs-pillar strong { display: block; font-size: 19px; font-weight: 600; color: var(--cs-dark); }
+.cs-pillar span { display: block; margin-top: 4px; font-size: 14px; color: var(--cs-muted); }
+.cs-main .cs-outcome > .cs-body { margin-top: 32px; }
 /* finale */
 .cs-demo { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .cs-demo .cs-body { margin-inline: auto; }
@@ -501,13 +523,15 @@ button, input, select, textarea { font-family: inherit; }
 @media (max-width: 1080px) {
   .cs { grid-template-columns: minmax(0, 1fr); }
   .cs-nav { display: none; }
+  .cs-back--top { display: inline-flex; position: sticky; top: 12px; z-index: 5; justify-self: start; margin: 0 0 8px; padding: 0 14px 0 10px;
+    background: var(--frost-lit); -webkit-backdrop-filter: var(--frost-filter); backdrop-filter: var(--frost-filter); border: var(--frost-border); border-radius: var(--radius-glass); box-shadow: var(--shadow-resting); }
 }
 @media (max-width: 720px) {
   .cs { padding: 24px 16px 56px; }
   .cs-intro, .cs-pair, .cs-card, .cs-step, .cs-screen, .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   .cs-screen:nth-child(even) > .cs-screen__text { order: 0; }
   .cs-card { padding: 22px 0 0 22px; }
-  .cs-facts, .cs-stats, .cs-pillars { grid-template-columns: minmax(0, 1fr); }
+  .cs-facts, .cs-stats, .cs-pillars, .cs-outcome__band { grid-template-columns: minmax(0, 1fr); }
   .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -728,7 +752,7 @@ button, input, select, textarea { font-family: inherit; }
         <div class="pop-thumb pop-portrait" data-reveal>Portrait</div>
         <div>
           <section class="pop-section pop-prose" data-reveal>
-            <p>I’m <span class="hl">Ryan Choi</span>, a UI/UX and brand designer studying Computer Science and Design at Northeastern University in Boston. My work runs from naming, logos and ADA-compliant colour palettes to logo animation, Figma prototypes, usability testing and design systems.</p>
+            <p>I’m <span class="hl">Ryan Choi</span>, a UI/UX and brand designer studying Computer Science and Design at Northeastern University in Boston. My work runs from naming, logos and ADA-compliant color palettes to logo animation, Figma prototypes, usability testing and design systems.</p>
             <p>Right now I’m leading design for <span class="hl">Blue Hill Observatory</span>’s weather-records website through Code4Community, after working at <span class="hl">Sagetopia</span> as a UI and motion design associate, animating logos and building client web pages. Before that I led UI/UX design for a grant-tracking platform with the <span class="hl">Boston Climate Action Network</span>, and I studied typography and graphic design at the <span class="hl">Basel School of Design</span>.</p>
           </section>
           <section class="pop-section" data-reveal>
@@ -1340,7 +1364,7 @@ class SeasonsScene {
     pop.setAttribute('aria-labelledby', 'project-title');
     const title = pv.querySelector('[data-proj-title]'), fig = pv.querySelector('[data-proj-figure]');
     const b = title.getBoundingClientRect(), s2 = fig.getBoundingClientRect(), fb = parseFloat(getComputedStyle(title).fontSize);
-    pv.querySelector('[data-proj-back]').focus({ preventScroll: true });
+    [...pv.querySelectorAll('[data-proj-back]')].find(n => n.getClientRects().length)?.focus({ preventScroll: true });
     if (id === 'bcan') this.csWire(pv);
     const OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
     let anims;
@@ -1411,14 +1435,19 @@ class SeasonsScene {
   // ======================================================================
   csRender(pv) {
     const C = window.BCAN_CASE, mount = pv.querySelector('[data-cs-mount]'); if (!C || !mount) return;
-    const A = 'assets/bcan/', big = new Set(['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail']);
+    const A = 'assets/bcan/', big = new Set(['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail', 'grants-main']);
     const img = (name, w, h, alt, sizes = '(max-width: 720px) 92vw, 760px', eager = false) => {
       const ratio = h / w, s1 = `${A}${name}-1200.webp`;
       const srcset = big.has(name) ? ` srcset="${s1} 1200w, ${A}${name}-2400.webp ${Math.min(2400, w)}w" sizes="${sizes}"` : '';
       return `<img src="${s1}"${srcset} width="1200" height="${Math.round(1200 * ratio)}" alt="${alt}" ${eager ? '' : 'loading="lazy" '}decoding="async">`;
     };
+    // no orphans: the last two words of every line of copy are joined by a no-break space (on top of text-wrap: pretty,
+    // so it also holds in browsers without it); text inside tags is left alone
+    const nb = t => typeof t === 'string' ? t.replace(/ ([^ <>]+(?:<\/[a-z]+>)?[.,!?…”’]*)$/i, '&nbsp;$1') : t;
+    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title)$/.test(k) ? o[k] : fix(o[k]); return r; } return nb(o); };
+    const C2 = fix(C);
     const label = t => `<p class="cs-label">${t}</p>`;
-    const cards = C.problem.cards.map(c => {
+    const cards = C2.problem.cards.map(c => {
       const [x0, y0, x1, y1] = c.crop, cw = x1 - x0, ch = y1 - y0;
       const pc = (v, base) => (v / base * 100).toFixed(3) + '%';
       const boxes = c.boxes.map(([n, a, b, r, d], k) => `<span class="cs-box" style="--k:${k};left:${pc(a - x0, cw)};top:${pc(b - y0, ch)};width:${pc(r - a, cw)};height:${pc(d - b, ch)}"><span class="cs-num">${n}</span></span>`).join('');
@@ -1431,21 +1460,22 @@ class SeasonsScene {
     }).join('');
     const pair = (o, id) => `<section class="cs-sec cs-pair" id="${id}" tabindex="-1" data-cs-reveal>
         <div>${label(o.label)}<h3 class="cs-head">${o.head}</h3><p class="cs-body">${o.body}</p></div><p class="cs-pull">${o.pull}</p></section>`;
-    const P = C.process, S = C.system, F = C.final, O = C.outcome, D = C.demo, SH = C.shift;
+    const P = C2.process, S = C2.system, F = C2.final, O = C2.outcome, D = C2.demo, SH = C2.shift;
     mount.outerHTML = `<div class="cs" data-cs data-phase="before">
-      <nav class="cs-nav" aria-label="Case study sections">${C.nav.map(([id, t]) => `<button type="button" data-cs-go="${id}">${t}</button>`).join('')}</nav>
+      <button class="cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
+      <nav class="cs-nav" aria-label="Case study sections"><button class="cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${C.nav.map(([id, t]) => `<button type="button" data-cs-go="${id}">${t}</button>`).join('')}</nav>
       <div class="cs-main">
         <header class="cs-hero cs-sec" id="cs-overview" tabindex="-1">
           <p class="cs-label" data-proj-in>${C.hero.kicker}</p>
           <h2 class="proj-title" id="project-title" data-proj-title>${C.hero.title}</h2>
-          <p class="proj-lede" data-proj-in>${C.hero.lede}</p>
+          <p class="proj-lede" data-proj-in>${C2.hero.lede}</p>
           <figure class="cs-hero__fig" data-proj-figure>${img(C.hero.img, C.hero.imgW, C.hero.imgH, C.hero.alt, '(max-width: 720px) 92vw, 860px', true)}</figure>
           <div data-cs-reveal><dl class="cs-facts">${C.facts.map(([k, v]) => `<div><dt class="cs-label">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-          <p class="cs-body cs-about">${C.about}</p></div>
+          <p class="cs-body cs-about">${C2.about}</p></div>
         </header>
-        <div class="cs-sec" id="cs-context" tabindex="-1">${pair(C.context, 'cs-context-a')}${pair(C.challenge, 'cs-challenge')}</div>
+        <div class="cs-sec" id="cs-context" tabindex="-1">${pair(C2.context, 'cs-context-a')}${pair(C2.challenge, 'cs-challenge')}</div>
         <section class="cs-sec" id="cs-problem" tabindex="-1">
-          <div class="cs-intro" data-cs-reveal>${label(C.problem.label)}<h3 class="cs-head">${C.problem.head}</h3><p class="cs-body">${C.problem.body}</p></div>
+          <div class="cs-intro" data-cs-reveal>${label(C2.problem.label)}<h3 class="cs-head">${C2.problem.head}</h3><p class="cs-body">${C2.problem.body}</p></div>
           <div class="cs-cards">${cards}</div>
         </section>
         <section class="cs-sec cs-shift" id="cs-shift" tabindex="-1" data-cs-shift>
@@ -1470,7 +1500,7 @@ class SeasonsScene {
           </section>
           <section class="cs-sec" id="cs-system" tabindex="-1">
             <div class="cs-intro" data-cs-reveal>${label(S.label)}<h3 class="cs-head">${S.head}</h3><p class="cs-body">${S.body}</p></div>
-            <ol class="cs-ladder">${S.levels.map(([t, d, im, w, h, alt]) => `<li class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure">${img(im, w, h, alt, '(max-width: 720px) 88vw, 520px')}</figure></li>`).join('')}</ol>
+            <ol class="cs-ladder">${S.levels.map(([t, d, im, w, h, alt]) => `<li class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 520px')}</figure></li>`).join('')}</ol>
           </section>
           <section class="cs-sec" id="cs-final" tabindex="-1">
             <div class="cs-intro" data-cs-reveal>${label(F.label)}<h3 class="cs-head">${F.head}</h3></div>
@@ -1481,8 +1511,8 @@ class SeasonsScene {
             }).join('')}</div>
           </section>
           <section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">
-            <div class="cs-intro" data-cs-reveal>${label(O.label)}<h3 class="cs-head">${O.head}</h3><p class="cs-body">${O.body}</p></div>
-            <div class="cs-pillars" data-cs-reveal>${O.pillars.map(([t, s]) => `<div class="cs-pillar"><strong>${t}</strong><span>${s}</span></div>`).join('')}</div>
+            <div class="cs-outcome__band" data-cs-reveal><div>${label(O.label)}<h3 class="cs-head">${O.head}</h3></div><p class="cs-body">${O.body}</p></div>
+            <div class="cs-pillars" data-cs-reveal>${O.pillars.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 300px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>
             <p class="cs-body" data-cs-reveal>${O.after}</p>
           </section>
           <section class="cs-sec cs-demo" id="cs-demo" tabindex="-1">

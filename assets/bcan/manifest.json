@@ -269,5 +269,70 @@
         "h": 1000
       }
     ]
+  },
+  "grants-main": {
+    "source": "Grants.png",
+    "crop": [
+      98,
+      98,
+      1829,
+      1215
+    ],
+    "size": [
+      1731,
+      1117
+    ],
+    "files": [
+      {
+        "file": "grants-main-1200.webp",
+        "w": 1200,
+        "h": 774
+      },
+      {
+        "file": "grants-main-2400.webp",
+        "w": 1731,
+        "h": 1117
+      }
+    ]
+  },
+  "grants-filters": {
+    "source": "Grants.png",
+    "crop": [
+      436,
+      2583,
+      1815,
+      2914
+    ],
+    "size": [
+      1379,
+      331
+    ],
+    "files": [
+      {
+        "file": "grants-filters-1200.webp",
+        "w": 1200,
+        "h": 288
+      }
+    ]
+  },
+  "grants-edit": {
+    "source": "Grants.png",
+    "crop": [
+      489,
+      1344,
+      1431,
+      2408
+    ],
+    "size": [
+      942,
+      1064
+    ],
+    "files": [
+      {
+        "file": "grants-edit-1200.webp",
+        "w": 942,
+        "h": 1064
+      }
+    ]
   }
 }
