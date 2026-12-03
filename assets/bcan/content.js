@@ -18,7 +18,7 @@ window.BCAN_CASE = {
   },
   facts: [
     ['Scope', 'Improve accessibility towards elderly users'],
-    ['Client', 'Boston Climate Action Network (BostonCAN)'],
+    ['Client', 'Boston Climate Action Network'],
     ['Timeline', 'Jan – Apr 2026'],
     ['Industry', 'Climate action'],
     ['Role', 'Design Lead'],
@@ -151,7 +151,7 @@ window.BCAN_CASE = {
     // each pillar is shown with the part of the design that delivers it
     pillars: [
       ['Familiar layouts', 'A list and its details, side by side.', 'grants-main', 1728, 1117, 'The grants page: a list of grants beside the selected grant’s details.'],
-      ['Visible filters', 'Always on screen, one tap away.', 'grants-filters', 1366, 269, 'The filter bar with the Due Date filter open: direction and date range.'],
+      ['Visible filters', 'Always on screen, one tap away.', 'grants-filters', 1366, 270, 'The filter bar with the Due Date filter open: direction and date range.'],
       ['Direct interactions', 'Every field edited in place.', 'grants-edit', 1029, 1115, 'The edit dialog: grant name, status, description, dates, contacts and documents.'],
     ],
     after: 'Together they let elderly users <b>navigate the site efficiently</b>, and the atomic components left a clear foundation for future iterations and development.',

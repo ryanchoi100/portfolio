@@ -296,23 +296,23 @@
       438,
       2650,
       1804,
-      2919
+      2920
     ],
-    "note": "filter chips and the open Due Date popover only",
+    "note": "filter chips and the Due Date popover only; the grant list and details behind the popover are filled with the page background (#f2f2f2)",
     "size": [
       1366,
-      269
+      270
     ],
     "files": [
       {
         "file": "grants-filters-1200.webp",
         "w": 1200,
-        "h": 236
+        "h": 237
       },
       {
         "file": "grants-filters-2400.webp",
         "w": 1366,
-        "h": 269
+        "h": 270
       }
     ]
   },
