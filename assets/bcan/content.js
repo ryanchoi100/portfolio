@@ -151,8 +151,8 @@ window.BCAN_CASE = {
     // each pillar is shown with the part of the design that delivers it
     pillars: [
       ['Familiar layouts', 'A list and its details, side by side.', 'grants-main', 1728, 1117, 'The grants page: a list of grants beside the selected grant’s details.'],
-      ['Visible filters', 'Always on screen, one tap away.', 'grants-filters', 1728, 1117, 'The grants page with the Due Date filter open: direction and date range.'],
-      ['Direct interactions', 'Every field edited in place.', 'grants-edit', 1728, 1117, 'The grants page with a grant open for editing: name, status, description, dates and contacts.'],
+      ['Visible filters', 'Always on screen, one tap away.', 'grants-filters', 1366, 269, 'The filter bar with the Due Date filter open: direction and date range.'],
+      ['Direct interactions', 'Every field edited in place.', 'grants-edit', 1029, 1115, 'The edit dialog: grant name, status, description, dates, contacts and documents.'],
     ],
     after: 'Together they let elderly users <b>navigate the site efficiently</b>, and the atomic components left a clear foundation for future iterations and development.',
   },

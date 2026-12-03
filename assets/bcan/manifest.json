@@ -293,50 +293,52 @@
   "grants-filters": {
     "source": "Grants.png",
     "crop": [
-      100,
-      2534,
-      1828,
-      3651
+      438,
+      2650,
+      1804,
+      2919
     ],
+    "note": "filter chips and the open Due Date popover only",
     "size": [
-      1728,
-      1117
+      1366,
+      269
     ],
     "files": [
       {
         "file": "grants-filters-1200.webp",
         "w": 1200,
-        "h": 776
+        "h": 236
       },
       {
         "file": "grants-filters-2400.webp",
-        "w": 1728,
-        "h": 1117
+        "w": 1366,
+        "h": 269
       }
     ]
   },
   "grants-edit": {
     "source": "Grants.png",
     "crop": [
-      100,
-      1317,
-      1828,
-      2434
+      450,
+      1318,
+      1479,
+      2433
     ],
+    "note": "the edit dialog, centred with 50px all round",
     "size": [
-      1728,
-      1117
+      1029,
+      1115
     ],
     "files": [
       {
         "file": "grants-edit-1200.webp",
-        "w": 1200,
-        "h": 776
+        "w": 1029,
+        "h": 1115
       },
       {
         "file": "grants-edit-2400.webp",
-        "w": 1728,
-        "h": 1117
+        "w": 1029,
+        "h": 1115
       }
     ]
   },
