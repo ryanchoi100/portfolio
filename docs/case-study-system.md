@@ -35,7 +35,7 @@ keeps the simple project page.
      <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
    </template>
    ```
-7. **Load the content.** Next to `assets/bcan/content.js`, add `<script src="assets/<id>/content.js"></script>`.
+7. **Load the content.** Next to the other content scripts in `index.html`, add `<script src="assets/<id>/content.js?v=1"></script>`. Whenever you change a content file, bump its `?v=` number: otherwise a browser can pair its cached old copy with the new page, and the case study won't open.
 8. **Update the card.** Set the Interfaces card's image to the hero (`thumbnail`). The card's title should match `hero.title`.
 9. **Check it** (section 9), then add a short entry for the project in `DESIGN.md`.
 
