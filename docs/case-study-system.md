@@ -1,0 +1,262 @@
+# Case Study System
+
+The finished layout, style and motion of the BCAN case study, written down so every new case study reuses it
+instead of being redesigned. Nothing here needs retyping per project: the layout, type, spacing and animation live
+in `index.html` (the `cs-*` styles, `csRender` and `csWire`). A new case study is **one content file plus its
+images**.
+
+- **Engine:** `index.html` holds the `cs-*` CSS, `csRender(pv, id)` (builds the page) and `csWire(pv)` (reveals, side menu, slider, video).
+- **Content:** `assets/<id>/content.js` adds `window.CASE_STUDIES[<id>]`, which holds all the copy plus the image names and sizes.
+- **Starter:** `assets/_template/content.js` has every field, with comments.
+- **Images:** `tools/cs_images.py` crops and exports `-1200`/`-2400` WebP files and writes `manifest.json`.
+- **Finished example:** `assets/bcan/` (BCAN · Grant Tracker).
+
+Any Interfaces project whose id has an entry in `window.CASE_STUDIES` opens as a full case study. Anything else
+keeps the simple project page.
+
+---
+
+## 1. Adding a case study (checklist)
+
+1. **Pick the id.** Use the Interfaces card's `data-open-project`, for example `contice`.
+2. **Copy the starter.** Copy `assets/_template/` to `assets/<id>/`, then in `content.js` replace `TEMPLATE_ID` with the id (in two places).
+3. **Gather the facts first.** Collect the owner's text (save it as `assets/<id>/source-text.md`) and the design files.
+   - Ask before assuming anything that isn't in them: role, dates, team, client, results.
+   - Unknowns become labelled placeholders, `[TBD: …]`.
+4. **Export the images** with `tools/cs_images.py` (section 7), then paste each name and size into `content.js`.
+5. **Set the theme.** Set `theme.accent` to the project's brand color and `theme.font` to its typeface.
+   - If the font isn't Inter, add it to the Google Fonts `<link>` at the top of `index.html`.
+6. **Point the template at the engine.** In `index.html`, replace the project's `<template data-project="<id>">` body with the mount (copy it from BCAN's):
+   ```html
+   <template data-project="<id>">
+     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
+     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
+   </template>
+   ```
+7. **Load the content.** Next to `assets/bcan/content.js`, add `<script src="assets/<id>/content.js"></script>`.
+8. **Update the card.** Set the Interfaces card's image to the hero (`thumbnail`). The card's title should match `hero.title`.
+9. **Check it** (section 9), then add a short entry for the project in `DESIGN.md`.
+
+---
+
+## 2. The story (section order)
+
+The page tells a STAR story (Situation, Task, Action, Result) as a before → after arc. Sections always appear in
+this order, and every one except the hero is optional.
+
+| # | Section id | Content key | STAR | What it does |
+|---|---|---|---|---|
+| 1 | `cs-overview` | `hero`, `facts`, `about` | — | Title on one line, a one-sentence lede, a 16:10 hero image, the fact sheet and a short "about the client". |
+| 2 | `cs-context` | `context`, `challenge` | Situation, Task | Two text blocks, each with a big pull line beside it. |
+| 3 | `cs-problem` | `problem` | (Before) | The teardown: three red "Before" cards, each with three numbered flaws drawn over the old screen. |
+| 4 | `cs-shift` | `shift` | turn | "So here's what I changed." The page turns from grey to white, in the project's accent and font, and a slider compares before and after. |
+| 5 | `cs-process` | `process` | Action | Research and wireframes, real stat tiles, then two short beats. |
+| 6 | `cs-system` | `system` | Action | The design system as a ladder: Foundations → Atoms → Molecules → Organisms → Pages. |
+| 7 | `cs-final` | `final` | Action | The final screens, alternating left and right. |
+| 8 | `cs-outcome` | `outcome` | Result | The result, then image "pillars", each cropped to exactly what its title names. |
+| 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. |
+
+- **No `shift`:** the whole page uses the "after" look (white, project accent and font) from the top.
+- **No `problem`:** if there's no "before" to tear down, drop `problem` and `shift` together.
+- **Side menu:** the `nav` list in the content file sets the labels. Entries for missing sections are dropped automatically.
+
+---
+
+## 3. Layout
+
+- **Fills the pop-up edge to edge.** There is no panel padding and no top bar: Back lives in the side menu.
+- **Grid:** a 150px side menu and the content column.
+  - The gap between them is `clamp(24px, 4vw, 56px)`.
+  - The page padding is `--cs-pad` (`clamp(24px, 3.5vw, 48px)`) on the top and sides, and 80px at the bottom.
+- **Side menu** (`.cs-nav`):
+  - It sticks at `top: var(--cs-pad)`, so it sits one gutter from the panel's left and top edges, at rest and while scrolling.
+  - Back is the rectangle frost-glass `proj-back glass` button: 44px tall, "← BACK" in small caps.
+  - Section links are 13px muted. The current one is ink at weight 600, with a 5px dot 13px to its left: red before the shift, accent after.
+- **Section rhythm:**
+  - Sections are spaced `clamp(88px, 12vw, 150px)` apart.
+  - Inside a section, the intro sits 44px above its content.
+- **Intro block** (`.cs-intro`):
+  - The label spans the full width, then the head (0.9fr) sits beside the body (1.1fr).
+  - Outcome only: the body sits on the title's bottom line, centered in the space to its right (`auto 1fr`, `align-items: end`).
+- **At 1080px and below:** the side menu hides, and the same glass Back sticks to the top of the page (`top: 12px`).
+- **At 720px and below:**
+  - Everything becomes one column, and the page padding is 24px on top and 16px on the sides.
+  - The fact sheet is two columns, with the 2nd fact (Client) on its own full row first.
+
+### Section patterns
+
+| Pattern | Class | Layout |
+|---|---|---|
+| Hero | `.cs-hero` | Kicker, a one-line title (`clamp(28px, 4.4vw, 58px)`, `nowrap`), a lede up to 60ch, and a 16:10 cover image with 9px corners and a big soft shadow. |
+| Fact sheet | `.cs-facts` | 3 columns: `1fr max-content 1fr`. The middle one fits its value on one line. A 1px hairline sits on top. |
+| Pair | `.cs-pair` | Two equal columns aligned to the bottom: text on the left, the pull line on the right. 72px between pairs. |
+| Pull line | `.cs-pull` | `clamp(22px, 2.4vw, 30px)` at weight 600, at most 24ch, with a 3px accent rule on the left. |
+| Before card | `.cs-card` | A text column (200–250px) beside the screenshot. The card is grey `#f3f3f3`, fading to pink on the right, with 9px corners. The screenshot bleeds off the right edge. |
+| Compare | `.cs-compare` | 16:10, 9px corners. "Before"/"After" tags sit in the top corners, with a white 2px divide and a 40px round knob. |
+| Stat tile | `.cs-stat` | An accent-tinted tile (10% accent on white) with a big accent number (`clamp(26px, 3vw, 38px)`, 700) and a 13px muted line. |
+| Ladder | `.cs-ladder` | A 2px line from the accent to 15% accent, with a 14px ring per step. Each step is text (0.7fr) beside an image (1.3fr). Images taller than wide are capped at 460px, top-aligned. |
+| Final screen | `.cs-screen` | Text (0.72fr) and image (1.28fr), alternating sides, 96px apart. |
+| Pillars | `.cs-pillars` | Equal columns by default. `layout: 'strip'` (3 pillars) puts the 2nd one full width on top and splits the other two by their aspect ratios, so both show whole at the same height. Each pillar is a `#f4f4f4` mat with 14px padding, then a title (18px, 600) and one line (14px). |
+| Finale | `.cs-demo` | Centered: label, head, the video (9px corners, deep shadow), caption and closing line (`clamp(22px, 2.6vw, 32px)`). |
+
+---
+
+## 4. Style tokens
+
+### Color roles
+
+| Token | Value | Use |
+|---|---|---|
+| `--cs-accent` | **per project** (`theme.accent`; BCAN `#E16F39`) | Every label, the fact-sheet keys, the pull-line rules, the stat numbers and tiles, the ladder, and the current-section dot after the shift. |
+| `--cs-red` | `#d7263d` | **Problems only:** the Before dots, outlines and numbers, and the section dot before the shift. It never marks anything good. |
+| `--cs-pink` | `rgba(255,196,204,.75)` | The Before card's right-hand fade. |
+| `--cs-bg` | before `rgba(246,244,243,.94)` → after `#fff` | The page background. It cross-fades over 700ms at the shift. |
+| `--cs-ink` / `--cs-muted` | before: the site's lake ink / muted → after `#212529` / `#5f6870` | Heads and body copy. |
+| `--cs-line` | the site's hairline → after `rgba(33,37,41,.1)` | Rules. |
+
+- Labels in the accent on white must be checked for contrast. BCAN orange is about 3.2:1, below the 4.5:1 guideline for 15px text, and that is flagged in `assets/bcan/NOTES.md`.
+- A darker shade of the brand color passes if the project needs it.
+
+### Type
+
+- **Before the shift:** the site's font (`--font-sans`: myriad-pro / Source Sans 3).
+- **After the shift:** the project's font (`--cs-font`, from `theme.font`).
+
+| Role | Class | Size / weight / tracking |
+|---|---|---|
+| Title | `.cs-hero .proj-title` | `clamp(28px, 4.4vw, 58px)` / 600 / −0.02em, one line |
+| Lede | `.cs-hero .proj-lede` | `clamp(17px, 1.6vw, 21px)`, muted, at most 60ch |
+| Section label | `.cs-label` | 15px / 600 / 0.08em, UPPERCASE, accent |
+| Fact key | `.cs-facts .cs-label` | 11px / 600 / 0.12em, UPPERCASE, accent |
+| Head | `.cs-head` | `clamp(26px, 3vw, 40px)` / 600 / −0.015em, line-height 1.12 |
+| Shift head | `.cs-shift .cs-head` | `clamp(34px, 4.6vw, 60px)`, at most 14ch |
+| Body | `.cs-body` | 17px, line-height 1.6, muted, at most 52ch |
+| Card / screen head | `.cs-card h3`, `.cs-screen__text h3` | `clamp(22px, 2.2–2.3vw, 28–30px)` / 600 |
+| Small copy | steps, screens, cards | 15px, line-height 1.55–1.6 |
+| Fine print | points, captions, hint, stat line | 13px |
+
+- **Emphasis:** `<b>` is weight 600 in ink. Use it on two or three key words in a paragraph.
+- **No orphans:** the engine joins the last two words of every line of copy, and `text-wrap: pretty` (body) and `balance` (heads) help further.
+
+### Shape and depth
+
+- **Corners:** 9px (`--radius-glass`) for figures, cards, tiles and the video. Use 6px for small inner frames and 4px for the outline boxes.
+- **Figures:** `0 14px 34px rgba(20,28,38,.12)`.
+- **Hero and compare:** `0 18px 40px rgba(20,28,38,.14–.16)`.
+- **Video:** `0 24px 50px rgba(20,28,38,.2)`.
+
+---
+
+## 5. Motion
+
+- **Easing:** everything uses `--ease-out` = `cubic-bezier(0.16, 1, 0.3, 1)`.
+- **Triggers:** reveals fire when a block is 18% visible and at least 12% clear of the bottom edge. Each one plays once.
+- **At the bottom:** when the scroller reaches the end, anything still hidden reveals.
+
+| What | Behavior |
+|---|---|
+| **Staged reveal** (every `data-cs-reveal` block) | The block's pieces animate in reading order (top, then left): label, head, copy, list items, images. Each starts 120ms after the previous one (capped at the 9th). |
+| Text piece (`.cs-a`) | Opacity 0 → 1 over 800ms. Moves 32px → 0 over 1000ms. Blur 4px → 0 over 800ms. |
+| Image piece (`.cs-a--media`) | Moves 64px → 0 and scales 0.96 → 1 over 1200ms, fading over 900ms. The picture inside settles from scale 1.12 → 1 over 1600ms, within its frame. |
+| Plain block (no pieces) | Opacity 0 → 1 over 800ms, moving 40px → 0 over 1000ms. |
+| Pull-line rule | Draws down (scaleY 0 → 1) over 1100ms, starting after 400ms. |
+| Fact-sheet hairline | Draws left to right over 1300ms, starting after 150ms. |
+| Before outlines | Each pops in from scale 1.25 with a fade (500/700ms), one by one: 900ms after the card arrives, then every 180ms. |
+| Before dot | Sends out two rings (scale 1 → 4, fading out) over 1100ms each, starting after 600ms. |
+| Compare slider | Sweeps once from 88% to 50% over 1300ms (cubic ease-out) when 60% visible. The knob grows to 1.18 on hover and shrinks to 0.94 when pressed (220ms). |
+| Palette shift | Background and text color cross-fade over 700ms when the shift section reaches the middle of the scroller. |
+| Section dot | Grows from 0.2 → 1 over 320ms and fades in over 200ms. |
+| Video | Muted autoplay while at least half is visible, paused when it leaves. Has controls. |
+| Open / close | The card morphs into the hero: the title and figure move with FLIP (`openProject`/`closeProject`), shared with the other project pages. |
+
+**Reduced motion:**
+- Every reveal becomes a 150ms opacity fade, with no movement, blur or zoom.
+- The rules appear already drawn, and the dots don't ring.
+- The slider doesn't sweep and the knob doesn't scale.
+- The video doesn't autoplay.
+
+**Adding motion:** put new pieces inside a `data-cs-reveal` block. They are staged automatically if they match the
+piece selector in `csWire` (`ATOM`/`MEDIA`). Never animate layout properties or `backdrop-filter`.
+
+---
+
+## 6. Copy rules
+
+- **Facts:** use only facts from the owner's text or visible in the designs. No invented metrics, quotes, team details or results.
+- **Unknowns:** anything not known yet is a labelled placeholder, never a guess.
+- **Spelling:** US spelling ("color", "organize", "center").
+- **Case:** heads are sentence case and short, one idea each. Labels are one or two words (the CSS sets them in caps).
+- **Body:** one or two sentences per block. Pull lines are five words or fewer.
+- **Before cards:** a 2–3 word title in Title Case, one line of description, and exactly three numbered points that match the numbered outlines.
+- **Screens:** name the screen in the label; the head says what it does for the user.
+- **Alt text:** describe what's on the screen. For Before cards the engine adds "Numbered outlines mark the flaws listed beside it."
+- **Placement:** all copy lives in `content.js`, never in `index.html`. Alternative headlines go in `assets/<id>/NOTES.md`.
+
+---
+
+## 7. Images
+
+- **Formats:** WebP at 1200px wide, plus 2400px when the source is wider than 1200. The engine uses `srcset` for names listed in `hires`. Everything except the hero loads lazily.
+- **Export:** use `tools/cs_images.py`. It records the source file, crop and size in `manifest.json`, so any crop can be redone exactly.
+
+  Export a whole image:
+  ```bash
+  python3 -I tools/cs_images.py <id> thumbnail path/to/Thumbnail.png
+  ```
+
+  Export a crop, given as left, top, right and bottom in the source's pixels:
+  ```bash
+  python3 -I tools/cs_images.py <id> grants-main path/to/Grants.png --crop 100 100 1828 1217
+  ```
+
+  Export with even padding added all around:
+  ```bash
+  python3 -I tools/cs_images.py <id> cashflow path/to/CashFlow.png --pad 100
+  ```
+- **Crop to the point:** each image shows what its caption names, and no more.
+  - For an outcome pillar about filters, crop to the filters.
+  - For a dialog, crop to the dialog, centered with even space all around.
+- **Don't repeat:** two images next to each other shouldn't show the same screen.
+- **Whole frames:** when a screen is shown whole, keep the full frame, not a zoomed-in cutout.
+- **Boards of several frames:** use even spacing between frames and at the edges. Arrange wide strips into a grid (for example 2×2) rather than letting them run thin.
+- **Before cards:** export the old screen whole.
+  - Choose the visible part with `crop`, and mark flaws with `boxes`, both in that image's pixels.
+  - Never bake outlines into the image: the engine draws them so they can animate and stay sharp.
+- **Shift slider:** the `before` and `after` images should share framing (same screen, same crop) so the slider compares like with like.
+- **Video:** an MP4 of a few MB, with a WebP poster of its first frame.
+
+---
+
+## 8. Accessibility
+
+- **Keyboard:**
+  - Every section has `tabindex="-1"`, so side-menu jumps move focus.
+  - Back is the first focus.
+  - Escape goes back to the project list.
+- **Slider:** it is a real `<input type="range">` with a label and `aria-valuetext`. It shows a focus ring on the frame.
+- **Before callouts:** the numbers in the outlines match the numbered list, so color is never the only signal.
+- **Decoration:** dots, rings, rules and the knob are decorative (`aria-hidden` or pseudo-elements).
+- **Reduced motion:** honored everywhere (section 5).
+- **Contrast:** check the accent color against white for labels.
+
+---
+
+## 9. Checks before pushing
+
+1. Check both scripts parse:
+   - `node --check assets/<id>/content.js`
+   - the main `<script>` in `index.html`, extracted to a file and run through `node --check`
+2. Open the case study at 1440×900, 1100×800 and 390×844.
+   - Scroll the whole page: nothing should stay hidden, and the console should show no errors.
+   - At every width, no image should be cropped unexpectedly, and the title should stay on one line.
+3. Keyboard: Tab to Back, use the side-menu jumps, press Escape to go back to the list, and check focus returns to the card.
+4. Reduced motion: confirm fades only, no autoplay and no sweep.
+5. Read the copy against `source-text.md`: is every claim sourced, US spelling used, and no word left alone on a line?
+
+---
+
+## 10. Changing the system itself
+
+- **Global changes:** a change to the layout, motion or style of every case study goes in `index.html` (`cs-*` CSS, `csRender`, `csWire`). Then update sections 3–5 here.
+- **One project:** a one-off for one project should become a content option (like `outcome.layout: 'strip'` or `theme`), not a special case keyed on the project id.
+- **New section type:** add it to `csRender` as an optional block, give it a fixed `cs-<name>` id, and document it in section 2 and the starter template.

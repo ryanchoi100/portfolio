@@ -363,10 +363,12 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 button, input, select, textarea { font-family: inherit; }
 
 /* ======================================================================
-   BCAN CASE STUDY (cs-*) — rendered into the BCAN project page by csRender() from assets/bcan/content.js.
-   Pacing after a long-form portfolio case study: a sticky section list on the left, small uppercase labels,
-   big sentence-case heads, short copy, generous space. The page starts on a muted grey ("before") and turns
-   white with BostonCAN orange and Inter ("after", the owner's own design system) at "So here's what I changed".
+   CASE STUDY SYSTEM (cs-*) — every long-form case study (BCAN first) is rendered by csRender() from its assets/<id>/content.js.
+   The full reference (sections, content schema, tokens, motion, how to add one) is docs/case-study-system.md.
+   Pacing after a long-form portfolio case study: a sticky section list on the left, uppercase accent labels,
+   big sentence-case heads, short copy, generous space. With a shift section the page starts on a muted grey
+   ("before") and turns white in the project's own accent and font ("after") at the shift; without one it is "after"
+   from the start.
    ====================================================================== */
 .popup[data-page="experience"] .popup__panel:has(.xp[data-view="project"] .cs) { padding: 0; overflow: hidden; }   /* the case study fills the pop-up */
 .xp-view--project:has(.cs) > .proj-bar { display: none; }   /* Back lives in the section list instead */
@@ -374,7 +376,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs {
   --cs-ink: var(--lake-ink); --cs-muted: var(--lake-ink-muted); --cs-line: var(--hairline); --cs-bg: rgba(246, 244, 243, 0.94);
   --cs-red: #d7263d; --cs-pink: rgba(255, 196, 204, 0.75);
-  --cs-orange: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;
+  --cs-accent: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;   /* --cs-accent and --cs-font are overridden per case study (theme in its content.js) */
   position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
   --cs-pad: clamp(24px, 3.5vw, 48px);   /* one gutter: the panel's left and top edges to the side menu, at rest and while scrolling */
   min-height: 100%; box-sizing: border-box; padding: var(--cs-pad) var(--cs-pad) 80px; border-radius: 0;
@@ -395,13 +397,13 @@ button, input, select, textarea { font-family: inherit; }
 .cs-nav button:not(.cs-back)::before { content: ""; position: absolute; left: -13px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0.2); transition: opacity 200ms ease, transform 320ms var(--ease-out); }   /* outside the text's edge, so every label lines up with Back */
 .cs-nav button[aria-current="true"] { color: var(--cs-ink); font-weight: 600; }
 .cs-nav button[aria-current="true"]::before { opacity: 1; transform: none; background: var(--cs-red); }
-.cs[data-phase="after"] .cs-nav button[aria-current="true"]::before { background: var(--cs-orange); }
+.cs[data-phase="after"] .cs-nav button[aria-current="true"]::before { background: var(--cs-accent); }
 .cs-nav button:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 0; }
 .cs-main { min-width: 0; display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); }
 .cs-main :is(h2, h3, h4, p) { margin: 0; }
 .cs :is(p, li, figcaption, dd, span) { text-wrap: pretty; }
 .cs :is(h2, h3, h4) { text-wrap: balance; }
-.cs-label { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-orange); }
+.cs-label { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-accent); }
 .cs-facts .cs-label { font-size: 11px; letter-spacing: 0.12em; }   /* the fact-sheet keys stay small, in the same orange */
 .cs-head { font-size: clamp(26px, 3vw, 40px); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
 .cs-body { font-size: 17px; line-height: 1.6; color: var(--cs-muted); max-width: 52ch; text-wrap: pretty; }
@@ -460,19 +462,19 @@ button, input, select, textarea { font-family: inherit; }
 .cs-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .cs-compare:has(input:focus-visible) { outline: 2px solid var(--cs-dark); outline-offset: 3px; }
 .cs-hint { margin-top: 12px; font-size: 13px; color: var(--cs-muted); }
-/* AFTER: Inter, BostonCAN orange */
-.cs-after { display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); font-family: 'Inter', var(--font-sans); }
+/* AFTER: the project's own type (--cs-font) and accent (--cs-accent) */
+.cs-after { display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); font-family: var(--cs-font, var(--font-sans)); }   /* each case study's own type, from theme.font in its content file */
 .cs-figure { margin: 0; overflow: hidden; border-radius: var(--radius-glass); background: #f2f2f2; box-shadow: 0 14px 34px rgba(20, 28, 38, 0.12); }
 .cs-figure img { display: block; width: 100%; height: auto; }
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
-.cs-stat { padding: 18px 18px 16px; border-radius: var(--radius-glass); background: #fdf1eb; }
-.cs-stat strong { display: block; font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--cs-orange); letter-spacing: -0.02em; line-height: 1.05; }
+.cs-stat { padding: 18px 18px 16px; border-radius: var(--radius-glass); background: color-mix(in srgb, var(--cs-accent) 10%, #fff); }
+.cs-stat strong { display: block; font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--cs-accent); letter-spacing: -0.02em; line-height: 1.05; }
 .cs-stat span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--cs-muted); }
 /* design system ladder: each level reveals in turn along a line */
 .cs-ladder { list-style: none; margin: 40px 0 0; padding: 0 0 0 28px; position: relative; display: flex; flex-direction: column; gap: 56px; }
-.cs-ladder::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--cs-orange), rgba(225, 111, 57, 0.15)); }
+.cs-ladder::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--cs-accent), color-mix(in srgb, var(--cs-accent) 15%, transparent)); }
 .cs-step { position: relative; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
-.cs-step::before { content: ""; position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--cs-orange); box-sizing: border-box; }
+.cs-step::before { content: ""; position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--cs-accent); box-sizing: border-box; }
 .cs-step h4 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
 .cs-step p { font-size: 15px; line-height: 1.55; color: var(--cs-muted); }
 .cs-step .cs-figure--tall { max-height: 460px; }
@@ -486,15 +488,17 @@ button, input, select, textarea { font-family: inherit; }
 .cs-screen__text h3 { font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 .cs-screen__text p:not(.cs-label) { font-size: 15px; line-height: 1.6; color: var(--cs-muted); }
 /* outcome */
-.cs-pillars { display: grid; grid-template-columns: calc((100% - 74px) * 0.6261 + 28px) minmax(0, 1fr); gap: 18px; margin-top: 44px; align-items: stretch; }   /* 0.6261 = 1.547 / (1.547 + 0.924): the two screens' aspect ratios (about 60/40), after the 2 × 14px card padding and the 18px gap, so both show whole at exactly the same height */
-.cs-pillar:nth-child(2) { grid-column: 1 / -1; order: -1; }   /* the filter strip runs full width on top */
+.cs-pillars { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 18px; margin-top: 44px; align-items: stretch; }   /* default: equal columns */
+/* layout 'strip': the 2nd pillar runs full width on top; the 1st and 3rd split the row by their aspect ratios (--split,
+   worked out by csRender) after the 2 × 14px card padding and the 18px gap, so both show whole at exactly the same height */
+.cs-pillars--strip { grid-template-columns: calc((100% - 74px) * var(--split) + 28px) minmax(0, 1fr); }
+.cs-pillars--strip .cs-pillar:nth-child(2) { grid-column: 1 / -1; order: -1; }
 .cs-pillar__img { flex: 1; }
-/* images are shown whole on an even padded mat: the wide filter bar spans the row; the two below share one height
-   (their columns are proportional to their aspect ratios) */
+/* each pillar: an image shown whole on an even padded gray mat, its title and one line below */
 .cs-pillar { display: flex; flex-direction: column; border-radius: var(--radius-glass); background: #f4f4f4; padding: 14px; gap: 12px; }
 .cs-pillar__img { overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(20, 28, 38, 0.08); }
 .cs-pillar__img img { display: block; width: 100%; height: auto; }
-.cs-pillar:not(:nth-child(2)) .cs-pillar__img img { height: 100%; object-fit: cover; }
+.cs-pillars--strip .cs-pillar:not(:nth-child(2)) .cs-pillar__img img { height: 100%; object-fit: cover; }
 .cs-pillar__text { padding: 2px 4px 2px; }
 .cs-pillar strong { display: block; font-size: 18px; font-weight: 600; color: var(--cs-dark); }
 .cs-pillar span { display: block; margin-top: 4px; font-size: 14px; color: var(--cs-muted); }
@@ -520,7 +524,7 @@ button, input, select, textarea { font-family: inherit; }
 .is-in .cs-a { opacity: 1; transform: none; filter: none; }
 .is-in .cs-a--media img { transform: none; }
 /* the pull line's rule and the fact sheet's hairline draw in */
-.cs-pull::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--cs-orange); transform: scaleY(0); transform-origin: top; transition: transform 1100ms var(--ease-out) 400ms; }
+.cs-pull::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--cs-accent); transform: scaleY(0); transform-origin: top; transition: transform 1100ms var(--ease-out) 400ms; }
 .is-in .cs-pull::before { transform: none; }
 .cs-facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--cs-line); transform: scaleX(0); transform-origin: left; transition: transform 1300ms var(--ease-out) 150ms; }
 .is-in .cs-facts::before { transform: none; }
@@ -547,7 +551,7 @@ button, input, select, textarea { font-family: inherit; }
   .cs-facts, .cs-stats, .cs-pillars { grid-template-columns: minmax(0, 1fr); }
   .cs-outcome .cs-intro { grid-template-columns: minmax(0, 1fr); }
   .cs-pillars { grid-template-columns: minmax(0, 1fr); }
-  .cs-pillar:not(:nth-child(2)) .cs-pillar__img img { height: auto; }
+  .cs-pillars--strip .cs-pillar:not(:nth-child(2)) .cs-pillar__img img { height: auto; }
   .cs-outcome .cs-intro .cs-body { justify-self: start; }
   .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-facts div:nth-child(2) { grid-column: 1 / -1; order: -1; }   /* phones: the client gets a full row */
@@ -1001,6 +1005,7 @@ button, input, select, textarea { font-family: inherit; }
     </div>
   </template>
 </div>
+<!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md) -->
 <script src="assets/bcan/content.js"></script>
 <script>
 class SeasonsScene {
@@ -1377,7 +1382,7 @@ class SeasonsScene {
     const src = this.xpParts(lv, id); if (!src.title || !src.shot) return;
     const a = src.title.getBoundingClientRect(), s1 = src.shot.getBoundingClientRect(), fa = parseFloat(getComputedStyle(src.title).fontSize);
     pv.replaceChildren(tpl.content.cloneNode(true));
-    if (id === 'bcan') this.csRender(pv);
+    if (window.CASE_STUDIES?.[id]) this.csRender(pv, id);   // any project with a content file is a full case study
     pv.querySelector('[data-proj-figure] > .shot')?.setAttribute('data-on', '');
     pv.querySelector('[data-proj-scroll]').addEventListener('scroll', () => this.projSync(pv), { passive: true });
     delete pv.dataset.hidden; pv.inert = false; lv.inert = true;
@@ -1387,7 +1392,7 @@ class SeasonsScene {
     const title = pv.querySelector('[data-proj-title]'), fig = pv.querySelector('[data-proj-figure]');
     const b = title.getBoundingClientRect(), s2 = fig.getBoundingClientRect(), fb = parseFloat(getComputedStyle(title).fontSize);
     [...pv.querySelectorAll('[data-proj-back]')].find(n => n.getClientRects().length)?.focus({ preventScroll: true });
-    if (id === 'bcan') this.csWire(pv);
+    if (window.CASE_STUDIES?.[id]) this.csWire(pv);
     const OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
     let anims;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1448,16 +1453,16 @@ class SeasonsScene {
     });
   }
   // ======================================================================
-  // BCAN CASE STUDY — csRender(pv) builds the case study from window.BCAN_CASE (assets/bcan/content.js) into the
+  // CASE STUDIES — csRender(pv, id) builds a case study from window.CASE_STUDIES[id] (assets/<id>/content.js) into the
   // project page; csWire(pv) adds its behaviour, all scoped to the page's own scroller:
   //   reveals (IntersectionObserver adds .is-in; the Before callouts draw in one by one), the sticky section list
   //   (scroll-spy + buttons that scroll to a section), the before/after compare (range input), the palette shift
   //   (data-phase="after" once "So here's what I changed" reaches the middle), and the finale video (muted
   //   autoplay while in view). Reduced motion: no autoplay and no slider sweep; reveals become short fades.
   // ======================================================================
-  csRender(pv) {
-    const C = window.BCAN_CASE, mount = pv.querySelector('[data-cs-mount]'); if (!C || !mount) return;
-    const A = 'assets/bcan/', big = new Set(['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail', 'grants-main', 'grants-edit', 'grants-filters', 'signin-pages']);
+  csRender(pv, id) {
+    const C = window.CASE_STUDIES?.[id], mount = pv.querySelector('[data-cs-mount]'); if (!C || !mount) return;
+    const A = C.assets || `assets/${id}/`, big = new Set(C.hires || []), T = C.theme || {};
     const img = (name, w, h, alt, sizes = '(max-width: 720px) 92vw, 760px', eager = false) => {
       const ratio = h / w, s1 = `${A}${name}-1200.webp`;
       const srcset = big.has(name) ? ` srcset="${s1} 1200w, ${A}${name}-2400.webp ${Math.min(2400, w)}w" sizes="${sizes}"` : '';
@@ -1466,42 +1471,34 @@ class SeasonsScene {
     // no orphans: the last two words of every line of copy are joined by a no-break space (on top of text-wrap: pretty,
     // so it also holds in browsers without it); text inside tags is left alone
     const nb = t => typeof t === 'string' ? t.replace(/ ([^ <>]+(?:<\/[a-z]+>)?[.,!?…”’]*)$/i, '&nbsp;$1') : t;
-    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title)$/.test(k) ? o[k] : fix(o[k]); return r; } return nb(o); };
+    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title|theme|assets|hires|nav|layout)$/.test(k) ? o[k] : fix(o[k]); return r; } return nb(o); };
     const C2 = fix(C);
-    const label = t => `<p class="cs-label">${t}</p>`;
-    const cards = C2.problem.cards.map(c => {
-      const [x0, y0, x1, y1] = c.crop, cw = x1 - x0, ch = y1 - y0;
-      const pc = (v, base) => (v / base * 100).toFixed(3) + '%';
-      const boxes = c.boxes.map(([n, a, b, r, d], k) => `<span class="cs-box" style="--k:${k};left:${pc(a - x0, cw)};top:${pc(b - y0, ch)};width:${pc(r - a, cw)};height:${pc(d - b, ch)}"><span class="cs-num">${n}</span></span>`).join('');
+    const label = t => t ? `<p class="cs-label">${t}</p>` : '';
+    const intro = o => `<div class="cs-intro" data-cs-reveal>${label(o.label)}<h3 class="cs-head">${o.head}</h3>${o.body ? `<p class="cs-body">${o.body}</p>` : ''}</div>`;
+    const H = C2.hero, P = C2.process, S = C2.system, F = C2.final, O = C2.outcome, D = C2.demo, SH = C2.shift, PR = C2.problem;
+    const pc = (v, base) => (v / base * 100).toFixed(3) + '%';
+    const card = c => {
+      const [x0, y0, x1, y1] = c.crop || [0, 0, c.w, c.h], cw = x1 - x0, ch = y1 - y0;
+      const boxes = (c.boxes || []).map(([n, a, b, r, d], k) => `<span class="cs-box" style="--k:${k};left:${pc(a - x0, cw)};top:${pc(b - y0, ch)};width:${pc(r - a, cw)};height:${pc(d - b, ch)}"><span class="cs-num">${n}</span></span>`).join('');
       return `<article class="cs-card" id="${c.id}" tabindex="-1" data-cs-reveal>
         <div class="cs-card__text"><span class="cs-dot" aria-hidden="true"></span><h3>${c.title}</h3><p>${c.desc}</p>
-          <ol class="cs-points">${c.points.map((t, i) => `<li><span class="cs-num" aria-hidden="true">${i + 1}</span><span>${t}</span></li>`).join('')}</ol></div>
-        <div class="cs-shot" style="aspect-ratio:${cw} / ${ch}" role="img" aria-label="${c.alt} Numbered outlines mark the flaws listed beside it.">
+          <ol class="cs-points">${(c.points || []).map((t, i) => `<li><span class="cs-num" aria-hidden="true">${i + 1}</span><span>${t}</span></li>`).join('')}</ol></div>
+        <div class="cs-shot" style="aspect-ratio:${cw} / ${ch}" role="img" aria-label="${c.alt}${boxes ? ' Numbered outlines mark the flaws listed beside it.' : ''}">
           <img src="${A}${c.img}-1200.webp" alt="" loading="lazy" decoding="async" style="width:${pc(c.w, cw)};left:${pc(-x0, cw)};top:${pc(-y0, ch)}">${boxes}</div>
       </article>`;
-    }).join('');
-    const pair = (o, id) => `<section class="cs-sec cs-pair" id="${id}" tabindex="-1" data-cs-reveal>
-        <div>${label(o.label)}<h3 class="cs-head">${o.head}</h3><p class="cs-body">${o.body}</p></div><p class="cs-pull">${o.pull}</p></section>`;
-    const P = C2.process, S = C2.system, F = C2.final, O = C2.outcome, D = C2.demo, SH = C2.shift;
-    mount.outerHTML = `<div class="cs" data-cs data-phase="before">
-      <button class="proj-back glass cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
-      <nav class="cs-nav" aria-label="Case study sections"><button class="proj-back glass cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${C.nav.map(([id, t]) => `<button type="button" data-cs-go="${id}">${t}</button>`).join('')}</nav>
-      <div class="cs-main">
-        <header class="cs-hero cs-sec" id="cs-overview" tabindex="-1">
-          <p class="cs-label" data-proj-in>${C.hero.kicker}</p>
-          <h2 class="proj-title" id="project-title" data-proj-title>${C.hero.title}</h2>
-          <p class="proj-lede" data-proj-in>${C2.hero.lede}</p>
-          <figure class="cs-hero__fig" data-proj-figure>${img(C.hero.img, C.hero.imgW, C.hero.imgH, C.hero.alt, '(max-width: 720px) 92vw, 860px', true)}</figure>
-          <div data-cs-reveal><dl class="cs-facts">${C.facts.map(([k, v]) => `<div><dt class="cs-label">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-          <p class="cs-body cs-about">${C2.about}</p></div>
-        </header>
-        <div class="cs-sec" id="cs-context" tabindex="-1">${pair(C2.context, 'cs-context-a')}${pair(C2.challenge, 'cs-challenge')}</div>
-        <section class="cs-sec" id="cs-problem" tabindex="-1">
-          <div class="cs-intro" data-cs-reveal>${label(C2.problem.label)}<h3 class="cs-head">${C2.problem.head}</h3><p class="cs-body">${C2.problem.body}</p></div>
-          <div class="cs-cards">${cards}</div>
-        </section>
-        <section class="cs-sec cs-shift" id="cs-shift" tabindex="-1" data-cs-shift>
-          <div class="cs-intro" data-cs-reveal>${label(SH.label)}<h3 class="cs-head">${SH.head}</h3><p class="cs-body">${SH.body}</p></div>
+    };
+    const pair = (o, sid) => `<section class="cs-sec cs-pair" id="${sid}" tabindex="-1" data-cs-reveal>
+        <div>${label(o.label)}<h3 class="cs-head">${o.head}</h3><p class="cs-body">${o.body}</p></div>${o.pull ? `<p class="cs-pull">${o.pull}</p>` : ''}</section>`;
+    // outcome pillars: equal columns by default; layout 'strip' puts the 2nd pillar full width on top and splits the other
+    // two by their aspect ratios, so both show whole at the same height
+    const pil = O?.pillars || [], strip = O?.layout === 'strip' && pil.length === 3;
+    const split = strip ? (pil[0][3] / pil[0][4]) / (pil[0][3] / pil[0][4] + pil[2][3] / pil[2][4]) : 0;
+
+    // every section is optional: only what the content file defines is rendered (and listed in the side menu)
+    const before = [
+      (C2.context || C2.challenge) && `<div class="cs-sec" id="cs-context" tabindex="-1">${C2.context ? pair(C2.context, 'cs-context-a') : ''}${C2.challenge ? pair(C2.challenge, 'cs-challenge') : ''}</div>`,
+      PR && `<section class="cs-sec" id="cs-problem" tabindex="-1">${intro(PR)}<div class="cs-cards">${(PR.cards || []).map(card).join('')}</div></section>`,
+      SH && `<section class="cs-sec cs-shift" id="cs-shift" tabindex="-1" data-cs-shift>${intro(SH)}
           <div class="cs-compare" data-cs-compare data-cs-reveal>
             <img src="${A}${SH.after}-1200.webp" alt="${SH.afterAlt}" loading="lazy" decoding="async">
             <img class="cs-compare__before" src="${A}${SH.before}-1200.webp" alt="${SH.beforeAlt}" loading="lazy" decoding="async">
@@ -1509,40 +1506,50 @@ class SeasonsScene {
             <span class="cs-compare__bar" aria-hidden="true"><span class="cs-compare__knob">⇆</span></span>
             <input type="range" min="0" max="100" value="50" aria-label="${SH.hint}" aria-valuetext="50% before">
           </div>
-          <p class="cs-hint" data-cs-reveal>${SH.hint}</p>
-        </section>
-        <div class="cs-after">
-          <section class="cs-sec" id="cs-process" tabindex="-1">
-            <div class="cs-intro" data-cs-reveal>${label(P.label)}<h3 class="cs-head">${P.head}</h3><p class="cs-body">${P.body}</p></div>
-            <div class="cs-pair" style="margin-top:44px;align-items:center" data-cs-reveal>
-              <figure class="cs-figure">${img(P.img, P.imgW, P.imgH, P.alt, '(max-width: 720px) 92vw, 420px')}</figure>
-              <div class="cs-stats" style="grid-template-columns:1fr">${P.stats.map(([n, t]) => `<div class="cs-stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div>
-            </div>
-            ${P.beats.map(([h, b]) => `<div class="cs-pair" style="margin-top:72px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
-          </section>
-          <section class="cs-sec" id="cs-system" tabindex="-1">
-            <div class="cs-intro" data-cs-reveal>${label(S.label)}<h3 class="cs-head">${S.head}</h3><p class="cs-body">${S.body}</p></div>
-            <ol class="cs-ladder">${S.levels.map(([t, d, im, w, h, alt]) => `<li class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 520px')}</figure></li>`).join('')}</ol>
-          </section>
-          <section class="cs-sec" id="cs-final" tabindex="-1">
-            <div class="cs-intro" data-cs-reveal>${label(F.label)}<h3 class="cs-head">${F.head}</h3></div>
-            <div class="cs-screens">${F.screens.map(sc => {
-              return `<article class="cs-screen" data-cs-reveal><div class="cs-screen__text"><p class="cs-label">${sc.name}</p><h3>${sc.head}</h3><p>${sc.body}</p></div>
-                <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, '(max-width: 720px) 92vw, 620px')}</figure></article>`;
-            }).join('')}</div>
-          </section>
-          <section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">
-            <div class="cs-intro" data-cs-reveal>${label(O.label)}<h3 class="cs-head">${O.head}</h3><p class="cs-body">${O.body}</p></div>
-            <div class="cs-pillars" data-cs-reveal>${O.pillars.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0;--ar:${(w / h).toFixed(4)}"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>
-            <p class="cs-body" data-cs-reveal>${O.after}</p>
-          </section>
-          <section class="cs-sec cs-demo" id="cs-demo" tabindex="-1">
+          <p class="cs-hint" data-cs-reveal>${SH.hint}</p></section>`,
+    ];
+    const after = [
+      P && `<section class="cs-sec" id="cs-process" tabindex="-1">${intro(P)}
+            ${P.img || P.stats ? `<div class="cs-pair" style="margin-top:44px;align-items:center" data-cs-reveal>
+              ${P.img ? `<figure class="cs-figure">${img(P.img, P.imgW, P.imgH, P.alt, '(max-width: 720px) 92vw, 420px')}</figure>` : ''}
+              ${P.stats ? `<div class="cs-stats" style="grid-template-columns:1fr">${P.stats.map(([n, t]) => `<div class="cs-stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div>` : ''}
+            </div>` : ''}
+            ${(P.beats || []).map(([h, b]) => `<div class="cs-pair" style="margin-top:72px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
+          </section>`,
+      S && `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
+            <ol class="cs-ladder">${(S.levels || []).map(([t, d, im, w, h, alt]) => `<li class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 520px')}</figure></li>`).join('')}</ol>
+          </section>`,
+      F && `<section class="cs-sec" id="cs-final" tabindex="-1">${intro(F)}
+            <div class="cs-screens">${(F.screens || []).map(sc => `<article class="cs-screen" data-cs-reveal><div class="cs-screen__text"><p class="cs-label">${sc.name}</p><h3>${sc.head}</h3><p>${sc.body}</p></div>
+                <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, '(max-width: 720px) 92vw, 620px')}</figure></article>`).join('')}</div>
+          </section>`,
+      O && `<section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">${intro(O)}
+            ${pil.length ? `<div class="cs-pillars${strip ? ' cs-pillars--strip' : ''}" style="--n:${pil.length}${strip ? `;--split:${split.toFixed(4)}` : ''}" data-cs-reveal>${pil.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>` : ''}
+            ${O.after ? `<p class="cs-body" data-cs-reveal>${O.after}</p>` : ''}
+          </section>`,
+      D && `<section class="cs-sec cs-demo" id="cs-demo" tabindex="-1">
             <p class="cs-label" data-cs-reveal>${D.label}</p><h3 class="cs-head" data-cs-reveal>${D.head}</h3>
             <figure class="cs-player" data-cs-reveal><video data-cs-video src="${A}${D.video}" poster="${A}${D.poster}" width="${D.w}" height="${D.h}" muted playsinline loop controls preload="none"></video>
-              <figcaption>${D.caption}</figcaption></figure>
-            <p class="cs-closing" data-cs-reveal>${D.closing}</p>
-          </section>
-        </div>
+              ${D.caption ? `<figcaption>${D.caption}</figcaption>` : ''}</figure>
+            ${D.closing ? `<p class="cs-closing" data-cs-reveal>${D.closing}</p>` : ''}
+          </section>`,
+    ];
+    const body = [...before, `<div class="cs-after">${after.filter(Boolean).join('')}</div>`].filter(Boolean).join('');
+    const has = new Set(['cs-overview', ...[...body.matchAll(/class="cs-sec[^"]*" id="([^"]+)"/g)].map(m => m[1])]);
+    const theme = [T.accent && `--cs-accent:${T.accent}`, T.font && `--cs-font:${T.font}`].filter(Boolean).join(';');
+    mount.outerHTML = `<div class="cs" data-cs data-phase="${SH ? 'before' : 'after'}"${theme ? ` style="${theme}"` : ''}>
+      <button class="proj-back glass cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
+      <nav class="cs-nav" aria-label="Case study sections"><button class="proj-back glass cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${(C.nav || []).filter(([sid]) => has.has(sid)).map(([sid, t]) => `<button type="button" data-cs-go="${sid}">${t}</button>`).join('')}</nav>
+      <div class="cs-main">
+        <header class="cs-hero cs-sec" id="cs-overview" tabindex="-1">
+          ${H.kicker ? `<p class="cs-label" data-proj-in>${H.kicker}</p>` : ''}
+          <h2 class="proj-title" id="project-title" data-proj-title>${C.hero.title}</h2>
+          ${H.lede ? `<p class="proj-lede" data-proj-in>${H.lede}</p>` : ''}
+          <figure class="cs-hero__fig" data-proj-figure>${img(C.hero.img, C.hero.imgW, C.hero.imgH, C.hero.alt, '(max-width: 720px) 92vw, 860px', true)}</figure>
+          ${C.facts || C2.about ? `<div data-cs-reveal>${C.facts ? `<dl class="cs-facts">${C.facts.map(([k, v]) => `<div><dt class="cs-label">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+          ${C2.about ? `<p class="cs-body cs-about">${C2.about}</p>` : ''}</div>` : ''}
+        </header>
+        ${body}
       </div>
     </div>`;
   }
@@ -1577,7 +1584,7 @@ class SeasonsScene {
     });
     // palette shift at "So here's what I changed": muted grey before, white + BostonCAN orange after
     const shift = root.querySelector('[data-cs-shift]');
-    const onScroll = () => { root.dataset.phase = shift.getBoundingClientRect().top < sc.getBoundingClientRect().top + sc.clientHeight * 0.5 ? 'after' : 'before'; };
+    const onScroll = () => { if (!shift) return; root.dataset.phase = shift.getBoundingClientRect().top < sc.getBoundingClientRect().top + sc.clientHeight * 0.5 ? 'after' : 'before'; };
     sc.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     // before / after compare: the slider moves the divide; it sweeps once from mostly-before to the middle on reveal
     const cmp = root.querySelector('[data-cs-compare]'), range = cmp?.querySelector('input');

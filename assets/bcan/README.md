@@ -3,6 +3,9 @@
 The BCAN case study opens from the **BCAN card in Interfaces** (the boat) in the portfolio's pop-up. It is built
 at runtime by `csRender()` in `index.html` from the copy in this folder.
 
+It is the finished example of the case-study system: `docs/case-study-system.md` documents the layout, style and
+motion, and `assets/_template/` is the starter for the next one.
+
 ## Files
 - `content.js`: **all the copy** (heads, body text, Before callouts, alt text). Edit text here.
 - `NOTES.md`: 2–3 alternative subheaders for every section.

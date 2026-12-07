@@ -1,7 +1,7 @@
 /* =====================================================================================================
    BCAN CASE STUDY — ALL THE COPY, IN ONE PLACE.
    Edit the text here; index.html (csRender) builds the case study from this object when the BCAN card in
-   Interfaces is opened. Facts come only from the owner's case-study text (see source-text.md) and the designs.
+   Interfaces is opened. The schema and the rules for every field are in docs/case-study-system.md. Facts come only from the owner's case-study text (see source-text.md) and the designs.
    Alternative subheaders for every section are in NOTES.md.
    Images: `img` is a base name in this folder (see manifest.json for the original Drive filenames);
    the page loads <name>-1200.webp, and <name>-2400.webp where one exists.
@@ -9,7 +9,13 @@
    the original shown in the card. Every box's number matches a numbered line in `points`, so the callouts never
    rely on color alone.
    ===================================================================================================== */
-window.BCAN_CASE = {
+window.CASE_STUDIES = window.CASE_STUDIES || {};
+window.CASE_STUDIES.bcan = {
+  // engine settings (see docs/case-study-system.md)
+  assets: 'assets/bcan/',
+  theme: { accent: '#E16F39', font: "'Inter', var(--font-sans)" },   // BostonCAN orange; Inter is loaded in index.html
+  hires: ['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail', 'grants-main', 'grants-edit', 'grants-filters', 'signin-pages'],
+
   hero: {
     kicker: 'BostonCAN · Case study',
     title: 'BCAN · Grant Tracker',
@@ -145,6 +151,7 @@ window.BCAN_CASE = {
 
   // Result
   outcome: {
+    layout: 'strip',   // 2nd pillar full width on top, the other two side by side
     label: 'Outcome',
     head: 'Approved after playtesting.',
     body: 'An intuitive, accessible UI that the client signed off on.',
