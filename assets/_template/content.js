@@ -10,13 +10,15 @@
    - US spelling ("color", "organize"). Sentence case for heads; labels are short and set in caps by the CSS.
    - One idea per head; one or two sentences of body. <b>…</b> lifts two or three key words per paragraph.
    - Images: export with tools/cs_images.py, then paste the name and size it prints.
+   - Anything still to write: '[TODO: …]' renders as a visible to-do chip.
    ===================================================================================================== */
 window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.TEMPLATE_ID = {           // ← the project id, e.g. contice
   assets: 'assets/TEMPLATE_ID/',
   theme: {
     accent: '#E16F39',                        // the project's brand color: labels, rules, stat numbers, ladder, nav dot
-    font: "'Inter', var(--font-sans)",        // the project's own type for everything after the shift (load it in index.html)
+    font: "'Inter', var(--font-sans)",        // the project's own type for everything after the shift, or the whole page with no shift
+    // headFont: "Georgia, serif",            // optional: a separate font for the title, heads and pull lines
   },
   hires: [],                                  // image names that have a -2400.webp (cs_images.py tells you)
 
@@ -39,7 +41,9 @@ window.CASE_STUDIES.TEMPLATE_ID = {           // ← the project id, e.g. contic
   ],
 
   // Situation and Task: two text + pull-line pairs
-  context:   { label: 'The context',   head: '', body: '', pull: '' },
+  context:   { label: 'The context',   head: '', body: '', pull: '',
+               // img: '', w: 0, h: 0, alt: '', caption: '',   // optional supporting image under the pair (e.g. a source document)
+             },
   challenge: { label: 'The challenge', head: '', body: '', pull: '' },
 
   // the Before teardown (red). Three cards, three numbered points each; boxes are drawn over the screenshot
@@ -69,7 +73,25 @@ window.CASE_STUDIES.TEMPLATE_ID = {           // ← the project id, e.g. contic
     img: '', imgW: 0, imgH: 0, alt: '',
     stats: [['3', 'what the number counts']],      // only real numbers
     beats: [['Short head.', 'One or two sentences.']],
+    // flow: [['Step', 'one line'], ['Step', 'one line'], ['Step', 'one line']],   // optional process row with arrows
+    // cards: [['Title.', 'One or two sentences.']],                               // optional numbered cards (3 read best)
+    // pull: 'A closing pull line.',
   },
+
+  // optional parts (delete what you don't use); they appear in this order, after process
+  gallery: {        // numbered images shown whole: wireframes, explorations
+    label: '', head: '', body: '',
+    items: [['Page', 'One line.', 'image', 0, 0, 'alt']],
+  },
+  checklist: {      // numbered decisions
+    label: 'Decisions', head: '', body: '',
+    items: ['One decision per line.'],
+  },
+  pairs: {          // an earlier stage beside the final, at the same height
+    label: '', head: '', body: '', lofiTag: 'Lo‑fi', hifiTag: 'Hi‑fi',
+    items: [{ name: 'Page', lofi: ['image', 0, 0, 'alt'], hifi: ['image', 0, 0, 'alt'], note: '[TODO: what changed and why]' }],
+  },
+  note: { label: 'Reflection', head: '', body: '[TODO: in the owner’s words]' },
   system: {
     label: 'Design system', head: '', body: '',
     levels: [                                      // [title, one line, image, w, h, alt]; images taller than wide are capped

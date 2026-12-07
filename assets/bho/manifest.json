@@ -1,0 +1,485 @@
+{
+  "thumbnail": {
+    "source": "BHO_Thumbnail.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      1024
+    ],
+    "files": [
+      {
+        "file": "thumbnail-1200.webp",
+        "w": 1200,
+        "h": 853
+      },
+      {
+        "file": "thumbnail-2400.webp",
+        "w": 1440,
+        "h": 1024
+      }
+    ]
+  },
+  "daily-sheet": {
+    "source": "BHO_Daily_Sheet.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1304,
+      1328
+    ],
+    "files": [
+      {
+        "file": "daily-sheet-1200.webp",
+        "w": 1200,
+        "h": 1222
+      },
+      {
+        "file": "daily-sheet-2400.webp",
+        "w": 1304,
+        "h": 1328
+      }
+    ]
+  },
+  "bho-lofi-01-dashboard": {
+    "source": "BHO_Lofi_Dashboard.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1379,
+      1024
+    ],
+    "files": [
+      {
+        "file": "bho-lofi-01-dashboard-1200.webp",
+        "w": 1200,
+        "h": 891
+      },
+      {
+        "file": "bho-lofi-01-dashboard-2400.webp",
+        "w": 1379,
+        "h": 1024
+      }
+    ]
+  },
+  "bho-lofi-02-todays-entry": {
+    "source": "BHO_Lofi_TodaysEntry.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1438,
+      1278
+    ],
+    "files": [
+      {
+        "file": "bho-lofi-02-todays-entry-1200.webp",
+        "w": 1200,
+        "h": 1066
+      },
+      {
+        "file": "bho-lofi-02-todays-entry-2400.webp",
+        "w": 1438,
+        "h": 1278
+      }
+    ]
+  },
+  "bho-lofi-03-past-entries": {
+    "source": "BHO_Lofi_PastEntry.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      1253
+    ],
+    "files": [
+      {
+        "file": "bho-lofi-03-past-entries-1200.webp",
+        "w": 1200,
+        "h": 1044
+      },
+      {
+        "file": "bho-lofi-03-past-entries-2400.webp",
+        "w": 1440,
+        "h": 1253
+      }
+    ]
+  },
+  "bho-lofi-04-historical-import": {
+    "source": "BHO_Lofi_HistoricalImport.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      985
+    ],
+    "files": [
+      {
+        "file": "bho-lofi-04-historical-import-1200.webp",
+        "w": 1200,
+        "h": 821
+      },
+      {
+        "file": "bho-lofi-04-historical-import-2400.webp",
+        "w": 1440,
+        "h": 985
+      }
+    ]
+  },
+  "bho-lofi-05-pipeline-status": {
+    "source": "BHO_Lofi_Pipeline.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      956
+    ],
+    "files": [
+      {
+        "file": "bho-lofi-05-pipeline-status-1200.webp",
+        "w": 1200,
+        "h": 797
+      },
+      {
+        "file": "bho-lofi-05-pipeline-status-2400.webp",
+        "w": 1440,
+        "h": 956
+      }
+    ]
+  },
+  "hifi-dashboard": {
+    "source": "hifi-dashboard.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      1024
+    ],
+    "files": [
+      {
+        "file": "hifi-dashboard-1200.webp",
+        "w": 1200,
+        "h": 853
+      },
+      {
+        "file": "hifi-dashboard-2400.webp",
+        "w": 1440,
+        "h": 1024
+      }
+    ]
+  },
+  "final-dashboard": {
+    "source": "final-dashboard.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1640,
+      2348
+    ],
+    "files": [
+      {
+        "file": "final-dashboard-1200.webp",
+        "w": 1200,
+        "h": 1718
+      },
+      {
+        "file": "final-dashboard-2400.webp",
+        "w": 1640,
+        "h": 2348
+      }
+    ]
+  },
+  "hifi-todays-entry": {
+    "source": "hifi-todays-entry.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      1024
+    ],
+    "files": [
+      {
+        "file": "hifi-todays-entry-1200.webp",
+        "w": 1200,
+        "h": 853
+      },
+      {
+        "file": "hifi-todays-entry-2400.webp",
+        "w": 1440,
+        "h": 1024
+      }
+    ]
+  },
+  "final-todays-entry": {
+    "source": "final-todays-entry.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      4720,
+      3472
+    ],
+    "files": [
+      {
+        "file": "final-todays-entry-1200.webp",
+        "w": 1200,
+        "h": 883
+      },
+      {
+        "file": "final-todays-entry-2400.webp",
+        "w": 2400,
+        "h": 1765
+      }
+    ]
+  },
+  "hifi-past-entries": {
+    "source": "hifi-past-entries.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      1024
+    ],
+    "files": [
+      {
+        "file": "hifi-past-entries-1200.webp",
+        "w": 1200,
+        "h": 853
+      },
+      {
+        "file": "hifi-past-entries-2400.webp",
+        "w": 1440,
+        "h": 1024
+      }
+    ]
+  },
+  "final-past-entries": {
+    "source": "final-past-entries.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      4720,
+      2348
+    ],
+    "files": [
+      {
+        "file": "final-past-entries-1200.webp",
+        "w": 1200,
+        "h": 597
+      },
+      {
+        "file": "final-past-entries-2400.webp",
+        "w": 2400,
+        "h": 1194
+      }
+    ]
+  },
+  "hifi-historical-import": {
+    "source": "hifi-historical-import.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      1024
+    ],
+    "files": [
+      {
+        "file": "hifi-historical-import-1200.webp",
+        "w": 1200,
+        "h": 853
+      },
+      {
+        "file": "hifi-historical-import-2400.webp",
+        "w": 1440,
+        "h": 1024
+      }
+    ]
+  },
+  "final-historical-import": {
+    "source": "final-historical-import.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      4720,
+      3472
+    ],
+    "files": [
+      {
+        "file": "final-historical-import-1200.webp",
+        "w": 1200,
+        "h": 883
+      },
+      {
+        "file": "final-historical-import-2400.webp",
+        "w": 2400,
+        "h": 1765
+      }
+    ]
+  },
+  "hifi-pipeline-status": {
+    "source": "hifi-pipeline-status.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1440,
+      1024
+    ],
+    "files": [
+      {
+        "file": "hifi-pipeline-status-1200.webp",
+        "w": 1200,
+        "h": 853
+      },
+      {
+        "file": "hifi-pipeline-status-2400.webp",
+        "w": 1440,
+        "h": 1024
+      }
+    ]
+  },
+  "final-pipeline-status": {
+    "source": "final-pipeline-status.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1640,
+      1224
+    ],
+    "files": [
+      {
+        "file": "final-pipeline-status-1200.webp",
+        "w": 1200,
+        "h": 896
+      },
+      {
+        "file": "final-pipeline-status-2400.webp",
+        "w": 1640,
+        "h": 1224
+      }
+    ]
+  },
+  "design-color": {
+    "source": "BHO_Color_System.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1236,
+      723
+    ],
+    "files": [
+      {
+        "file": "design-color-1200.webp",
+        "w": 1200,
+        "h": 702
+      },
+      {
+        "file": "design-color-2400.webp",
+        "w": 1236,
+        "h": 723
+      }
+    ]
+  },
+  "design-type": {
+    "source": "BHO_Typographic_System.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1247,
+      723
+    ],
+    "files": [
+      {
+        "file": "design-type-1200.webp",
+        "w": 1200,
+        "h": 696
+      },
+      {
+        "file": "design-type-2400.webp",
+        "w": 1247,
+        "h": 723
+      }
+    ]
+  },
+  "components-atoms": {
+    "source": "BHO_Components_Atoms.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1734,
+      1342
+    ],
+    "files": [
+      {
+        "file": "components-atoms-1200.webp",
+        "w": 1200,
+        "h": 929
+      },
+      {
+        "file": "components-atoms-2400.webp",
+        "w": 1734,
+        "h": 1342
+      }
+    ]
+  },
+  "components-molecules": {
+    "source": "BHO_Components_Molecules.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      4700,
+      2656
+    ],
+    "files": [
+      {
+        "file": "components-molecules-1200.webp",
+        "w": 1200,
+        "h": 678
+      },
+      {
+        "file": "components-molecules-2400.webp",
+        "w": 2400,
+        "h": 1356
+      }
+    ]
+  },
+  "components-organisms": {
+    "source": "BHO_Components_Organisms.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      7533,
+      4403
+    ],
+    "files": [
+      {
+        "file": "components-organisms-1200.webp",
+        "w": 1200,
+        "h": 701
+      },
+      {
+        "file": "components-organisms-2400.webp",
+        "w": 2400,
+        "h": 1403
+      }
+    ]
+  },
+  "demo-poster": {
+    "source": "poster.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1600,
+      1140
+    ],
+    "files": [
+      {
+        "file": "demo-poster-1200.webp",
+        "w": 1200,
+        "h": 855
+      },
+      {
+        "file": "demo-poster-2400.webp",
+        "w": 1600,
+        "h": 1140
+      }
+    ]
+  }
+}

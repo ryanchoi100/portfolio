@@ -512,6 +512,52 @@ button, input, select, textarea { font-family: inherit; }
 .cs-player video { display: block; width: 100%; height: auto; border-radius: var(--radius-glass); background: #111; box-shadow: 0 24px 50px rgba(20, 28, 38, 0.2); }
 .cs-player figcaption { margin-top: 12px; font-size: 13px; color: var(--cs-muted); }
 .cs-closing { margin-top: 36px !important; font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.01em; max-width: 26ch; text-wrap: balance; }
+/* --- optional parts (docs/case-study-system.md, section 2) --- */
+/* project type: one font for everything after the shift (or the whole page when there is none), and an optional
+   heading font for titles and heads */
+.cs--brand { font-family: var(--cs-font, var(--font-sans)); }
+.cs :is(.proj-title, .cs-head, .cs-pull, .cs-closing, .cs-card h3, .cs-step h4, .cs-screen__text h3, .cs-trio h4) { font-family: var(--cs-font-head, inherit); }
+.cs--brand .proj-title, .cs--brand .cs-head { font-weight: 700; }
+/* to-do placeholder: unmistakably unfinished */
+.cs-todo { display: inline; padding: 2px 8px; border: 1.5px dashed #b4690e; border-radius: 6px; background: #fff6e0; color: #6b3d05; font-family: var(--font-sans); font-size: 0.92em; font-style: normal; line-height: 1.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cs-todo b { margin-right: 4px; font-weight: 700; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: #8a4f0a; }
+/* context figure + caption */
+.cs-context__fig { margin-top: 64px; max-width: 620px; }   /* a supporting document, not a hero */
+.cs-cap { padding: 12px 16px; font-size: 13px; color: var(--cs-muted); background: #fff; }
+/* process row: three steps joined by arrows */
+.cs-flow { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 40px; counter-reset: f; }
+.cs-flow li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: var(--radius-glass); border: 1px solid var(--cs-line); background: #fff; }
+.cs-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--cs-accent); }
+.cs-flow strong { font-size: 17px; font-weight: 700; color: var(--cs-ink); }
+.cs-flow span { font-size: 14px; line-height: 1.5; color: var(--cs-muted); }
+/* three numbered cards */
+.cs-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.cs-trio__card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius-glass); background: color-mix(in srgb, var(--cs-accent) 8%, #fff); }
+.cs-trio__n { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--cs-accent); }
+.cs-trio h4 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.cs-trio p { font-size: 15px; line-height: 1.55; color: var(--cs-muted); }
+.cs-pull--wide { margin-top: 64px; max-width: 34ch; }
+/* gallery: numbered images, shown whole, on the pillar mat (no tint or overlay on the images) */
+.cs-gallery { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.cs-gallery--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cs-gallery--5 > li { grid-column: span 2; }
+.cs-gallery--5 > li:nth-child(n+4) { grid-column: span 3; }
+.cs-gallery__n { margin-right: 6px; color: var(--cs-accent); font-variant-numeric: tabular-nums; }
+/* checklist: numbered decisions in two columns */
+.cs-checks { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.cs-checks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 0; border-top: 1px solid var(--cs-line); }
+.cs-checks__n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cs-accent); color: #fff; font-size: 13px; font-weight: 700; }
+.cs-checks p { font-size: 16px; line-height: 1.55; color: var(--cs-ink); padding-top: 4px; }
+/* lo-fi / hi-fi pairs: the two columns follow the images' aspect ratios, so both show whole at the same height */
+.cs-vss { display: flex; flex-direction: column; gap: 80px; margin-top: 52px; }
+.cs-vs { display: flex; flex-direction: column; gap: 14px; }
+.cs-vs__row { display: grid; grid-template-columns: calc((100% - 18px) * var(--split)) minmax(0, 1fr); gap: 18px; align-items: end; }
+.cs-vs__fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.cs-vs__tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-vs__img { overflow: hidden; border-radius: var(--radius-glass); background: #f2f2f2; box-shadow: 0 14px 34px rgba(20, 28, 38, 0.12); }
+.cs-vs__img img { display: block; width: 100%; height: auto; }
+.cs-vs__note { font-size: 15px; line-height: 1.6; color: var(--cs-muted); max-width: 72ch; }
+
 /* scroll reveal */
 [data-cs-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); }
 [data-cs-reveal].is-in { opacity: 1; transform: none; }
@@ -545,10 +591,14 @@ button, input, select, textarea { font-family: inherit; }
 }
 @media (max-width: 720px) {
   .cs { padding: 24px 16px 56px; }
+  .cs-hero .proj-title { white-space: normal; text-wrap: balance; }   /* phones: a long title may wrap */
   .cs-intro, .cs-pair, .cs-card, .cs-step, .cs-screen, .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   .cs-screen:nth-child(even) > .cs-screen__text { order: 0; }
   .cs-card { padding: 22px 0 0 22px; }
-  .cs-facts, .cs-stats, .cs-pillars { grid-template-columns: minmax(0, 1fr); }
+  .cs-facts, .cs-stats, .cs-pillars, .cs-trio, .cs-checks, .cs-gallery, .cs-gallery--5, .cs-vs__row { grid-template-columns: minmax(0, 1fr); }
+  .cs-gallery--5 > li, .cs-gallery--5 > li:nth-child(n+4) { grid-column: auto; }
+  .cs-flow { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .cs-flow li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -30px; transform: translateX(-50%); }
   .cs-outcome .cs-intro { grid-template-columns: minmax(0, 1fr); }
   .cs-pillars { grid-template-columns: minmax(0, 1fr); }
   .cs-pillars--strip .cs-pillar:not(:nth-child(2)) .cs-pillar__img img { height: auto; }
@@ -850,8 +900,8 @@ button, input, select, textarea { font-family: inherit; }
         <div class="pop-scroll xp-scroll" data-xp-scroll data-reveal>
           <ul class="xp-cards">
             <li><button class="xp-card" type="button" data-open-project="bluehill">
-              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(124,146,150,0.42)">Image coming · Blue Hill Observatory<span class="xp-card__chip glass"><span data-xp-title>BHO</span><small aria-hidden="true">·</small><small>2026</small></span></span>
-              <span class="xp-card__desc">An accessible home for 141 years of Boston weather records.</span>
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(124,146,150,0.42)"><img src="assets/bho/thumbnail-1200.webp" srcset="assets/bho/thumbnail-1200.webp 1200w, assets/bho/thumbnail-2400.webp 1440w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BHO</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
+              <span class="xp-card__desc">A staff tool for entering, reviewing and monitoring Blue Hill Observatory’s weather data.</span>
             </button></li>
             <li><button class="xp-card" type="button" data-open-project="bcan">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>2026</small></span></span>
@@ -876,47 +926,10 @@ button, input, select, textarea { font-family: inherit; }
        .proj-main (head + sections) and the sticky .proj-figure. Each .proj-sec names the figure image it shows
        with data-shot (index into the figure's .shot list; the head shows image 0, the same picture as the list).
        Elements marked data-proj-in fade up after the morph. -->
+  <!-- BHO — the full case study. Its copy lives in assets/bho/content.js; csRender() builds it into the mount below. -->
   <template data-project="bluehill">
     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
-    <div class="pop-scroll proj-scroll" data-proj-scroll>
-      <div class="proj-grid">
-        <div class="proj-main">
-          <header class="proj-head">
-            <p class="proj-kicker" data-proj-in>Project · Fall 2026</p>
-            <h2 class="proj-title" id="project-title" data-proj-title>Blue Hill · Weather Records</h2>
-            <p class="proj-lede" data-proj-in>A <span class="hl">structured, accessible website</span> for <span class="hl">141 years of weather records</span>. Full case study in progress.</p>
-            <dl class="proj-meta" data-proj-in>
-              <div><dt>Client</dt><dd>Blue Hill Observatory</dd></div>
-              <div><dt>Where</dt><dd>Boston, MA</dd></div>
-              <div><dt>When</dt><dd>Sep – Dec 2026</dd></div>
-              <div><dt>Role</dt><dd>Design lead, through Code4Community</dd></div>
-              <div><dt>Tools</dt><dd>FigJam, Claude Design, Figma, GitHub</dd></div>
-            </dl>
-          </header>
-          <section class="proj-sec" data-shot="0" data-proj-in>
-            <p class="proj-kicker">The brief</p>
-            <h3 class="proj-h">141 years of weather, one place to read it.</h3>
-            <p>Through Code4Community, I designed a structured, accessible website that lets users import weather data spreadsheets and view 141 years of records.</p>
-          </section>
-          <section class="proj-sec" data-shot="1">
-            <p class="proj-kicker">The process</p>
-            <h3 class="proj-h">From site map to a working system.</h3>
-            <p>I built site maps and lo-fi wireframes with FigJam and Claude Design.</p>
-            <p>Then I designed hi-fi Figma prototypes using an atomic design system.</p>
-          </section>
-          <section class="proj-sec" data-shot="2">
-            <p class="proj-kicker">The rhythm</p>
-            <h3 class="proj-h">Shaped every other week.</h3>
-            <p>I iterated on the designs through biweekly client feedback and GitHub tasks.</p>
-          </section>
-        </div>
-        <figure class="proj-figure" data-proj-figure>
-          <div class="shot" style="--tint:rgba(124,146,150,0.42)">Image coming · Blue Hill weather records</div>
-          <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · Site map and wireframes</div>
-          <div class="shot" style="--tint:rgba(158,182,160,0.42)">Image coming · Hi-fi prototypes</div>
-        </figure>
-      </div>
-    </div>
+    <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <!-- BCAN — the full case study. Its copy lives in assets/bcan/content.js; csRender() builds it into the mount below. -->
@@ -1007,6 +1020,7 @@ button, input, select, textarea { font-family: inherit; }
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md) -->
 <script src="assets/bcan/content.js"></script>
+<script src="assets/bho/content.js"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1470,11 +1484,15 @@ class SeasonsScene {
     };
     // no orphans: the last two words of every line of copy are joined by a no-break space (on top of text-wrap: pretty,
     // so it also holds in browsers without it); text inside tags is left alone
-    const nb = t => typeof t === 'string' ? t.replace(/ ([^ <>]+(?:<\/[a-z]+>)?[.,!?…”’]*)$/i, '&nbsp;$1') : t;
-    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title|theme|assets|hires|nav|layout)$/.test(k) ? o[k] : fix(o[k]); return r; } return nb(o); };
+    // placeholders: "[TODO: …]" anywhere in the copy renders as a visible to-do chip, so nothing unwritten can pass as finished
+    const todo = t => typeof t === 'string' ? t.replace(/\[TODO: ([^\]]+)\]/g, '<span class="cs-todo"><b>To do</b> $1</span>') : t;
+    const nb = t => typeof t === 'string' && !t.includes('cs-todo') ? t.replace(/ ([^ <>]+(?:<\/[a-z]+>)?[.,!?…”’]*)$/i, '&nbsp;$1') : t;
+    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title|theme|assets|hires|nav|layout|lofi|hifi)$/.test(k) ? o[k] : fix(o[k]); return r; } return todo(nb(o)); };
     const C2 = fix(C);
     const label = t => t ? `<p class="cs-label">${t}</p>` : '';
     const intro = o => `<div class="cs-intro" data-cs-reveal>${label(o.label)}<h3 class="cs-head">${o.head}</h3>${o.body ? `<p class="cs-body">${o.body}</p>` : ''}</div>`;
+    const fig = (o, sizes, cls = '') => `<figure class="cs-figure${cls}">${img(o.img, o.w || o.imgW, o.h || o.imgH, o.alt, sizes)}</figure>`;
+    const G = C2.gallery, K = C2.checklist, V = C2.pairs, N = C2.note;
     const H = C2.hero, P = C2.process, S = C2.system, F = C2.final, O = C2.outcome, D = C2.demo, SH = C2.shift, PR = C2.problem;
     const pc = (v, base) => (v / base * 100).toFixed(3) + '%';
     const card = c => {
@@ -1496,7 +1514,7 @@ class SeasonsScene {
 
     // every section is optional: only what the content file defines is rendered (and listed in the side menu)
     const before = [
-      (C2.context || C2.challenge) && `<div class="cs-sec" id="cs-context" tabindex="-1">${C2.context ? pair(C2.context, 'cs-context-a') : ''}${C2.challenge ? pair(C2.challenge, 'cs-challenge') : ''}</div>`,
+      (C2.context || C2.challenge) && `<div class="cs-sec" id="cs-context" tabindex="-1">${C2.context ? pair(C2.context, 'cs-context-a') : ''}${C2.challenge ? pair(C2.challenge, 'cs-challenge') : ''}${C2.context?.img ? `<figure class="cs-figure cs-context__fig" data-cs-reveal>${img(C2.context.img, C2.context.w, C2.context.h, C2.context.alt, '(max-width: 720px) 92vw, 760px')}${C2.context.caption ? `<figcaption class="cs-cap">${C2.context.caption}</figcaption>` : ''}</figure>` : ''}</div>`,
       PR && `<section class="cs-sec" id="cs-problem" tabindex="-1">${intro(PR)}<div class="cs-cards">${(PR.cards || []).map(card).join('')}</div></section>`,
       SH && `<section class="cs-sec cs-shift" id="cs-shift" tabindex="-1" data-cs-shift>${intro(SH)}
           <div class="cs-compare" data-cs-compare data-cs-reveal>
@@ -1515,7 +1533,25 @@ class SeasonsScene {
               ${P.stats ? `<div class="cs-stats" style="grid-template-columns:1fr">${P.stats.map(([n, t]) => `<div class="cs-stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div>` : ''}
             </div>` : ''}
             ${(P.beats || []).map(([h, b]) => `<div class="cs-pair" style="margin-top:72px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
+            ${P.flow ? `<ol class="cs-flow" data-cs-reveal>${P.flow.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>` : ''}
+            ${P.cards ? `<div class="cs-trio" data-cs-reveal>${P.cards.map(([t, d], i) => `<div class="cs-trio__card"><span class="cs-trio__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>` : ''}
+            ${P.pull ? `<p class="cs-pull cs-pull--wide" data-cs-reveal>${P.pull}</p>` : ''}
           </section>`,
+      G && `<section class="cs-sec" id="cs-gallery" tabindex="-1">${intro(G)}
+            <ol class="cs-gallery${G.items.length === 5 ? ' cs-gallery--5' : ''}" data-cs-reveal>${G.items.map(([t, d, im, w, h, alt], i) => `<li class="cs-pillar"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 520px')}</div><div class="cs-pillar__text"><strong><span class="cs-gallery__n">${String(i + 1).padStart(2, '0')}</span> ${t}</strong><span>${d}</span></div></li>`).join('')}</ol>
+          </section>`,
+      K && `<section class="cs-sec" id="cs-checklist" tabindex="-1">${intro(K)}
+            <ol class="cs-checks" data-cs-reveal>${K.items.map((t, i) => `<li><span class="cs-checks__n" aria-hidden="true">${i + 1}</span><p>${t}</p></li>`).join('')}</ol>
+          </section>`,
+      V && `<section class="cs-sec" id="cs-pairs" tabindex="-1">${intro(V)}
+            <div class="cs-vss">${V.items.map(it => { const a1 = it.lofi[1] / it.lofi[2], a2 = it.hifi[1] / it.hifi[2];
+              return `<article class="cs-vs" data-cs-reveal><p class="cs-label">${it.name}</p>
+                <div class="cs-vs__row" style="--split:${(a1 / (a1 + a2)).toFixed(4)}">
+                  <figure class="cs-vs__fig"><figcaption class="cs-vs__tag">${V.lofiTag}</figcaption><div class="cs-vs__img">${img(it.lofi[0], it.lofi[1], it.lofi[2], it.lofi[3], '(max-width: 720px) 92vw, 440px')}</div></figure>
+                  <figure class="cs-vs__fig"><figcaption class="cs-vs__tag">${V.hifiTag}</figcaption><div class="cs-vs__img">${img(it.hifi[0], it.hifi[1], it.hifi[2], it.hifi[3], '(max-width: 720px) 92vw, 440px')}</div></figure>
+                </div>${it.note ? `<p class="cs-vs__note">${it.note}</p>` : ''}</article>`; }).join('')}</div>
+          </section>`,
+      N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}</section>`,
       S && `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
             <ol class="cs-ladder">${(S.levels || []).map(([t, d, im, w, h, alt]) => `<li class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 520px')}</figure></li>`).join('')}</ol>
           </section>`,
@@ -1536,8 +1572,8 @@ class SeasonsScene {
     ];
     const body = [...before, `<div class="cs-after">${after.filter(Boolean).join('')}</div>`].filter(Boolean).join('');
     const has = new Set(['cs-overview', ...[...body.matchAll(/class="cs-sec[^"]*" id="([^"]+)"/g)].map(m => m[1])]);
-    const theme = [T.accent && `--cs-accent:${T.accent}`, T.font && `--cs-font:${T.font}`].filter(Boolean).join(';');
-    mount.outerHTML = `<div class="cs" data-cs data-phase="${SH ? 'before' : 'after'}"${theme ? ` style="${theme}"` : ''}>
+    const theme = [T.accent && `--cs-accent:${T.accent}`, T.font && `--cs-font:${T.font}`, T.headFont && `--cs-font-head:${T.headFont}`].filter(Boolean).join(';');
+    mount.outerHTML = `<div class="cs${SH ? '' : ' cs--brand'}" data-cs data-phase="${SH ? 'before' : 'after'}"${theme ? ` style="${theme}"` : ''}>
       <button class="proj-back glass cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
       <nav class="cs-nav" aria-label="Case study sections"><button class="proj-back glass cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${(C.nav || []).filter(([sid]) => has.has(sid)).map(([sid, t]) => `<button type="button" data-cs-go="${sid}">${t}</button>`).join('')}</nav>
       <div class="cs-main">
@@ -1557,8 +1593,8 @@ class SeasonsScene {
     const root = pv.querySelector('[data-cs]'), sc = pv.querySelector('[data-proj-scroll]'); if (!root || !sc) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, obs = [];
     // reveals: inside each block, number its pieces in reading order (top, then left) so they ease in one after another
-    const ATOM = '.cs-label, .cs-head, .cs-body, .cs-pull, .cs-dot, h3, h4, p, .cs-points li, .cs-facts > div, .cs-stat, .cs-figure, .cs-shot, .cs-pillar, video';
-    const MEDIA = '.cs-figure, .cs-shot, .cs-pillar, video';
+    const ATOM = '.cs-label, .cs-head, .cs-body, .cs-pull, .cs-dot, h3, h4, p, .cs-points li, .cs-facts > div, .cs-stat, .cs-figure, .cs-shot, .cs-pillar, video, .cs-flow li, .cs-trio__card, .cs-checks li, .cs-vs__fig';
+    const MEDIA = '.cs-figure, .cs-shot, .cs-pillar, video, .cs-vs__fig';
     root.querySelectorAll('[data-cs-reveal]').forEach(b => {
       const atoms = [...b.querySelectorAll(ATOM)].filter(n => { for (let a = n.parentElement; a && a !== b; a = a.parentElement) if (a.matches(ATOM)) return false; return true; });
       if (!atoms.length) return;

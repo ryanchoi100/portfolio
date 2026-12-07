@@ -9,7 +9,9 @@ images**.
 - **Content:** `assets/<id>/content.js` adds `window.CASE_STUDIES[<id>]`, which holds all the copy plus the image names and sizes.
 - **Starter:** `assets/_template/content.js` has every field, with comments.
 - **Images:** `tools/cs_images.py` crops and exports `-1200`/`-2400` WebP files and writes `manifest.json`.
-- **Finished example:** `assets/bcan/` (BCAN · Grant Tracker).
+- **Finished examples:**
+  - `assets/bcan/` (BCAN · Grant Tracker): a redesign, with the teardown and the grey-to-white shift.
+  - `assets/bho/` (BHO · Weather Data Platform): a new product, with no shift, two brand fonts and the AI-process parts (process row, gallery, decisions, lo‑fi/hi‑fi pairs, reflection).
 
 Any Interfaces project whose id has an entry in `window.CASE_STUDIES` opens as a full case study. Anything else
 keeps the simple project page.
@@ -50,7 +52,11 @@ this order, and every one except the hero is optional.
 | 2 | `cs-context` | `context`, `challenge` | Situation, Task | Two text blocks, each with a big pull line beside it. |
 | 3 | `cs-problem` | `problem` | (Before) | The teardown: three red "Before" cards, each with three numbered flaws drawn over the old screen. |
 | 4 | `cs-shift` | `shift` | turn | "So here's what I changed." The page turns from grey to white, in the project's accent and font, and a slider compares before and after. |
-| 5 | `cs-process` | `process` | Action | Research and wireframes, real stat tiles, then two short beats. |
+| 5 | `cs-process` | `process` | Action | Research and wireframes, real stat tiles, then two short beats. Optional extras: `flow` (a process row of steps joined by arrows), `cards` (three numbered cards) and `pull` (a wide closing pull line). |
+| 5a | `cs-gallery` | `gallery` | Action | Numbered images shown whole on gray mats, each with a title and one line. Five items lay out as 3 + 2. Use it for wireframes or explorations. |
+| 5b | `cs-checklist` | `checklist` | Action | Numbered decisions in two columns. |
+| 5c | `cs-pairs` | `pairs` | Action | An earlier stage beside the final, side by side at the same height (columns follow the aspect ratios), each with a tag (`lofiTag`, `hifiTag`) and a note below. |
+| 5d | `cs-note` | `note` | — | A label, a head and a short body. Use it for a reflection. |
 | 6 | `cs-system` | `system` | Action | The design system as a ladder: Foundations → Atoms → Molecules → Organisms → Pages. |
 | 7 | `cs-final` | `final` | Action | The final screens, alternating left and right. |
 | 8 | `cs-outcome` | `outcome` | Result | The result, then image "pillars", each cropped to exactly what its title names. |
@@ -58,6 +64,8 @@ this order, and every one except the hero is optional.
 
 - **No `shift`:** the whole page uses the "after" look (white, project accent and font) from the top.
 - **No `problem`:** if there's no "before" to tear down, drop `problem` and `shift` together.
+- **Context figure:** `context.img` (with `w`, `h`, `alt` and an optional `caption`) adds one supporting image under Context, capped at 620px wide. Use it for a source document, like BHO's daily sheet.
+- **Placeholders:** write `[TODO: …]` anywhere in the copy. It renders as a dashed amber "To do" chip, so unwritten text can never pass as finished.
 - **Side menu:** the `nav` list in the content file sets the labels. Entries for missing sections are dropped automatically.
 
 ---
@@ -80,6 +88,7 @@ this order, and every one except the hero is optional.
   - Outcome only: the body sits on the title's bottom line, centered in the space to its right (`auto 1fr`, `align-items: end`).
 - **At 1080px and below:** the side menu hides, and the same glass Back sticks to the top of the page (`top: 12px`).
 - **At 720px and below:**
+  - A title too long for one line may wrap (balanced). On wider screens it always stays on one line.
   - Everything becomes one column, and the page padding is 24px on top and 16px on the sides.
   - The fact sheet is two columns, with the 2nd fact (Client) on its own full row first.
 
@@ -107,7 +116,7 @@ this order, and every one except the hero is optional.
 
 | Token | Value | Use |
 |---|---|---|
-| `--cs-accent` | **per project** (`theme.accent`; BCAN `#E16F39`) | Every label, the fact-sheet keys, the pull-line rules, the stat numbers and tiles, the ladder, and the current-section dot after the shift. |
+| `--cs-accent` | **per project** (`theme.accent`; BCAN `#E16F39`, BHO `#006899`) | Every label, the fact-sheet keys, the pull-line rules, the stat numbers and tiles, the ladder, and the current-section dot after the shift. |
 | `--cs-red` | `#d7263d` | **Problems only:** the Before dots, outlines and numbers, and the section dot before the shift. It never marks anything good. |
 | `--cs-pink` | `rgba(255,196,204,.75)` | The Before card's right-hand fade. |
 | `--cs-bg` | before `rgba(246,244,243,.94)` → after `#fff` | The page background. It cross-fades over 700ms at the shift. |
@@ -120,7 +129,8 @@ this order, and every one except the hero is optional.
 ### Type
 
 - **Before the shift:** the site's font (`--font-sans`: myriad-pro / Source Sans 3).
-- **After the shift:** the project's font (`--cs-font`, from `theme.font`).
+- **After the shift:** the project's font (`--cs-font`, from `theme.font`). With no shift, the whole page uses it.
+- **Headings:** `theme.headFont` (optional) sets `--cs-font-head` for the title, heads, pull lines and card heads (BHO: Georgia, with Arial for everything else). With a heading font and no shift, the title and heads are weight 700.
 
 | Role | Class | Size / weight / tracking |
 |---|---|---|

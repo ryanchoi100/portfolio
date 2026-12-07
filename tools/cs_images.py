@@ -8,6 +8,7 @@ crop and sizes in assets/<id>/manifest.json, and prints the line to paste into c
 
   --crop   the part of the source to keep, in the source's pixels (left, top, right, bottom)
   --pad    add N pixels of even padding all round (filled with --bg, or the source's top-left pixel)
+  --bg     also the color transparent areas are flattened onto (default white)
 
 Examples
   python3 -I tools/cs_images.py bcan grants-main ~/Downloads/Grants.png --crop 100 100 1828 1217
@@ -28,7 +29,10 @@ a = ap.parse_args()
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', a.id)
 os.makedirs(root, exist_ok=True)
-im = Image.open(a.source).convert('RGB')
+im = Image.open(a.source)
+if im.mode in ('RGBA', 'LA', 'P'):   # flatten transparency onto --bg (white by default), never onto black
+    im = im.convert('RGBA'); flat = Image.new('RGBA', im.size, a.bg or '#ffffff'); flat.alpha_composite(im); im = flat
+im = im.convert('RGB')
 if a.crop: im = im.crop(tuple(a.crop))
 if a.pad:
     bg = a.bg or '#%02x%02x%02x' % im.getpixel((0, 0))
