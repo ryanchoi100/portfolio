@@ -9,7 +9,7 @@ window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.bluehill = {
   assets: 'assets/bho/',
   // BHO's design system: Blue 600 for accents (the two blues lead), Georgia for headings, Arial for text and data
-  theme: { accent: '#006899', font: 'Arial, Helvetica, sans-serif', headFont: "Georgia, 'Times New Roman', serif" },
+  theme: { accent: '#006899' },   // BHO Blue 600. Type is the resume's font, shared by every case study
   hires: ['thumbnail', 'daily-sheet', 'bho-lofi-01-dashboard', 'bho-lofi-02-todays-entry', 'bho-lofi-03-past-entries', 'bho-lofi-04-historical-import', 'bho-lofi-05-pipeline-status',
     'hifi-dashboard', 'hifi-todays-entry', 'hifi-past-entries', 'hifi-historical-import', 'hifi-pipeline-status',
     'final-dashboard', 'final-todays-entry', 'final-past-entries', 'final-historical-import', 'final-pipeline-status',

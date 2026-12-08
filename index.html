@@ -376,7 +376,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs {
   --cs-ink: var(--lake-ink); --cs-muted: var(--lake-ink-muted); --cs-line: var(--hairline); --cs-bg: rgba(246, 244, 243, 0.94);
   --cs-red: #d7263d; --cs-pink: rgba(255, 196, 204, 0.75);
-  --cs-accent: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;   /* --cs-accent and --cs-font are overridden per case study (theme in its content.js) */
+  --cs-accent: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;   /* --cs-accent is overridden per case study (theme in its content.js) */
   position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
   --cs-pad: clamp(24px, 3.5vw, 48px);   /* one gutter: the panel's left and top edges to the side menu, at rest and while scrolling */
   min-height: 100%; box-sizing: border-box; padding: var(--cs-pad) var(--cs-pad) 80px; border-radius: 0;
@@ -462,8 +462,8 @@ button, input, select, textarea { font-family: inherit; }
 .cs-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .cs-compare:has(input:focus-visible) { outline: 2px solid var(--cs-dark); outline-offset: 3px; }
 .cs-hint { margin-top: 12px; font-size: 13px; color: var(--cs-muted); }
-/* AFTER: the project's own type (--cs-font) and accent (--cs-accent) */
-.cs-after { display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); font-family: var(--cs-font, var(--font-sans)); }   /* each case study's own type, from theme.font in its content file */
+/* AFTER: the project's accent (--cs-accent); the type stays the resume's */
+.cs-after { display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); font-family: var(--font-sans); }   /* every case study uses the resume's typeface (Myriad), never the project's own */
 .cs-figure { margin: 0; overflow: hidden; border-radius: var(--radius-glass); background: #f2f2f2; box-shadow: 0 14px 34px rgba(20, 28, 38, 0.12); }
 .cs-figure img { display: block; width: 100%; height: auto; }
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
@@ -515,8 +515,7 @@ button, input, select, textarea { font-family: inherit; }
 /* --- optional parts (docs/case-study-system.md, section 2) --- */
 /* project type: one font for everything after the shift (or the whole page when there is none), and an optional
    heading font for titles and heads */
-.cs--brand { font-family: var(--cs-font, var(--font-sans)); }
-.cs :is(.proj-title, .cs-head, .cs-pull, .cs-closing, .cs-card h3, .cs-step h4, .cs-screen__text h3, .cs-trio h4) { font-family: var(--cs-font-head, inherit); }
+.cs, .cs :is(h2, h3, h4, p, li, figcaption, button, strong) { font-family: var(--font-sans); }   /* one typeface across all case studies: the resume's */
 .cs--brand .proj-title, .cs--brand .cs-head { font-weight: 700; }
 /* to-do placeholder: unmistakably unfinished */
 .cs-todo { display: inline; padding: 2px 8px; border: 1.5px dashed #b4690e; border-radius: 6px; background: #fff6e0; color: #6b3d05; font-family: var(--font-sans); font-size: 0.92em; font-style: normal; line-height: 1.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -1019,8 +1018,8 @@ button, input, select, textarea { font-family: inherit; }
   </template>
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
-<script src="assets/bcan/content.js?v=2"></script>
-<script src="assets/bho/content.js?v=2"></script>
+<script src="assets/bcan/content.js?v=3"></script>
+<script src="assets/bho/content.js?v=3"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1579,7 +1578,7 @@ class SeasonsScene {
     ];
     const body = [...before, `<div class="cs-after">${after.filter(Boolean).join('')}</div>`].filter(Boolean).join('');
     const has = new Set(['cs-overview', ...[...body.matchAll(/class="cs-sec[^"]*" id="([^"]+)"/g)].map(m => m[1])]);
-    const theme = [T.accent && `--cs-accent:${T.accent}`, T.font && `--cs-font:${T.font}`, T.headFont && `--cs-font-head:${T.headFont}`].filter(Boolean).join(';');
+    const theme = [T.accent && `--cs-accent:${T.accent}`].filter(Boolean).join(';');   // type is never per project: every case study uses the resume's font
     mount.outerHTML = `<div class="cs${SH ? '' : ' cs--brand'}" data-cs data-phase="${SH ? 'before' : 'after'}"${theme ? ` style="${theme}"` : ''}>
       <button class="proj-back glass cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
       <nav class="cs-nav" aria-label="Case study sections"><button class="proj-back glass cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${(C.nav || []).filter(([sid]) => has.has(sid)).map(([sid, t]) => `<button type="button" data-cs-go="${sid}">${t}</button>`).join('')}</nav>
