@@ -1413,10 +1413,16 @@ class SeasonsScene {
       anims = [lv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease', fill: 'forwards' }),
                pv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease' })];
     } else {
-      src.title.style.visibility = src.shot.style.visibility = 'hidden';
+      // a case study's title doesn't morph out of the card's name: the name fades with the list and the title rises in on
+      // its own (docs/case-study-system.md, "Motion"). Plain project pages keep the morph.
+      const cs = !!window.CASE_STUDIES?.[id];
+      src.shot.style.visibility = 'hidden'; if (!cs) src.title.style.visibility = 'hidden';
       anims = [
         lv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }),
-        title.animate([{ transform: this.flip(a, b, [fa / fb, fa / fb]) }, { transform: 'none' }], { duration: 560, easing: this.XP_MOVE }),
+        cs
+          ? title.animate([{ opacity: 0, transform: 'translateY(24px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+              { duration: 620, delay: 240, easing: OUT, fill: 'backwards' })
+          : title.animate([{ transform: this.flip(a, b, [fa / fb, fa / fb]) }, { transform: 'none' }], { duration: 560, easing: this.XP_MOVE }),
         fig.animate([{ transform: this.flip(s1, s2) }, { transform: 'none' }], { duration: 560, easing: this.XP_MOVE }),
         ...[...pv.querySelectorAll('[data-proj-in]')].map((n, i) => n.animate(
           [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
@@ -1448,12 +1454,13 @@ class SeasonsScene {
       anims = [pv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease', fill: 'forwards' }),
                lv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease' })];
     } else {
-      title.style.visibility = fig.style.visibility = 'hidden';
+      const cs = !!window.CASE_STUDIES?.[dst.btn.dataset.openProject];
+      fig.style.visibility = 'hidden'; if (!cs) title.style.visibility = 'hidden';   // a case study's title fades out with its page
       dst.shot.style.transformOrigin = '0 0';
       const others = [...lv.querySelectorAll('.xp-cards > li')].filter(n => !n.contains(dst.btn));
       anims = [
         pv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }),
-        titleOnScreen
+        titleOnScreen && !cs
           ? dst.title.animate([{ transform: this.flip(b, a, [fb / fa, fb / fa]) }, { transform: 'none' }], { duration: 480, easing: this.XP_MOVE })
           : dst.title.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 120, easing: OUT, fill: 'backwards' }),
         dst.shot.animate([{ transform: this.flip(s2, s1) }, { transform: 'none' }], { duration: 480, easing: this.XP_MOVE }),

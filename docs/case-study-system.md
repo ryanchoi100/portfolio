@@ -177,7 +177,7 @@ this order, and every one except the hero is optional.
 | Palette shift | Background and text color cross-fade over 700ms when the shift section reaches the middle of the scroller. |
 | Section dot | Grows from 0.2 → 1 over 320ms and fades in over 200ms. |
 | Video | Muted autoplay while at least half is visible, paused when it leaves. Has controls. |
-| Open / close | The card morphs into the hero: the title and figure move with FLIP (`openProject`/`closeProject`), shared with the other project pages. |
+| Open / close | The card's image morphs into the hero figure with FLIP (`openProject`/`closeProject`). The title is a separate animation: the card's name fades out with the list, and the case-study title rises 24px and comes out of a 4px blur (620ms, 240ms delay). On the way back the title fades with the page and the card's name fades in on its own. Every case study (any project with a content file) gets this automatically. Project pages without a content file still morph their title. |
 
 **Reduced motion:**
 - Every reveal becomes a 150ms opacity fade, with no movement, blur or zoom.
