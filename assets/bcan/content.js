@@ -13,7 +13,7 @@ window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.bcan = {
   // engine settings (see docs/case-study-system.md)
   assets: 'assets/bcan/',
-  theme: { accent: '#E16F39' },   // BostonCAN orange. Type is the resume's font, shared by every case study
+  theme: { accent: '#E16F39' },   // BostonCAN orange. Type is Inter, shared by every case study
   hires: ['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail', 'grants-main', 'grants-edit', 'grants-filters', 'signin-pages'],
 
   hero: {
