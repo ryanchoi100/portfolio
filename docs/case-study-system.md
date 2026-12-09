@@ -54,9 +54,9 @@ this order, and every one except the hero is optional.
 | 5 | `cs-process` | `process` | Action | Research and wireframes, real stat tiles, then two short beats. Optional extras: `flow` (a process row of steps joined by arrows), `cards` (three numbered cards) and `pull` (a wide closing pull line). |
 | 5a | `cs-gallery` | `gallery` | Action | Numbered images shown whole on gray mats, each with a title and one line. Five items lay out as 3 + 2. Use it for wireframes or explorations. |
 | 5b | `cs-checklist` | `checklist` | Action | Numbered decisions in two columns. |
-| 5c | `cs-pairs` | `pairs` | Action | An earlier stage beside the final, side by side at the same height (columns follow the aspect ratios), each with a tag (`lofiTag`, `hifiTag`) and a note below. |
-| 5d | `cs-note` | `note` | — | A label, a head and a short body. Use it for a reflection. |
-| 6 | `cs-system` | `system` | Action | The design system as a ladder: Foundations → Atoms → Molecules → Organisms → Pages. |
+| 6 | `cs-system` | `system` | Action | The design system as a ladder: Foundations → Atoms → Molecules → Organisms → Pages. It comes right after the process (and decisions), before the designs it builds, as in BCAN. |
+| 6a | `cs-pairs` | `pairs` | Action | An earlier stage beside the final, side by side at the same height (columns follow the aspect ratios), each with a tag (`lofiTag`, `hifiTag`) and an optional note below. |
+| 6b | `cs-note` | `note` | — | A label, a head and a short body. Use it for a reflection. |
 | 7 | `cs-final` | `final` | Action | The final screens, alternating left and right. |
 | 8 | `cs-outcome` | `outcome` | Result | The result, then image "pillars", each cropped to exactly what its title names. |
 | 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. |

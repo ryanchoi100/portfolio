@@ -33,7 +33,7 @@ window.CASE_STUDIES.bluehill = {
 
   nav: [
     ['cs-overview', 'Overview'], ['cs-context', 'Context'], ['cs-process', 'Claude Design'], ['cs-checklist', 'Decisions'],
-    ['cs-pairs', 'Lo‑fi to hi‑fi'], ['cs-note', 'Reflection'], ['cs-system', 'Design system'], ['cs-outcome', 'Outcome'], ['cs-demo', 'Walkthrough'],
+    ['cs-system', 'Design system'], ['cs-pairs', 'Lo‑fi to hi‑fi'], ['cs-note', 'Reflection'], ['cs-outcome', 'Outcome'], ['cs-demo', 'Walkthrough'],
   ],
 
   // Situation and Task
@@ -83,7 +83,7 @@ window.CASE_STUDIES.bluehill = {
     ],
   },
 
-  // one tab per page: Claude Design's lo-fi beside my hi-fi, my note, and the page's full board of states on demand
+  // one tab per page: Claude Design's lo-fi beside my hi-fi, and the page's full board of states on demand
   pairs: {
     layout: 'tabs',
     label: 'Lo‑fi to hi‑fi',
@@ -93,35 +93,29 @@ window.CASE_STUDIES.bluehill = {
     items: [   // lofi / hifi: [image, w, h, alt]; states: [image, w, h, alt, button label]
       { name: 'Dashboard', head: 'Today, at a glance.', body: 'Entry status, pipeline health, open items and recent activity on one screen, with upload one click away.',
         lofi: ['bho-lofi-01-dashboard', 1379, 1024, 'Lo‑fi wireframe of the Dashboard page.'],
-        hifi: ['hifi-dashboard', 1440, 1024, 'Hi‑fi design of the Dashboard page: entry status, pipeline health, open items and recent activity.'],
-        note: '[TODO: What I changed and why, applying the design system plus my own edits]',
-        states: ['final-dashboard', 1640, 2348, 'The dashboard, and the same page with the Upload File dialog open.', 'See both states'] },
+        hifi: ['hifi-dashboard', 1440, 1024, 'Hi‑fi design of the Dashboard page: entry status, pipeline health, open items and recent activity.'] },
       { name: 'Today’s entry', head: 'Upload, check, submit.', body: 'Every value in the day’s sheet is checked, and flagged cells are marked in place.',
         lofi: ['bho-lofi-02-todays-entry', 1438, 1278, 'Lo‑fi wireframe of the Today’s entry page.'],
-        hifi: ['hifi-todays-entry', 1440, 1024, 'Hi‑fi design of the Today’s entry page: the parsed view of an uploaded sheet, with flagged values marked in the hourly table.'],
-        note: '[TODO: What I changed and why, applying the design system plus my own edits]',
+        hifi: ['hifi-todays-entry', 1440, 1024, 'Hi‑fi design of the Today’s entry page: the parsed view of an uploaded sheet, every hourly value checked and ready to submit.'],
         states: ['final-todays-entry', 4720, 3472, 'Nine states of Today’s entry: empty, uploading, file rejected, parsed views with and without flags, the submitted and flagged day views, and the Daily Discussion dialog.', 'See all 9 states'] },
       { name: 'Past entries', head: 'Every day, one click away.', body: 'Filter by date range and uploader, open any day, and re-upload a corrected sheet.',
         lofi: ['bho-lofi-03-past-entries', 1440, 1253, 'Lo‑fi wireframe of the Past entries page.'],
         hifi: ['hifi-past-entries', 1440, 1024, 'Hi‑fi design of the Past entries page: date and uploader filters above a table of submitted entries.'],
-        note: '[TODO: What I changed and why, applying the design system plus my own edits]',
         states: ['final-past-entries', 4720, 2348, 'Six states of Past entries: the submitted entries list, a submitted and a flagged day, no matching entries, the Re-Upload File dialog and the Daily Discussion dialog.', 'See all 6 states'] },
       { name: 'Historical import', head: 'Replace the record, with care.', body: 'Admins upload the full archive, review it month by month, and compare the current and new datasets before replacing them.',
         lofi: ['bho-lofi-04-historical-import', 1440, 985, 'Lo‑fi wireframe of the Historical import page.'],
-        hifi: ['hifi-historical-import', 1440, 1024, 'Hi‑fi design of the Historical import page: the parsed view of the archive by month, with flagged values marked.'],
-        note: '[TODO: What I changed and why, applying the design system plus my own edits]',
+        hifi: ['hifi-historical-import', 1440, 1024, 'Hi‑fi design of the Historical import page: the parsed view of the archive by month, every value checked and ready to submit.'],
         states: ['final-historical-import', 4720, 3472, 'Seven states of Historical import: empty, uploading, file rejected, parsed views with and without flags, the Replace Historical Dataset dialog, and the imported archive with its edit log.', 'See all 7 states'] },
       { name: 'Pipeline status', head: 'Know when the data stops.', body: 'WeatherLink’s status, 90 days of uptime and an error log with each retry and its outcome. The lo‑fi still shows three sources.',
         lofi: ['bho-lofi-05-pipeline-status', 1440, 956, 'Lo‑fi wireframe of the Pipeline status page, with three data sources and an error log.'],
-        hifi: ['hifi-pipeline-status', 1440, 1024, 'Hi‑fi design of the Pipeline status page: WeatherLink’s status, 90 days of uptime and an error log.'],
-        note: '[TODO: What I changed and why, applying the design system plus my own edits]' },
+        hifi: ['hifi-pipeline-status', 1440, 1024, 'Hi‑fi design of the Pipeline status page: WeatherLink’s status, 90 days of uptime and an error log.'] },
     ],
   },
 
   note: {
     label: 'Reflection',
     head: 'Looking back.',
-    body: '[TODO: My words: what AI sped up, what I had to correct, how I’d use it next time]',
+    body: 'AI helped me see the requirements and the weather data before I designed anything. Claude Design laid out the dense information, and I hand-picked the parts I liked and worked them into my hi‑fi. I never asked it for the hi‑fi itself: I wanted a design of my own, not another generic AI website. Next time I’d use it the same way, to brainstorm lo‑fi ideas, then keep what helps and combine it with my other references, like Pinterest.',
   },
 
   system: {

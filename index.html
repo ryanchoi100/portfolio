@@ -1048,7 +1048,7 @@ button, input, select, textarea { font-family: inherit; }
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
 <script src="assets/bcan/content.js?v=7"></script>
-<script src="assets/bho/content.js?v=7"></script>
+<script src="assets/bho/content.js?v=8"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1603,6 +1603,11 @@ class SeasonsScene {
       K && `<section class="cs-sec" id="cs-checklist" tabindex="-1">${intro(K)}
             <ol class="cs-checks" data-cs-reveal>${K.items.map((t, i) => `<li><span class="cs-checks__n" aria-hidden="true">${i + 1}</span><p>${t}</p></li>`).join('')}</ol>
           </section>`,
+      S && `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
+            ${(() => { const step = ([t, d, im, w, h, alt], tag = 'li') => `<${tag} class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 620px')}</figure></${tag}>`;
+              return S.layout === 'tabs' ? tabs('cs-system', S.levels || [], ([t]) => plain(t), l => step(l, 'div'), 'Design system levels')
+                : `<ol class="cs-ladder">${(S.levels || []).map(l => step(l)).join('')}</ol>`; })()}
+          </section>`,
       V && `<section class="cs-sec" id="cs-pairs" tabindex="-1">${intro(V)}${(() => {
             const vs = (it, tabbed) => { const a1 = it.lofi[1] / it.lofi[2], a2 = it.hifi[1] / it.hifi[2];
               return `<article class="cs-vs" data-cs-reveal>${tabbed ? (it.head ? `<div class="cs-vs__text"><h4>${it.head}</h4>${it.body ? `<p>${it.body}</p>` : ''}</div>` : '') : `<p class="cs-label">${it.name}</p>`}
@@ -1614,11 +1619,6 @@ class SeasonsScene {
             return V.layout === 'tabs' ? tabs('cs-pairs', V.items, it => plain(it.name), it => vs(it, true), 'Pages') : `<div class="cs-vss">${V.items.map(it => vs(it, false)).join('')}</div>`; })()}
           </section>`,
       N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}</section>`,
-      S && `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
-            ${(() => { const step = ([t, d, im, w, h, alt], tag = 'li') => `<${tag} class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 620px')}</figure></${tag}>`;
-              return S.layout === 'tabs' ? tabs('cs-system', S.levels || [], ([t]) => plain(t), l => step(l, 'div'), 'Design system levels')
-                : `<ol class="cs-ladder">${(S.levels || []).map(l => step(l)).join('')}</ol>`; })()}
-          </section>`,
       F && `<section class="cs-sec" id="cs-final" tabindex="-1">${intro(F)}
             ${(() => { const scr = (sc, tabbed) => `<article class="cs-screen" data-cs-reveal><div class="cs-screen__text">${tabbed ? '' : `<p class="cs-label">${sc.name}</p>`}<h3>${sc.head}</h3><p>${sc.body}</p></div>
                 <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, tabbed ? '(max-width: 720px) 92vw, 900px' : '(max-width: 720px) 92vw, 620px')}</figure></article>`;
