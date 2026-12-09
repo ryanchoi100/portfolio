@@ -8,5 +8,5 @@
 - **Pipeline status lo-fi** shows three sources (WeatherLink, APRSWxNet and Weather Underground) with a fallback chain and an error/retry log. It has no uptime view. The Dashboard lo-fi also shows three sources. The gallery caption says what is in the image, and that the page was later cut to WeatherLink only. The brief's caption ("WeatherLink uptime, key stats, recent incidents") describes the hi-fi page.
 - **"I understand" checkbox:** the decisions list says replacing the dataset needs one, as the brief states. The hi-fi Replace Historical Dataset dialog shows the current vs. new comparison but no checkbox.
 - **Role:** the page says Design Lead, as the owner described it. The product spec lists a different person as the Code4Community design lead.
-- **Hi-fi frames for Today's entry and Historical import:** each pair uses the clean Parsed view (row 2, middle column of the board), at the owner's request.
+- **Hi-fi frames for Today's entry and Historical import:** each pair uses the submitted view (row 3, left column of the board), at the owner's request.
 - **Lo-fi to hi-fi notes** were dropped at the owner's request: the images explain themselves. The reflection is the owner's own account, lightly edited.
