@@ -7,3 +7,6 @@
 /*.png
 /*.jpg
 /*.webp
+
+# npm packages (Astryx tooling); never committed
+node_modules/
