@@ -135,6 +135,8 @@ components:
 
 # Design System: Seasons Portfolio
 
+> **Reference library:** Astryx (`@astryxdesign/*`) is installed as a reference only, for ideas on tokens, spacing and component patterns (`npx astryx docs <topic>`). The site doesn't use its components or CSS; anything borrowed is rebuilt by hand to this document. See `AGENTS.md`.
+
 ## Overview
 
 **Creative North Star: "The Painted Season"**

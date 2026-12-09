@@ -2,6 +2,18 @@
 
 Project-specific guidance for AI coding agents.
 
+## Astryx is a reference here, not the build system
+
+This site is one hand-built `index.html` (vanilla JS, no React, no build step), deployed as-is to GitHub Pages.
+Astryx is installed **only as a reference** for ideas on tokens, spacing, hierarchy and component patterns
+(`npx astryx docs <topic>`, `npx astryx component <Name>`, `npx astryx search "<query>"`).
+
+- Do **not** import Astryx components, `reset.css` or `astryx.css` into the site, and don't add React or StyleX.
+- The rules in the Astryx block below (no `<div>`, tokens only, start from a template, `astryx doctor`) apply to Astryx
+  apps, **not** to this site. Here, follow `DESIGN.md` and, for case studies, `docs/case-study-system.md`.
+- Borrow an idea by rebuilding it by hand in the site's own CSS and tokens, matching the existing look.
+- Don't change the season scroll, the scene artwork or the fireflies.
+
 <!-- ASTRYX:START -->
 Astryx v0.7.21 · 178 components
 CLI: run every command as `npx astryx <cmd>` (shown below as `astryx ...`).
