@@ -2,6 +2,12 @@
 
 Project-specific guidance for AI coding agents.
 
+## Hallmark (design skill) lives in `.claude/skills/hallmark`
+
+Installed from github.com/Nutlope/hallmark (v2.0.0, commit 04977e1, MIT). It only runs on this site when named:
+`/hallmark audit <path>` (report only) or `/hallmark redesign <path>`. `DESIGN.md` is this site's locked system and
+overrides Hallmark's themes; the season scroll, the scene artwork and the fireflies are never changed by it.
+
 ## Astryx is a reference here, not the build system
 
 This site is one hand-built `index.html` (vanilla JS, no React, no build step), deployed as-is to GitHub Pages.
