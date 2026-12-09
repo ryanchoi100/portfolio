@@ -595,10 +595,10 @@ button, input, select, textarea { font-family: inherit; }
 /* micro-reveals: a block's own pieces (label, heading, copy, list items, images) ease up one after another, in reading
    order (csWire numbers them in --i); images rise a little further and settle from a faint zoom inside their frame */
 [data-cs-reveal].cs-staged { opacity: 1; transform: none; }
-.cs-a { opacity: 0; transform: translateY(32px); filter: blur(4px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out), filter 800ms var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms); }
-.cs-a--media { transform: translateY(64px) scale(0.96); filter: none; transition-duration: 900ms, 1200ms; }
+.cs-a { opacity: 0; transform: translateY(32px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms); }
+.cs-a--media { transform: translateY(64px) scale(0.96); transition-duration: 900ms, 1200ms; }
 .cs-a--media img { transform: scale(1.12); transition: transform 1600ms var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms); }
-.is-in .cs-a { opacity: 1; transform: none; filter: none; }
+.is-in .cs-a { opacity: 1; transform: none; }
 .is-in .cs-a--media img { transform: none; }
 /* the pull line's rule and the fact sheet's hairline draw in */
 .cs-pull::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--cs-accent); transform: scaleY(0); transform-origin: top; transition: transform 1100ms var(--ease-out) 400ms; }
@@ -640,7 +640,7 @@ button, input, select, textarea { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   [data-cs-reveal] { transform: none; transition: opacity 150ms ease; }
   .cs-box { transform: none; transition: opacity 150ms ease; transition-delay: 0ms; }
-  .cs-a, .cs-a--media { transform: none; filter: none; transition: opacity 150ms ease; transition-delay: 0ms; }
+  .cs-a, .cs-a--media { transform: none; transition: opacity 150ms ease; transition-delay: 0ms; }
   .cs-a--media img, .cs-pull::before, .cs-facts::before { transform: none; transition: none; }
   .is-in .cs-dot::after { animation: none; }
   .cs-compare__knob { transition: none; transform: none !important; }
@@ -935,7 +935,7 @@ button, input, select, textarea { font-family: inherit; }
               <span class="xp-card__desc">A staff tool for entering, reviewing and monitoring Blue Hill Observatory’s weather data.</span>
             </button></li>
             <li><button class="xp-card" type="button" data-open-project="bcan">
-              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>2026</small></span></span>
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>Spring 2026</small></span></span>
               <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for an elderly audience.</span>
             </button></li>
             <li><button class="xp-card" type="button" data-open-project="contice">
@@ -1451,7 +1451,7 @@ class SeasonsScene {
       anims = [
         lv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }),
         cs
-          ? title.animate([{ opacity: 0, transform: 'translateY(24px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+          ? title.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
               { duration: 620, delay: 240, easing: OUT, fill: 'backwards' })
           : title.animate([{ transform: this.flip(a, b, [fa / fb, fa / fb]) }, { transform: 'none' }], { duration: 560, easing: this.XP_MOVE }),
         fig.animate([{ transform: this.flip(s1, s2) }, { transform: 'none' }], { duration: 560, easing: this.XP_MOVE }),
