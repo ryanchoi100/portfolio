@@ -376,7 +376,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs {
   --cs-ink: var(--lake-ink); --cs-muted: var(--lake-ink-muted); --cs-line: var(--hairline); --cs-bg: rgba(246, 244, 243, 0.94);
   --cs-red: #d7263d; --cs-pink: rgba(255, 196, 204, 0.75);
-  --cs-accent: #e16f39; --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;   /* --cs-accent is overridden per case study (theme in its content.js) */
+  --cs-accent: #e16f39; --cs-accent-text: var(--cs-accent); --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;   /* --cs-accent is overridden per case study (theme in its content.js) */
   --cs-type: 'Inter', var(--font-sans);   /* one typeface for every case study (BCAN's Inter, loaded from Google Fonts) */
   position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
   --cs-pad: clamp(24px, 3.5vw, 48px);   /* one gutter: the panel's left and top edges to the side menu, at rest and while scrolling */
@@ -404,13 +404,14 @@ button, input, select, textarea { font-family: inherit; }
 .cs-main :is(h2, h3, h4, p) { margin: 0; }
 .cs :is(p, li, figcaption, dd, span) { text-wrap: pretty; }
 .cs :is(h2, h3, h4) { text-wrap: balance; }
-.cs-label { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-accent); }
+.cs-label { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-accent-text); }   /* --cs-accent-text: the accent darkened just enough for 4.5:1 text (theme.accentText) */
 .cs-facts .cs-label { font-size: 11px; letter-spacing: 0.12em; }   /* the fact-sheet keys stay small, in the same orange */
 .cs-head { font-size: clamp(26px, 3vw, 40px); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
 .cs-body { font-size: 17px; line-height: 1.6; color: var(--cs-muted); max-width: 52ch; text-wrap: pretty; }
 .cs-sec:focus { outline: none; }
 .cs-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px clamp(24px, 4vw, 56px); align-items: start; }
 .cs-intro .cs-label { grid-column: 1 / -1; }
+.cs-label + .cs-head { margin-top: -6px; }   /* the label belongs to its head: 10px between them, so the pair reads as one heading */
 /* hero */
 .cs-hero { display: flex; flex-direction: column; gap: 18px; }
 .cs-hero .proj-title { font-size: clamp(28px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; max-width: none; text-wrap: nowrap; }
@@ -440,8 +441,8 @@ button, input, select, textarea { font-family: inherit; }
 .cs-card__text { display: flex; flex-direction: column; gap: 12px; }
 .cs-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cs-red); box-shadow: 0 0 0 5px rgba(215, 38, 61, 0.14); margin-bottom: 8px; }
 .cs-card h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: #232323; }
-.cs-card p { font-size: 15px; line-height: 1.55; color: #6b6b6b; max-width: 34ch; }
-.cs-points { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: #4f4f4f; }
+.cs-card p { font-size: 15px; line-height: 1.55; color: #555; max-width: 34ch; }
+.cs-points { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: #444; }
 .cs-points li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
 .cs-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1.5px solid var(--cs-red); color: var(--cs-red); font-size: 11px; font-weight: 700; line-height: 1; }
 .cs-shot { position: relative; overflow: hidden; border-radius: 8px 0 0 8px; background: #fff; box-shadow: -10px 14px 32px rgba(20, 28, 38, 0.12); }
@@ -469,7 +470,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-figure img { display: block; width: 100%; height: auto; }
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
 .cs-stat { padding: 18px 18px 16px; border-radius: var(--radius-glass); background: color-mix(in srgb, var(--cs-accent) 10%, #fff); }
-.cs-stat strong { display: block; font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--cs-accent); letter-spacing: -0.02em; line-height: 1.05; }
+.cs-stat strong { display: block; font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--cs-accent-text); letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .cs-stat span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--cs-muted); }
 /* design system ladder: each level reveals in turn along a line */
 .cs-ladder { list-style: none; margin: 40px 0 0; padding: 0 0 0 28px; position: relative; display: flex; flex-direction: column; gap: 56px; }
@@ -519,7 +520,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs, .cs :is(h2, h3, h4, p, li, figcaption, button, strong) { font-family: var(--cs-type); }   /* one typeface across all case studies: Inter */
 /* to-do placeholder: unmistakably unfinished */
 .cs-todo { display: inline; padding: 2px 8px; border: 1.5px dashed #b4690e; border-radius: 6px; background: #fff6e0; color: #6b3d05; font-family: var(--cs-type); font-size: 0.92em; font-style: normal; line-height: 1.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.cs-todo b { margin-right: 4px; font-weight: 700; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: #8a4f0a; }
+.cs-todo b { margin-right: 4px; font-weight: 700; font-size: max(12px, 0.78em); letter-spacing: 0.08em; text-transform: uppercase; color: #8a4f0a; }
 /* context figure + caption */
 .cs-context__fig { margin-top: 64px; max-width: 620px; }   /* a supporting document, not a hero */
 .cs-cap { padding: 12px 16px; font-size: 13px; color: var(--cs-muted); background: #fff; }
@@ -532,7 +533,7 @@ button, input, select, textarea { font-family: inherit; }
 /* three numbered cards */
 .cs-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
 .cs-trio__card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius-glass); background: color-mix(in srgb, var(--cs-accent) 8%, #fff); }
-.cs-trio__n { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--cs-accent); }
+.cs-trio__n { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--cs-accent-text); }
 .cs-trio h4 { font-size: 20px; font-weight: 600; line-height: 1.2; }
 .cs-trio p { font-size: 15px; line-height: 1.55; color: var(--cs-muted); }
 .cs-pull--wide { margin-top: 64px; max-width: 34ch; }
@@ -541,7 +542,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-gallery--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .cs-gallery--5 > li { grid-column: span 2; }
 .cs-gallery--5 > li:nth-child(n+4) { grid-column: span 3; }
-.cs-gallery__n { margin-right: 6px; color: var(--cs-accent); font-variant-numeric: tabular-nums; }
+.cs-gallery__n { margin-right: 6px; color: var(--cs-accent-text); font-variant-numeric: tabular-nums; }
 /* checklist: numbered decisions in two columns */
 .cs-checks { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
 .cs-checks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 0; border-top: 1px solid var(--cs-line); }
@@ -1018,8 +1019,8 @@ button, input, select, textarea { font-family: inherit; }
   </template>
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
-<script src="assets/bcan/content.js?v=4"></script>
-<script src="assets/bho/content.js?v=4"></script>
+<script src="assets/bcan/content.js?v=6"></script>
+<script src="assets/bho/content.js?v=6"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1538,7 +1539,7 @@ class SeasonsScene {
               ${P.img ? `<figure class="cs-figure">${img(P.img, P.imgW, P.imgH, P.alt, '(max-width: 720px) 92vw, 420px')}</figure>` : ''}
               ${P.stats ? `<div class="cs-stats" style="grid-template-columns:1fr">${P.stats.map(([n, t]) => `<div class="cs-stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div>` : ''}
             </div>` : ''}
-            ${(P.beats || []).map(([h, b]) => `<div class="cs-pair" style="margin-top:72px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
+            ${(P.beats || []).map(([h, b], i) => `<div class="cs-pair" style="margin-top:${i || P.img || P.stats ? 72 : 44}px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
             ${P.flow ? `<ol class="cs-flow" data-cs-reveal>${P.flow.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>` : ''}
             ${P.cards ? `<div class="cs-trio" data-cs-reveal>${P.cards.map(([t, d], i) => `<div class="cs-trio__card"><span class="cs-trio__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>` : ''}
             ${P.pull ? `<p class="cs-pull cs-pull--wide" data-cs-reveal>${P.pull}</p>` : ''}
@@ -1578,7 +1579,7 @@ class SeasonsScene {
     ];
     const body = [...before, `<div class="cs-after">${after.filter(Boolean).join('')}</div>`].filter(Boolean).join('');
     const has = new Set(['cs-overview', ...[...body.matchAll(/class="cs-sec[^"]*" id="([^"]+)"/g)].map(m => m[1])]);
-    const theme = [T.accent && `--cs-accent:${T.accent}`].filter(Boolean).join(';');   // type is never per project: every case study uses Inter (--cs-type)
+    const theme = [T.accent && `--cs-accent:${T.accent}`, T.accentText && `--cs-accent-text:${T.accentText}`].filter(Boolean).join(';');   // type is never per project: every case study uses Inter (--cs-type)
     mount.outerHTML = `<div class="cs${SH ? '' : ' cs--brand'}" data-cs data-phase="${SH ? 'before' : 'after'}"${theme ? ` style="${theme}"` : ''}>
       <button class="proj-back glass cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
       <nav class="cs-nav" aria-label="Case study sections"><button class="proj-back glass cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${(C.nav || []).filter(([sid]) => has.has(sid)).map(([sid, t]) => `<button type="button" data-cs-go="${sid}">${t}</button>`).join('')}</nav>

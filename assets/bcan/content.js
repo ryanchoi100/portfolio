@@ -13,7 +13,7 @@ window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.bcan = {
   // engine settings (see docs/case-study-system.md)
   assets: 'assets/bcan/',
-  theme: { accent: '#E16F39' },   // BostonCAN orange. Type is Inter, shared by every case study
+  theme: { accent: '#E16F39', accentText: '#AD4C1B' },   // accentText: the orange darkened for small text (4.5:1 on white and on the grey opening)   // BostonCAN orange. Type is Inter, shared by every case study
   hires: ['dashboard', 'grants', 'settings', 'cashflow', 'login-signup', 'components-atoms', 'components-molecules', 'components-organisms', 'lofis', 'thumbnail', 'grants-main', 'grants-edit', 'grants-filters', 'signin-pages'],
 
   hero: {

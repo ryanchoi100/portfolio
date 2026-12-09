@@ -17,6 +17,7 @@ window.CASE_STUDIES.TEMPLATE_ID = {           // ← the project id, e.g. contic
   assets: 'assets/TEMPLATE_ID/',
   theme: {
     accent: '#E16F39',                        // the project's brand color: labels, rules, stat numbers, ladder, nav dot
+    // accentText: '#AD4C1B',                 // optional: the accent darkened for small text when it's under 4.5:1 on white
     // no font here: every case study uses Inter (--cs-type), whatever the project's own type is
   },
   hires: [],                                  // image names that have a -2400.webp (cs_images.py tells you)
