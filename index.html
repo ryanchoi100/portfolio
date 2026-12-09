@@ -1441,11 +1441,22 @@ class SeasonsScene {
     const title = pv.querySelector('[data-proj-title]'), fig = pv.querySelector('[data-proj-figure]');
     const b = title.getBoundingClientRect(), s2 = fig.getBoundingClientRect(), fb = parseFloat(getComputedStyle(title).fontSize);
     const sc = pv.querySelector('[data-proj-scroll]').getBoundingClientRect(), titleOnScreen = b.bottom > sc.top + 8 && b.top < sc.bottom;
+    const isCs = !!window.CASE_STUDIES?.[this.xpProject], pr = pv.getBoundingClientRect(), pvCss = pv.style.cssText;
+    const scroller = pv.querySelector('[data-proj-scroll]'), keepTop = scroller.scrollTop;
     delete lv.dataset.hidden; lv.inert = false; pv.inert = true;
     const dst = this.xpParts(lv, this.xpProject);
     dst.btn.scrollIntoView({ block: 'nearest' });     // its card in view before measuring where things land
     const a = dst.title.getBoundingClientRect(), s1 = dst.shot.getBoundingClientRect(), fa = parseFloat(getComputedStyle(dst.title).fontSize);
     this.xpProject = null; xp.dataset.view = 'list';
+    if (isCs) {
+      // a case study fills the panel edge to edge; the list view gives the panel its padding back, which would push the
+      // page 36px inward mid-fade. Pin the page where it was, at its old size, so it only fades out in place.
+      pv.style.position = 'absolute'; pv.style.pointerEvents = 'none'; pv.style.zIndex = '2'; pv.style.margin = '0';
+      const op = pv.offsetParent, or = op.getBoundingClientRect(), oc = getComputedStyle(op);
+      Object.assign(pv.style, { left: `${pr.left - or.left - parseFloat(oc.borderLeftWidth) + op.scrollLeft}px`, top: `${pr.top - or.top - parseFloat(oc.borderTopWidth) + op.scrollTop}px`,
+        width: `${pr.width}px`, height: `${pr.height}px`, borderRadius: getComputedStyle(pop.querySelector('.popup__panel')).borderRadius, overflow: 'hidden' });
+      scroller.scrollTop = keepTop;   // re-sizing can clamp the scroll for a frame: keep the reader exactly where they were
+    }
     pop.setAttribute('aria-labelledby', 'popup-title');
     dst.btn.focus({ preventScroll: true });
     const OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
@@ -1459,7 +1470,7 @@ class SeasonsScene {
       if (!cs) dst.shot.style.transformOrigin = '0 0';
       const others = [...lv.querySelectorAll('.xp-cards > li')].filter(n => !n.contains(dst.btn));
       anims = [
-        pv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }),
+        pv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: cs ? 320 : 200, easing: 'ease', fill: 'forwards' }),   // a case study: one smooth fade, nothing moves
         titleOnScreen && !cs
           ? dst.title.animate([{ transform: this.flip(b, a, [fb / fa, fb / fa]) }, { transform: 'none' }], { duration: 480, easing: this.XP_MOVE })
           : dst.title.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 120, easing: OUT, fill: 'backwards' }),
@@ -1474,6 +1485,7 @@ class SeasonsScene {
     this.xpRun(anims, () => {
       this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
       pv.dataset.hidden = ''; pv.replaceChildren(); anims[0].cancel();
+      if (isCs) pv.style.cssText = pvCss;
       dst.shot.style.transformOrigin = '';
     });
   }
