@@ -1466,7 +1466,7 @@ class SeasonsScene {
         // a case study's figure never flies back into the card (from a scrolled page it would sweep in from far off-screen):
         // the page fades out and the card's image settles in on its own. Plain project pages keep the morph back.
         cs
-          ? dst.shot.animate([{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 140, easing: OUT, fill: 'backwards' })
+          ? dst.shot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 140, easing: 'ease', fill: 'backwards' })
           : dst.shot.animate([{ transform: this.flip(s2, s1) }, { transform: 'none' }], { duration: 480, easing: this.XP_MOVE }),
         ...others.map(n => n.animate([{ opacity: 0, offset: 0 }], { duration: 320, delay: 140, easing: OUT, fill: 'backwards' })),
       ];
