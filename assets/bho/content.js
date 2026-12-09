@@ -119,7 +119,12 @@ window.CASE_STUDIES.bluehill = {
   note: {
     label: 'Reflection',
     head: 'Looking back.',
-    body: 'AI helped me see the requirements and the weather data before I designed anything. Claude Design laid out the dense information, and I hand-picked the parts I liked and worked them into my hi‑fi. I never asked it for the hi‑fi itself: I wanted a design of my own, not another generic AI website. Next time I’d use it the same way, to brainstorm lo‑fi ideas, then keep what helps and combine it with my other references, like Pinterest.',
+    body: 'I used AI to understand the problem, not to design the answer.',
+    cards: [
+      ['AI made the data visible.', 'Claude Design laid out the requirements and the dense weather data before I designed anything.'],
+      ['I kept the best parts.', 'I hand-picked the parts I liked and worked them into my hi‑fi. I never asked it for the hi‑fi itself: I wanted a design of my own, not another generic AI website.'],
+      ['Next time, the same way.', 'I’d use it to brainstorm lo‑fi ideas, then keep what helps and combine it with my other references, like Pinterest.'],
+    ],
   },
 
   system: {

@@ -1051,7 +1051,7 @@ button, input, select, textarea { font-family: inherit; }
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
 <script src="assets/bcan/content.js?v=7"></script>
-<script src="assets/bho/content.js?v=10"></script>
+<script src="assets/bho/content.js?v=11"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1628,7 +1628,7 @@ class SeasonsScene {
               return F.layout === 'tabs' ? tabs('cs-final', F.screens || [], sc => plain(sc.name), sc => scr(sc, true), 'Screens')
                 : `<div class="cs-screens">${(F.screens || []).map(sc => scr(sc, false)).join('')}</div>`; })()}
           </section>`,
-      N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}</section>`,
+      N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}${N.cards ? `<div class="cs-trio" data-cs-reveal>${N.cards.map(([t, d], i) => `<div class="cs-trio__card"><span class="cs-trio__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>` : ''}</section>`,
       O && `<section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">${intro(O)}
             ${pil.length ? `<div class="cs-pillars${strip ? ' cs-pillars--strip' : ''}" style="--n:${pil.length}${strip ? `;--split:${split.toFixed(4)}` : ''}" data-cs-reveal>${pil.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>` : ''}
             ${O.after ? `<p class="cs-body" data-cs-reveal>${O.after}</p>` : ''}

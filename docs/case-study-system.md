@@ -56,7 +56,7 @@ this order, and every one except the hero is optional.
 | 5b | `cs-checklist` | `checklist` | Action | Numbered decisions in two columns. |
 | 6 | `cs-system` | `system` | Action | The design system as a ladder: Foundations → Atoms → Molecules → Organisms → Pages. It comes right after the process (and decisions), before the designs it builds, as in BCAN. |
 | 6a | `cs-pairs` | `pairs` | Action | An earlier stage beside the final, side by side at the same height (columns follow the aspect ratios), each with a tag (`lofiTag`, `hifiTag`) and an optional note below. |
-| 6b | `cs-note` | `note` | — | A label, a head and a short body. Use it for a reflection. |
+| 6b | `cs-note` | `note` | — | A label, a head and a short body, plus optional `cards` (three numbered cards, `[title, text]`) so a reflection reads in parts. |
 | 7 | `cs-final` | `final` | Action | The final screens, alternating left and right, or in tabs (`layout:'tabs'`). A screen may add `states: [image, w, h, alt, button label]`, a full board of states behind a "See all" button. |
 | 8 | `cs-outcome` | `outcome` | Result | The result, then image "pillars", each cropped to exactly what its title names. |
 | 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. |
