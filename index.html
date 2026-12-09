@@ -1455,15 +1455,19 @@ class SeasonsScene {
                lv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease' })];
     } else {
       const cs = !!window.CASE_STUDIES?.[dst.btn.dataset.openProject];
-      fig.style.visibility = 'hidden'; if (!cs) title.style.visibility = 'hidden';   // a case study's title fades out with its page
-      dst.shot.style.transformOrigin = '0 0';
+      if (!cs) title.style.visibility = fig.style.visibility = 'hidden';   // a case study's title and figure fade out with its page
+      if (!cs) dst.shot.style.transformOrigin = '0 0';
       const others = [...lv.querySelectorAll('.xp-cards > li')].filter(n => !n.contains(dst.btn));
       anims = [
         pv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }),
         titleOnScreen && !cs
           ? dst.title.animate([{ transform: this.flip(b, a, [fb / fa, fb / fa]) }, { transform: 'none' }], { duration: 480, easing: this.XP_MOVE })
           : dst.title.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 120, easing: OUT, fill: 'backwards' }),
-        dst.shot.animate([{ transform: this.flip(s2, s1) }, { transform: 'none' }], { duration: 480, easing: this.XP_MOVE }),
+        // a case study's figure never flies back into the card (from a scrolled page it would sweep in from far off-screen):
+        // the page fades out and the card's image settles in on its own. Plain project pages keep the morph back.
+        cs
+          ? dst.shot.animate([{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 140, easing: OUT, fill: 'backwards' })
+          : dst.shot.animate([{ transform: this.flip(s2, s1) }, { transform: 'none' }], { duration: 480, easing: this.XP_MOVE }),
         ...others.map(n => n.animate([{ opacity: 0, offset: 0 }], { duration: 320, delay: 140, easing: OUT, fill: 'backwards' })),
       ];
     }
