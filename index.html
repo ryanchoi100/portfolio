@@ -536,7 +536,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-trio__n { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--cs-accent-text); }
 .cs-trio h4 { font-size: 20px; font-weight: 600; line-height: 1.2; }
 .cs-trio p { font-size: 15px; line-height: 1.55; color: var(--cs-muted); }
-.cs-pull--wide { margin-top: 64px; max-width: 34ch; }
+.cs .cs-pull--wide { margin-top: 64px; max-width: 34ch; }
 /* gallery: numbered images, shown whole, on the pillar mat (no tint or overlay on the images) */
 .cs-gallery { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .cs-gallery--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -558,6 +558,34 @@ button, input, select, textarea { font-family: inherit; }
 .cs-vs__img img { display: block; width: 100%; height: auto; }
 .cs-vs__note { font-size: 15px; line-height: 1.6; color: var(--cs-muted); max-width: 72ch; }
 
+/* tabs: one item at a time (layout: 'tabs') */
+.cs-tabs { margin-top: 36px; }
+.cs-tabs__list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.cs-tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--cs-line); border-radius: 999px; background: transparent; color: var(--cs-muted); font: inherit; font-size: 15px; font-weight: 500; line-height: 1.3; cursor: pointer; white-space: nowrap; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.cs-tab:hover { color: var(--cs-ink); border-color: color-mix(in srgb, var(--cs-accent) 45%, transparent); }
+.cs-tab[aria-selected="true"] { background: color-mix(in srgb, var(--cs-accent) 10%, #fff); border-color: var(--cs-accent); color: var(--cs-accent-text); font-weight: 600; }
+.cs-tab:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 2px; }
+.cs-tab__n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 11px; font-weight: 700; }
+.cs-tabs__panel:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 6px; border-radius: 6px; }
+.cs-tabs .cs-step::before { display: none; }
+.cs-tabs .cs-step { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); }
+.cs-tabs .cs-screen, .cs-tabs .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.cs-tabs .cs-screen__text { max-width: 60ch; }
+.cs-vs__text h4 { font-size: clamp(20px, 2.1vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.cs-vs__text p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--cs-muted); max-width: 64ch; }
+.cs-more { margin-top: 8px; }
+.cs-more summary { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--cs-line); border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--cs-ink); cursor: pointer; list-style: none; transition: border-color 200ms ease; }
+.cs-more summary::-webkit-details-marker { display: none; }
+.cs-more summary::after { content: "+"; font-weight: 600; color: var(--cs-accent-text); }
+.cs-more[open] summary::after { content: "−"; }
+.cs-more summary:hover { border-color: color-mix(in srgb, var(--cs-accent) 45%, transparent); }
+.cs-more summary:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 2px; }
+.cs-more .cs-figure { margin-top: 16px; }
+@media (max-width: 720px) {
+  .cs-tabs__list { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--cs-pad) * -1); padding: 2px var(--cs-pad); scrollbar-width: none; }
+  .cs-tabs__list::-webkit-scrollbar { display: none; }
+  .cs-tabs .cs-step { grid-template-columns: minmax(0, 1fr); }
+}
 /* scroll reveal */
 [data-cs-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); }
 [data-cs-reveal].is-in { opacity: 1; transform: none; }
@@ -571,7 +599,7 @@ button, input, select, textarea { font-family: inherit; }
 .is-in .cs-a--media img { transform: none; }
 /* the pull line's rule and the fact sheet's hairline draw in */
 .cs-pull::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--cs-accent); transform: scaleY(0); transform-origin: top; transition: transform 1100ms var(--ease-out) 400ms; }
-.is-in .cs-pull::before { transform: none; }
+.is-in .cs-pull::before, .cs-pull.is-in::before { transform: none; }
 .cs-facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--cs-line); transform: scaleX(0); transform-origin: left; transition: transform 1300ms var(--ease-out) 150ms; }
 .is-in .cs-facts::before { transform: none; }
 /* each problem's red dot sends out one ring as its card arrives */
@@ -1019,8 +1047,8 @@ button, input, select, textarea { font-family: inherit; }
   </template>
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
-<script src="assets/bcan/content.js?v=6"></script>
-<script src="assets/bho/content.js?v=6"></script>
+<script src="assets/bcan/content.js?v=7"></script>
+<script src="assets/bho/content.js?v=7"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1510,7 +1538,7 @@ class SeasonsScene {
     // placeholders: "[TODO: …]" anywhere in the copy renders as a visible to-do chip, so nothing unwritten can pass as finished
     const todo = t => typeof t === 'string' ? t.replace(/\[TODO: ([^\]]+)\]/g, '<span class="cs-todo"><b>To do</b> $1</span>') : t;
     const nb = t => typeof t === 'string' && !t.includes('cs-todo') ? t.replace(/ ([^ <>]+(?:<\/[a-z]+>)?[.,!?…”’]*)$/i, '&nbsp;$1') : t;
-    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title|theme|assets|hires|nav|layout|lofi|hifi)$/.test(k) ? o[k] : fix(o[k]); return r; } return todo(nb(o)); };
+    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title|theme|assets|hires|nav|layout|lofi|hifi|states)$/.test(k) ? o[k] : fix(o[k]); return r; } return todo(nb(o)); };
     const C2 = fix(C);
     const label = t => t ? `<p class="cs-label">${t}</p>` : '';
     const intro = o => `<div class="cs-intro" data-cs-reveal>${label(o.label)}<h3 class="cs-head">${o.head}</h3>${o.body ? `<p class="cs-body">${o.body}</p>` : ''}</div>`;
@@ -1528,6 +1556,13 @@ class SeasonsScene {
           <img src="${A}${c.img}-1200.webp" alt="" loading="lazy" decoding="async" style="width:${pc(c.w, cw)};left:${pc(-x0, cw)};top:${pc(-y0, ch)}">${boxes}</div>
       </article>`;
     };
+    // tabs (layout: 'tabs' on problem, pairs, system or final): one item at a time behind a row of tab buttons, so a long
+    // run of similar blocks becomes one screen the reader steps through. csWire handles clicks, arrow keys and the fade.
+    const tabs = (sid, items, name, panel, aria) => `<div class="cs-tabs" data-cs-tabs>
+        <div class="cs-tabs__list" role="tablist" aria-label="${aria}" data-cs-reveal>${items.map((it, i) => `<button class="cs-tab" type="button" role="tab" id="${sid}-tab-${i}" aria-controls="${sid}-panel-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${name(it, i)}</button>`).join('')}</div>
+        ${items.map((it, i) => `<div class="cs-tabs__panel" role="tabpanel" id="${sid}-panel-${i}" aria-labelledby="${sid}-tab-${i}" tabindex="0"${i ? ' hidden' : ''}>${panel(it, i)}</div>`).join('')}
+      </div>`;
+    const plain = t => String(t).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
     const pair = (o, sid) => `<section class="cs-sec cs-pair" id="${sid}" tabindex="-1" data-cs-reveal>
         <div>${label(o.label)}<h3 class="cs-head">${o.head}</h3><p class="cs-body">${o.body}</p></div>${o.pull ? `<p class="cs-pull">${o.pull}</p>` : ''}</section>`;
     // outcome pillars: equal columns by default; layout 'strip' puts the 2nd pillar full width on top and splits the other
@@ -1538,7 +1573,9 @@ class SeasonsScene {
     // every section is optional: only what the content file defines is rendered (and listed in the side menu)
     const before = [
       (C2.context || C2.challenge) && `<div class="cs-sec" id="cs-context" tabindex="-1">${C2.context ? pair(C2.context, 'cs-context-a') : ''}${C2.challenge ? pair(C2.challenge, 'cs-challenge') : ''}${C2.context?.img ? `<figure class="cs-figure cs-context__fig" data-cs-reveal>${img(C2.context.img, C2.context.w, C2.context.h, C2.context.alt, '(max-width: 720px) 92vw, 760px')}${C2.context.caption ? `<figcaption class="cs-cap">${C2.context.caption}</figcaption>` : ''}</figure>` : ''}</div>`,
-      PR && `<section class="cs-sec" id="cs-problem" tabindex="-1">${intro(PR)}<div class="cs-cards">${(PR.cards || []).map(card).join('')}</div></section>`,
+      PR && `<section class="cs-sec" id="cs-problem" tabindex="-1">${intro(PR)}${PR.layout === 'tabs'
+        ? tabs('cs-problem', PR.cards || [], (c, i) => `<span class="cs-tab__n" aria-hidden="true">${i + 1}</span>${plain(c.title)}`, card, 'Flaws')
+        : `<div class="cs-cards">${(PR.cards || []).map(card).join('')}</div>`}</section>`,
       SH && `<section class="cs-sec cs-shift" id="cs-shift" tabindex="-1" data-cs-shift>${intro(SH)}
           <div class="cs-compare" data-cs-compare data-cs-reveal>
             <img src="${A}${SH.after}-1200.webp" alt="${SH.afterAlt}" loading="lazy" decoding="async">
@@ -1566,21 +1603,27 @@ class SeasonsScene {
       K && `<section class="cs-sec" id="cs-checklist" tabindex="-1">${intro(K)}
             <ol class="cs-checks" data-cs-reveal>${K.items.map((t, i) => `<li><span class="cs-checks__n" aria-hidden="true">${i + 1}</span><p>${t}</p></li>`).join('')}</ol>
           </section>`,
-      V && `<section class="cs-sec" id="cs-pairs" tabindex="-1">${intro(V)}
-            <div class="cs-vss">${V.items.map(it => { const a1 = it.lofi[1] / it.lofi[2], a2 = it.hifi[1] / it.hifi[2];
-              return `<article class="cs-vs" data-cs-reveal><p class="cs-label">${it.name}</p>
+      V && `<section class="cs-sec" id="cs-pairs" tabindex="-1">${intro(V)}${(() => {
+            const vs = (it, tabbed) => { const a1 = it.lofi[1] / it.lofi[2], a2 = it.hifi[1] / it.hifi[2];
+              return `<article class="cs-vs" data-cs-reveal>${tabbed ? (it.head ? `<div class="cs-vs__text"><h4>${it.head}</h4>${it.body ? `<p>${it.body}</p>` : ''}</div>` : '') : `<p class="cs-label">${it.name}</p>`}
                 <div class="cs-vs__row" style="--split:${(a1 / (a1 + a2)).toFixed(4)}">
                   <figure class="cs-vs__fig"><figcaption class="cs-vs__tag">${V.lofiTag}</figcaption><div class="cs-vs__img">${img(it.lofi[0], it.lofi[1], it.lofi[2], it.lofi[3], '(max-width: 720px) 92vw, 440px')}</div></figure>
                   <figure class="cs-vs__fig"><figcaption class="cs-vs__tag">${V.hifiTag}</figcaption><div class="cs-vs__img">${img(it.hifi[0], it.hifi[1], it.hifi[2], it.hifi[3], '(max-width: 720px) 92vw, 440px')}</div></figure>
-                </div>${it.note ? `<p class="cs-vs__note">${it.note}</p>` : ''}</article>`; }).join('')}</div>
+                </div>${it.note ? `<p class="cs-vs__note">${it.note}</p>` : ''}
+                ${it.states ? `<details class="cs-more"><summary>${it.states[4] || 'See every state'}</summary><figure class="cs-figure">${img(it.states[0], it.states[1], it.states[2], it.states[3], '(max-width: 720px) 92vw, 900px')}</figure></details>` : ''}</article>`; };
+            return V.layout === 'tabs' ? tabs('cs-pairs', V.items, it => plain(it.name), it => vs(it, true), 'Pages') : `<div class="cs-vss">${V.items.map(it => vs(it, false)).join('')}</div>`; })()}
           </section>`,
       N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}</section>`,
       S && `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
-            <ol class="cs-ladder">${(S.levels || []).map(([t, d, im, w, h, alt]) => `<li class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 520px')}</figure></li>`).join('')}</ol>
+            ${(() => { const step = ([t, d, im, w, h, alt], tag = 'li') => `<${tag} class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 620px')}</figure></${tag}>`;
+              return S.layout === 'tabs' ? tabs('cs-system', S.levels || [], ([t]) => plain(t), l => step(l, 'div'), 'Design system levels')
+                : `<ol class="cs-ladder">${(S.levels || []).map(l => step(l)).join('')}</ol>`; })()}
           </section>`,
       F && `<section class="cs-sec" id="cs-final" tabindex="-1">${intro(F)}
-            <div class="cs-screens">${(F.screens || []).map(sc => `<article class="cs-screen" data-cs-reveal><div class="cs-screen__text"><p class="cs-label">${sc.name}</p><h3>${sc.head}</h3><p>${sc.body}</p></div>
-                <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, '(max-width: 720px) 92vw, 620px')}</figure></article>`).join('')}</div>
+            ${(() => { const scr = (sc, tabbed) => `<article class="cs-screen" data-cs-reveal><div class="cs-screen__text">${tabbed ? '' : `<p class="cs-label">${sc.name}</p>`}<h3>${sc.head}</h3><p>${sc.body}</p></div>
+                <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, tabbed ? '(max-width: 720px) 92vw, 900px' : '(max-width: 720px) 92vw, 620px')}</figure></article>`;
+              return F.layout === 'tabs' ? tabs('cs-final', F.screens || [], sc => plain(sc.name), sc => scr(sc, true), 'Screens')
+                : `<div class="cs-screens">${(F.screens || []).map(sc => scr(sc, false)).join('')}</div>`; })()}
           </section>`,
       O && `<section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">${intro(O)}
             ${pil.length ? `<div class="cs-pillars${strip ? ' cs-pillars--strip' : ''}" style="--n:${pil.length}${strip ? `;--split:${split.toFixed(4)}` : ''}" data-cs-reveal>${pil.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>` : ''}
@@ -1616,7 +1659,7 @@ class SeasonsScene {
     const root = pv.querySelector('[data-cs]'), sc = pv.querySelector('[data-proj-scroll]'); if (!root || !sc) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, obs = [];
     // reveals: inside each block, number its pieces in reading order (top, then left) so they ease in one after another
-    const ATOM = '.cs-label, .cs-head, .cs-body, .cs-pull, .cs-dot, h3, h4, p, .cs-points li, .cs-facts > div, .cs-stat, .cs-figure, .cs-shot, .cs-pillar, video, .cs-flow li, .cs-trio__card, .cs-checks li, .cs-vs__fig';
+    const ATOM = '.cs-tab, .cs-label, .cs-head, .cs-body, .cs-pull, .cs-dot, h3, h4, p, .cs-points li, .cs-facts > div, .cs-stat, .cs-figure, .cs-shot, .cs-pillar, video, .cs-flow li, .cs-trio__card, .cs-checks li, .cs-vs__fig';
     const MEDIA = '.cs-figure, .cs-shot, .cs-pillar, video, .cs-vs__fig';
     root.querySelectorAll('[data-cs-reveal]').forEach(b => {
       const atoms = [...b.querySelectorAll(ATOM)].filter(n => { for (let a = n.parentElement; a && a !== b; a = a.parentElement) if (a.matches(ATOM)) return false; return true; });
@@ -1640,6 +1683,17 @@ class SeasonsScene {
       const t = root.querySelector('#' + b.dataset.csGo); if (!t) return;
       sc.scrollTo({ top: sc.scrollTop + t.getBoundingClientRect().top - sc.getBoundingClientRect().top - 16, behavior: reduce ? 'auto' : 'smooth' });
       t.focus({ preventScroll: true });
+    });
+    // tabs: click or arrow keys pick a tab; its panel fades in (opacity only, nothing moves)
+    root.querySelectorAll('[data-cs-tabs]').forEach(set => {
+      const tb = [...set.querySelectorAll('[role="tab"]')], panels = [...set.querySelectorAll('[role="tabpanel"]')];
+      const pick = (k, focus) => { tb.forEach((b, i) => { b.setAttribute('aria-selected', String(i === k)); b.tabIndex = i === k ? 0 : -1; });
+        panels.forEach((p, i) => { const was = !p.hidden; p.hidden = i !== k;
+          if (i === k && !was && !reduce) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' }); });
+        if (focus) tb[k].focus(); tb[k].scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+      tb.forEach((b, i) => { b.addEventListener('click', () => pick(i));
+        b.addEventListener('keydown', e => { const n = tb.length, k = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+          if (k !== undefined) { e.preventDefault(); pick(k, true); } }); });
     });
     // palette shift at "So here's what I changed": muted grey before, white + BostonCAN orange after
     const shift = root.querySelector('[data-cs-shift]');

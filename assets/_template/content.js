@@ -48,6 +48,7 @@ window.CASE_STUDIES.TEMPLATE_ID = {           // ← the project id, e.g. contic
 
   // the Before teardown (red). Three cards, three numbered points each; boxes are drawn over the screenshot
   problem: {
+    // layout: 'tabs',                               // optional: one card at a time behind numbered tabs
     label: 'The problem', head: 'What wasn’t working.', body: '',
     cards: [
       { id: 'flaw-1', title: 'Two or three words', desc: 'One line on the flaw.',
@@ -93,12 +94,14 @@ window.CASE_STUDIES.TEMPLATE_ID = {           // ← the project id, e.g. contic
   },
   note: { label: 'Reflection', head: '', body: '[TODO: in the owner’s words]' },
   system: {
+    // layout: 'tabs',                               // optional: one level at a time
     label: 'Design system', head: '', body: '',
     levels: [                                      // [title, one line, image, w, h, alt]; images taller than wide are capped
       ['Foundations', '', 'design-style', 1200, 1200, ''],
     ],
   },
   final: {
+    // layout: 'tabs',                               // optional: one screen at a time
     label: 'Final designs', head: '',
     screens: [                                     // alternate left / right automatically
       { name: 'Screen name', head: '', body: '', img: '', imgW: 0, imgH: 0, alt: '' },

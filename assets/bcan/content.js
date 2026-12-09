@@ -30,7 +30,7 @@ window.CASE_STUDIES.bcan = {
     ['Role', 'Design Lead'],
     ['Tools', 'FigJam, Figma'],
   ],
-  about: 'BostonCAN is a coalition of community organizations, policymakers and the City of Boston working to advance <b>climate justice and environmental equity</b> through advocacy, community engagement and inclusive policy.',
+  about: 'BostonCAN is a coalition of community organizations, policymakers and the City of Boston working for <b>climate justice and environmental equity</b>.',
 
   nav: [
     ['cs-overview', 'Overview'], ['cs-context', 'Context'], ['cs-problem', 'The problem'], ['cs-shift', 'The shift'],
@@ -40,26 +40,26 @@ window.CASE_STUDIES.bcan = {
   // Situation and Task
   context: {
     label: 'The context',
-    head: 'A coalition whose tools had to feel familiar.',
-    body: 'BostonCAN’s grant tracker and cashflow page are used by an <b>elderly audience</b> who rely on familiarity.',
-    pull: 'Familiar first.',
+    head: 'Tools for people who rely on familiarity.',
+    body: 'BostonCAN’s grant tracker and cashflow page are used by an <b>elderly audience</b>.',
   },
   challenge: {
     label: 'The challenge',
-    head: 'Last semester’s tracker, rebuilt to be read.',
-    body: 'The previous semester’s designs were already there. As <b>design lead</b>, my job was to redesign them for accessibility and usability, and to structure the work so <b>future designers could build on it</b>.',
+    head: 'Rebuilding last semester’s tracker.',
+    body: 'As <b>design lead</b>, I redesigned the previous semester’s screens for accessibility and usability, and structured the work so <b>future designers could build on it</b>.',
     pull: 'Keep key interactions clear and straightforward.',
   },
 
   // The Before teardown
   problem: {
+    layout: 'tabs',   // one flaw at a time
     label: 'The problem',
     head: 'What wasn’t working.',
-    body: 'Before drawing anything new, I took last semester’s screens apart, flaw by flaw.',
+    body: 'Three flaws in last semester’s screens.',
     cards: [
       {
-        id: 'flaw-signals', title: 'Competing Signals',
-        desc: 'Two color codes, a meaningless count and a hidden Add button made the grant list hard to read at a glance.',
+        id: 'flaw-signals', title: 'Competing signals',
+        desc: 'The grant list was hard to read at a glance.',
         img: 'before-1', w: 1280, h: 1296, crop: [0, 170, 1280, 800],
         alt: 'The previous grant list: a filter sidebar on the left and a table of grants on an orange panel.',
         boxes: [[1, 900, 262, 1012, 1040], [1, 1048, 262, 1192, 1040], [2, 178, 436, 232, 748], [3, 1108, 203, 1218, 260]],
@@ -70,8 +70,8 @@ window.CASE_STUDIES.bcan = {
         ],
       },
       {
-        id: 'flaw-buried', title: 'Buried, Cramped Details',
-        desc: 'Opening a grant expanded it inline, cramming its details into tiny pills and pushing the rest of the list out of view.',
+        id: 'flaw-buried', title: 'Buried details',
+        desc: 'Opening a grant expanded it inline, inside the list.',
         img: 'before-2', w: 1280, h: 2141, crop: [0, 440, 1280, 1520],
         alt: 'The previous grant list with Demo Grant #3 expanded inline, showing its details form.',
         boxes: [[1, 326, 1236, 1222, 1520], [2, 346, 636, 590, 858], [3, 348, 1146, 434, 1192]],
@@ -82,8 +82,8 @@ window.CASE_STUDIES.bcan = {
         ],
       },
       {
-        id: 'flaw-charts', title: 'Charts Without Answers',
-        desc: 'The dashboard looked busy but answered little: values contradicted their axes and labels went missing.',
+        id: 'flaw-charts', title: 'Charts without answers',
+        desc: 'The dashboard looked busy but answered little.',
         img: 'before-3', w: 1280, h: 1375, crop: [0, 150, 1280, 1330],
         alt: 'The previous dashboard: four stat tiles, a line chart, a donut chart, a bar chart, a timeline and a status chart.',
         boxes: [[1, 518, 552, 1212, 797], [2, 868, 1000, 946, 1244], [3, 66, 970, 704, 1214]],
@@ -109,30 +109,31 @@ window.CASE_STUDIES.bcan = {
   // Action
   process: {
     label: 'Process',
-    head: 'Three prototypes. One bento.',
-    body: 'I studied tools people already trust, like <b>Outlook</b> and <b>NEUSearch</b>, and gathered inspiration on Pinterest. Then I built <b>three low-fidelity prototypes</b>; the client chose a bento layout close to his original concept.',
+    head: 'Three prototypes, one bento.',
+    body: 'I studied tools people already trust, like <b>Outlook</b> and <b>NEUSearch</b>, plus Pinterest, then built <b>three low-fidelity prototypes</b>. The client chose a bento layout close to his original concept.',
     img: 'lofis', imgW: 2282, imgH: 2284, alt: 'Low-fidelity wireframes of the grants and cashflow pages, with the BostonCAN sidebar.',
     stats: [['3', 'lo-fi prototypes'], ['1', 'bento layout, chosen by the client'], ['Weekly', 'design and development syncs']],
     beats: [
-      ['Everything visible, nothing hidden.', 'I refined the bento so all information stays on screen and every card can be <b>edited directly</b>, without hidden menus.'],
-      ['Designers and developers, side by side.', 'Designers and developers worked in parallel; weekly meetings kept us aligned, and feedback from the whole team shaped every iteration.'],
+      ['Everything on screen.', 'I refined the bento so every card can be <b>edited directly</b>, with no hidden menus. Designers and developers worked in parallel, and the whole team’s feedback shaped each iteration.'],
     ],
   },
 
   system: {
+    layout: 'tabs',
     label: 'Design system',
     head: 'Built from atoms up, so the next designer can too.',
-    body: 'I organized every component with an <b>atomic structure</b> and used them consistently across the designs.',
+    body: 'Every component follows an <b>atomic structure</b>.',
     levels: [
       ['Foundations', 'Inter in four weights, and a palette led by BostonCAN orange with blue for data and neutral grays.', 'design-style', 1202, 1202, 'Typography and color palette: Inter in Regular, Medium, Semibold and Bold; orange #E16F39, blue #0070E9, dark #212529 and grey #8B959E.'],
       ['Atoms', 'Icons, inputs, buttons, toggles and status tags, each with its default, error and disabled states.', 'components-atoms', 3889, 4813, 'Atoms: icons, text inputs in normal and error states, buttons, filter chips, password rules and status tags.'],
       ['Molecules', 'Grant cards, navigation, filters, contact cards and stat tiles, composed from those atoms.', 'components-molecules', 1780, 3148, 'Molecules: grant cards with status tags, the navigation, filter popovers, contact cards, stat tiles and cash-position cards.'],
       ['Organisms', 'Sidebars, grant details, add-contact and add-document dialogs, revenue forms and the 36-month projection.', 'components-organisms', 6226, 3729, 'Organisms: sidebar states, grant detail and edit panels, dialogs, revenue and cost forms and cash-flow projection charts.'],
-      ['Pages', '…which assemble into every screen, starting with sign in.', 'signin-pages', 5584, 4968, 'The high-fidelity sign-in pages: log in, forgot password and sign up, each with its error and success states.'],
+      ['Pages', 'The pieces assembled, starting with sign in.', 'signin-pages', 5584, 4968, 'The high-fidelity sign-in pages: log in, forgot password and sign up, each with its error and success states.'],
     ],
   },
 
   final: {
+    layout: 'tabs',
     label: 'Final designs',
     head: 'Five screens, one system.',
     screens: [
@@ -161,14 +162,14 @@ window.CASE_STUDIES.bcan = {
       ['Visible filters', 'Always on screen, one tap away.', 'grants-filters', 1366, 270, 'The filter bar with the Due Date filter open: direction and date range.'],
       ['Direct interactions', 'Every field edited in place.', 'grants-edit', 1029, 1115, 'The edit dialog: grant name, status, description, dates, contacts and documents.'],
     ],
-    after: 'Together they let elderly users <b>navigate the site efficiently</b>, and the atomic components left a clear foundation for future iterations and development.',
+    after: 'Elderly users can <b>navigate the site efficiently</b>, and the atomic components give future iterations a clear starting point.',
   },
 
   demo: {
     label: 'Walkthrough',
     head: 'See it in motion.',
     video: 'demo.mp4', poster: 'demo-poster.webp', w: 1600, h: 1138,
-    caption: 'A walkthrough of the grants and cashflow pages.',
+    caption: 'The grants and cashflow pages.',
     closing: 'From last semester’s tracker to a system BostonCAN can keep building on.',
   },
 };

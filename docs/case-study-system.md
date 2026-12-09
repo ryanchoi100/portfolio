@@ -64,6 +64,9 @@ this order, and every one except the hero is optional.
 - **No `shift`:** the whole page uses the "after" look (white, project accent and font) from the top.
 - **No `problem`:** if there's no "before" to tear down, drop `problem` and `shift` together.
 - **Context figure:** `context.img` (with `w`, `h`, `alt` and an optional `caption`) adds one supporting image under Context, capped at 620px wide. Use it for a source document, like BHO's daily sheet.
+- **Tabs (`layout: 'tabs'`):** on `problem`, `pairs`, `system` or `final`, the items sit behind a row of pill tabs and show one at a time, so a run of similar blocks becomes one screen the reader steps through. Click or arrow keys (Home and End too) switch tabs, and the new panel fades in (opacity only). On phones the tab row scrolls sideways. Problem tabs are numbered to match the callouts. Use it when a section would otherwise repeat the same block three or more times.
+- **Pairs with text and states:** in tabbed `pairs`, each item can carry `head` and `body` (shown above the pair) and `states: [image, w, h, alt, button label]`, the page's full board of states behind a "See every state" button. This folds the final designs into the lo‑fi → hi‑fi tabs, so a page's lo‑fi appears once.
+- **One image, one place:** don't show the same image in two sections. If a gallery and the pairs would both show the lo‑fi, keep the pairs.
 - **Placeholders:** write `[TODO: …]` anywhere in the copy. It renders as a dashed amber "To do" chip, so unwritten text can never pass as finished.
 - **Side menu:** the `nav` list in the content file sets the labels. Entries for missing sections are dropped automatically.
 
