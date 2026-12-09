@@ -33,7 +33,7 @@ window.CASE_STUDIES.bluehill = {
 
   nav: [
     ['cs-overview', 'Overview'], ['cs-context', 'Context'], ['cs-process', 'Claude Design'], ['cs-checklist', 'Decisions'],
-    ['cs-system', 'Design system'], ['cs-pairs', 'Lo‑fi to hi‑fi'], ['cs-note', 'Reflection'], ['cs-outcome', 'Outcome'], ['cs-demo', 'Walkthrough'],
+    ['cs-system', 'Design system'], ['cs-final', 'Final designs'], ['cs-note', 'Reflection'], ['cs-outcome', 'Outcome'], ['cs-demo', 'Walkthrough'],
   ],
 
   // Situation and Task
@@ -62,6 +62,15 @@ window.CASE_STUDIES.bluehill = {
       ['AI lo‑fi', 'Claude Design’s wireframes and prototype.'],
       ['My hi‑fi', 'Designed by me, with the design system.'],
     ],
+    // Claude Design's greyscale lo-fi, one tab per page: [tab name, image, w, h, alt, optional caption]
+    lofisHead: 'Claude Design’s lo‑fi, page by page.',
+    lofis: [
+      ['Dashboard', 'bho-lofi-01-dashboard', 1379, 1024, 'Lo‑fi wireframe of the Dashboard page.'],
+      ['Today’s entry', 'bho-lofi-02-todays-entry', 1438, 1278, 'Lo‑fi wireframe of the Today’s entry page.'],
+      ['Past entries', 'bho-lofi-03-past-entries', 1440, 1253, 'Lo‑fi wireframe of the Past entries page.'],
+      ['Historical import', 'bho-lofi-04-historical-import', 1440, 985, 'Lo‑fi wireframe of the Historical import page.'],
+      ['Pipeline status', 'bho-lofi-05-pipeline-status', 1440, 956, 'Lo‑fi wireframe of the Pipeline status page, with three data sources and an error log.', 'The lo‑fi still shows three sources; I later cut the page to WeatherLink only.'],
+    ],
     cards: [
       ['See the structure.', 'Each layout showed what data goes where, and what is primary.'],
       ['Find the gaps early.', 'Who can upload? What happens to flagged rows? Does an import replace or append? I answered these before any visual design.'],
@@ -83,32 +92,27 @@ window.CASE_STUDIES.bluehill = {
     ],
   },
 
-  // one tab per page: Claude Design's lo-fi beside my hi-fi, and the page's full board of states on demand
-  pairs: {
+  // Claude Design's lo-fi lives in the process section above; this is my own hi-fi, one tab per page, with the page's
+  // full board of states on demand
+  final: {
     layout: 'tabs',
-    label: 'Lo‑fi to hi‑fi',
-    head: 'A starting point, not the final design.',
+    label: 'Final designs',
+    head: 'Five pages, designed by me.',
     body: 'I designed every hi‑fi screen myself, applying the design system and my own edits to layout, hierarchy, copy and interactions.',
-    lofiTag: 'Lo‑fi · Claude Design', hifiTag: 'Hi‑fi · My design',
-    items: [   // lofi / hifi: [image, w, h, alt]; states: [image, w, h, alt, button label]
+    screens: [   // img: hi-fi screen; states: [image, w, h, alt, button label]
       { name: 'Dashboard', head: 'Today, at a glance.', body: 'Entry status, pipeline health, open items and recent activity on one screen, with upload one click away.',
-        lofi: ['bho-lofi-01-dashboard', 1379, 1024, 'Lo‑fi wireframe of the Dashboard page.'],
-        hifi: ['hifi-dashboard', 1440, 1024, 'Hi‑fi design of the Dashboard page: entry status, pipeline health, open items and recent activity.'] },
-      { name: 'Today’s entry', head: 'Upload, check, submit.', body: 'Every value in the day’s sheet is checked, and flagged cells are marked in place.',
-        lofi: ['bho-lofi-02-todays-entry', 1438, 1278, 'Lo‑fi wireframe of the Today’s entry page.'],
-        hifi: ['hifi-todays-entry', 1440, 1024, 'Hi‑fi design of Today’s entry for a submitted day: the high, low, sunrise, sunset and precipitation, the edit log of uploads, and the hourly table.'],
+        img: 'hifi-dashboard', imgW: 1440, imgH: 1024, alt: 'Hi‑fi design of the Dashboard page: entry status, pipeline health, open items and recent activity.' },
+      { name: 'Today’s entry', head: 'Upload, check, submit.', body: 'Every value in the day’s sheet is checked before it’s submitted. A submitted day shows its summary and edit log.',
+        img: 'hifi-todays-entry', imgW: 1440, imgH: 1024, alt: 'Hi‑fi design of Today’s entry for a submitted day: the high, low, sunrise, sunset and precipitation, the edit log of uploads, and the hourly table.',
         states: ['final-todays-entry', 4720, 3472, 'Nine states of Today’s entry: empty, uploading, file rejected, parsed views with and without flags, the submitted and flagged day views, and the Daily Discussion dialog.', 'See all 9 states'] },
       { name: 'Past entries', head: 'Every day, one click away.', body: 'Filter by date range and uploader, open any day, and re-upload a corrected sheet.',
-        lofi: ['bho-lofi-03-past-entries', 1440, 1253, 'Lo‑fi wireframe of the Past entries page.'],
-        hifi: ['hifi-past-entries', 1440, 1024, 'Hi‑fi design of the Past entries page: date and uploader filters above a table of submitted entries.'],
+        img: 'hifi-past-entries', imgW: 1440, imgH: 1024, alt: 'Hi‑fi design of the Past entries page: date and uploader filters above a table of submitted entries.',
         states: ['final-past-entries', 4720, 2348, 'Six states of Past entries: the submitted entries list, a submitted and a flagged day, no matching entries, the Re-Upload File dialog and the Daily Discussion dialog.', 'See all 6 states'] },
-      { name: 'Historical import', head: 'Replace the record, with care.', body: 'Admins upload the full archive, review it month by month, and compare the current and new datasets before replacing them.',
-        lofi: ['bho-lofi-04-historical-import', 1440, 985, 'Lo‑fi wireframe of the Historical import page.'],
-        hifi: ['hifi-historical-import', 1440, 1024, 'Hi‑fi design of Historical import after an import: the date range, total records, last import and who ran it, the edit log, and the monthly table.'],
+      { name: 'Historical import', head: 'Replace the record, with care.', body: 'Admins upload the full archive, review it month by month, and compare the current and new datasets before replacing them. Every import is logged.',
+        img: 'hifi-historical-import', imgW: 1440, imgH: 1024, alt: 'Hi‑fi design of Historical import after an import: the date range, total records, last import and who ran it, the edit log, and the monthly table.',
         states: ['final-historical-import', 4720, 3472, 'Seven states of Historical import: empty, uploading, file rejected, parsed views with and without flags, the Replace Historical Dataset dialog, and the imported archive with its edit log.', 'See all 7 states'] },
-      { name: 'Pipeline status', head: 'Know when the data stops.', body: 'WeatherLink’s status, 90 days of uptime and an error log with each retry and its outcome. The lo‑fi still shows three sources.',
-        lofi: ['bho-lofi-05-pipeline-status', 1440, 956, 'Lo‑fi wireframe of the Pipeline status page, with three data sources and an error log.'],
-        hifi: ['hifi-pipeline-status', 1440, 1024, 'Hi‑fi design of the Pipeline status page: WeatherLink’s status, 90 days of uptime and an error log.'] },
+      { name: 'Pipeline status', head: 'Know when the data stops.', body: 'WeatherLink’s status, 90 days of uptime and an error log with each retry and its outcome.',
+        img: 'hifi-pipeline-status', imgW: 1440, imgH: 1024, alt: 'Hi‑fi design of the Pipeline status page: WeatherLink’s status, 90 days of uptime and an error log.' },
     ],
   },
 

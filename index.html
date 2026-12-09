@@ -573,6 +573,9 @@ button, input, select, textarea { font-family: inherit; }
 .cs-tabs .cs-screen__text { max-width: 60ch; }
 .cs-vs__text h4 { font-size: clamp(20px, 2.1vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
 .cs-vs__text p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--cs-muted); max-width: 64ch; }
+.cs-lofis { margin-top: 64px; }
+.cs-lofis__head { font-size: clamp(22px, 2.4vw, 30px); margin-bottom: 20px; }
+.cs-lofi figcaption { margin-top: 12px; font-size: 15px; color: #555; }
 .cs-more { margin-top: 8px; }
 .cs-more summary { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--cs-line); border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--cs-ink); cursor: pointer; list-style: none; transition: border-color 200ms ease; }
 .cs-more summary::-webkit-details-marker { display: none; }
@@ -1048,7 +1051,7 @@ button, input, select, textarea { font-family: inherit; }
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
 <script src="assets/bcan/content.js?v=7"></script>
-<script src="assets/bho/content.js?v=9"></script>
+<script src="assets/bho/content.js?v=10"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1538,7 +1541,7 @@ class SeasonsScene {
     // placeholders: "[TODO: …]" anywhere in the copy renders as a visible to-do chip, so nothing unwritten can pass as finished
     const todo = t => typeof t === 'string' ? t.replace(/\[TODO: ([^\]]+)\]/g, '<span class="cs-todo"><b>To do</b> $1</span>') : t;
     const nb = t => typeof t === 'string' && !t.includes('cs-todo') ? t.replace(/ ([^ <>]+(?:<\/[a-z]+>)?[.,!?…”’]*)$/i, '&nbsp;$1') : t;
-    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title|theme|assets|hires|nav|layout|lofi|hifi|states)$/.test(k) ? o[k] : fix(o[k]); return r; } return todo(nb(o)); };
+    const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = /^(img|before|after|video|poster|id|alt|beforeAlt|afterAlt|title|theme|assets|hires|nav|layout|lofi|hifi|states|lofis)$/.test(k) ? o[k] : fix(o[k]); return r; } return todo(nb(o)); };
     const C2 = fix(C);
     const label = t => t ? `<p class="cs-label">${t}</p>` : '';
     const intro = o => `<div class="cs-intro" data-cs-reveal>${label(o.label)}<h3 class="cs-head">${o.head}</h3>${o.body ? `<p class="cs-body">${o.body}</p>` : ''}</div>`;
@@ -1594,6 +1597,7 @@ class SeasonsScene {
             </div>` : ''}
             ${(P.beats || []).map(([h, b], i) => `<div class="cs-pair" style="margin-top:${i || P.img || P.stats ? 72 : 44}px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
             ${P.flow ? `<ol class="cs-flow" data-cs-reveal>${P.flow.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>` : ''}
+            ${P.lofis ? `<div class="cs-lofis" data-cs-reveal>${P.lofisHead ? `<h4 class="cs-head cs-lofis__head">${P.lofisHead}</h4>` : ''}${tabs('cs-lofis', P.lofis, ([t]) => plain(t), ([t, im, w, h, alt, cap]) => `<figure class="cs-figure cs-lofi">${img(im, w, h, alt, '(max-width: 720px) 92vw, 900px')}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`, 'Claude Design wireframes')}</div>` : ''}
             ${P.cards ? `<div class="cs-trio" data-cs-reveal>${P.cards.map(([t, d], i) => `<div class="cs-trio__card"><span class="cs-trio__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>` : ''}
             ${P.pull ? `<p class="cs-pull cs-pull--wide" data-cs-reveal>${P.pull}</p>` : ''}
           </section>`,
@@ -1618,13 +1622,13 @@ class SeasonsScene {
                 ${it.states ? `<details class="cs-more"><summary>${it.states[4] || 'See every state'}</summary><figure class="cs-figure">${img(it.states[0], it.states[1], it.states[2], it.states[3], '(max-width: 720px) 92vw, 900px')}</figure></details>` : ''}</article>`; };
             return V.layout === 'tabs' ? tabs('cs-pairs', V.items, it => plain(it.name), it => vs(it, true), 'Pages') : `<div class="cs-vss">${V.items.map(it => vs(it, false)).join('')}</div>`; })()}
           </section>`,
-      N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}</section>`,
       F && `<section class="cs-sec" id="cs-final" tabindex="-1">${intro(F)}
             ${(() => { const scr = (sc, tabbed) => `<article class="cs-screen" data-cs-reveal><div class="cs-screen__text">${tabbed ? '' : `<p class="cs-label">${sc.name}</p>`}<h3>${sc.head}</h3><p>${sc.body}</p></div>
-                <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, tabbed ? '(max-width: 720px) 92vw, 900px' : '(max-width: 720px) 92vw, 620px')}</figure></article>`;
+                <figure class="cs-figure">${img(sc.img, sc.imgW, sc.imgH, sc.alt, tabbed ? '(max-width: 720px) 92vw, 900px' : '(max-width: 720px) 92vw, 620px')}</figure>${sc.states ? `<details class="cs-more"><summary>${sc.states[4] || 'See every state'}</summary><figure class="cs-figure">${img(sc.states[0], sc.states[1], sc.states[2], sc.states[3], '(max-width: 720px) 92vw, 900px')}</figure></details>` : ''}</article>`;
               return F.layout === 'tabs' ? tabs('cs-final', F.screens || [], sc => plain(sc.name), sc => scr(sc, true), 'Screens')
                 : `<div class="cs-screens">${(F.screens || []).map(sc => scr(sc, false)).join('')}</div>`; })()}
           </section>`,
+      N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}</section>`,
       O && `<section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">${intro(O)}
             ${pil.length ? `<div class="cs-pillars${strip ? ' cs-pillars--strip' : ''}" style="--n:${pil.length}${strip ? `;--split:${split.toFixed(4)}` : ''}" data-cs-reveal>${pil.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>` : ''}
             ${O.after ? `<p class="cs-body" data-cs-reveal>${O.after}</p>` : ''}
