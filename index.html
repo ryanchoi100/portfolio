@@ -517,7 +517,6 @@ button, input, select, textarea { font-family: inherit; }
 /* project type: one font for everything after the shift (or the whole page when there is none), and an optional
    heading font for titles and heads */
 .cs, .cs :is(h2, h3, h4, p, li, figcaption, button, strong) { font-family: var(--cs-type); }   /* one typeface across all case studies: Inter */
-.cs--brand .proj-title, .cs--brand .cs-head { font-weight: 700; }
 /* to-do placeholder: unmistakably unfinished */
 .cs-todo { display: inline; padding: 2px 8px; border: 1.5px dashed #b4690e; border-radius: 6px; background: #fff6e0; color: #6b3d05; font-family: var(--cs-type); font-size: 0.92em; font-style: normal; line-height: 1.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .cs-todo b { margin-right: 4px; font-weight: 700; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: #8a4f0a; }
@@ -528,13 +527,13 @@ button, input, select, textarea { font-family: inherit; }
 .cs-flow { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 40px; counter-reset: f; }
 .cs-flow li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: var(--radius-glass); border: 1px solid var(--cs-line); background: #fff; }
 .cs-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--cs-accent); }
-.cs-flow strong { font-size: 17px; font-weight: 700; color: var(--cs-ink); }
+.cs-flow strong { font-size: 17px; font-weight: 600; color: var(--cs-ink); }
 .cs-flow span { font-size: 14px; line-height: 1.5; color: var(--cs-muted); }
 /* three numbered cards */
 .cs-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
 .cs-trio__card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius-glass); background: color-mix(in srgb, var(--cs-accent) 8%, #fff); }
 .cs-trio__n { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--cs-accent); }
-.cs-trio h4 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.cs-trio h4 { font-size: 20px; font-weight: 600; line-height: 1.2; }
 .cs-trio p { font-size: 15px; line-height: 1.55; color: var(--cs-muted); }
 .cs-pull--wide { margin-top: 64px; max-width: 34ch; }
 /* gallery: numbered images, shown whole, on the pillar mat (no tint or overlay on the images) */

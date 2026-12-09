@@ -128,7 +128,7 @@ this order, and every one except the hero is optional.
 ### Type
 
 - **Typeface:** Inter (`--cs-type`) for every case study, from top to bottom, whatever the project's own type is. Only the accent color changes per project.
-- **Weights:** with no shift, the title and section heads are weight 700.
+- **Weights:** the title, section heads and card heads are weight 600 in every case study, shift or not.
 
 | Role | Class | Size / weight / tracking |
 |---|---|---|
