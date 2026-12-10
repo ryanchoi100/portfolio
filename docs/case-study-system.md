@@ -51,7 +51,7 @@ this order, and every one except the hero is optional.
 | 2 | `cs-context` | `context`, `challenge` | Situation, Task | Two text blocks, each with a big pull line beside it. |
 | 3 | `cs-problem` | `problem` | (Before) | The teardown: three red "Before" cards, each with three numbered flaws drawn over the old screen. |
 | 4 | `cs-shift` | `shift` | turn | "So here's what I changed." The page turns from grey to white, in the project's accent and font, and a slider compares before and after. |
-| 5 | `cs-process` | `process` | Action | Research and wireframes, real stat tiles, then two short beats. Optional extras: `flow` (a process row of steps joined by arrows), `lofis` (early wireframes in tabs, one per page: `[tab, image, w, h, alt, caption?]`, with an optional `lofisHead`), `cards` (three numbered cards) and `pull` (a wide closing pull line). |
+| 5 | `cs-process` | `process` | Action | Research and wireframes, real stat tiles, then two short beats. Optional extras: `flow` (a process row of steps joined by arrows), `lofis` (early wireframes or versions in tabs: `[tab, image, w, h, alt, caption?]`, with an optional `lofisHead`; `cardsFirst: true` puts the cards above them), `cards` (three numbered cards) and `pull` (a wide closing pull line). |
 | 5a | `cs-gallery` | `gallery` | Action | Numbered images shown whole on gray mats, each with a title and one line. Five items lay out as 3 + 2. Use it for wireframes or explorations. |
 | 5b | `cs-checklist` | `checklist` | Action | Numbered decisions in two columns. |
 | 6 | `cs-system` | `system` | Action | The design system as a ladder: Foundations → Atoms → Molecules → Organisms → Pages. It comes right after the process (and decisions), before the designs it builds, as in BCAN. |
@@ -59,8 +59,9 @@ this order, and every one except the hero is optional.
 | 6b | `cs-note` | `note` | — | A label, a head and a short body, plus optional `cards` (three numbered cards, `[title, text]`) so a reflection reads in parts. |
 | 7 | `cs-final` | `final` | Action | The final screens, alternating left and right, or in tabs (`layout:'tabs'`). A screen may add `states: [image, w, h, alt, button label]`, a full board of states behind a "See all" button. |
 | 8 | `cs-outcome` | `outcome` | Result | The result, then image "pillars", each cropped to exactly what its title names. |
-| 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. |
+| 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. With `phone: true` it becomes a phone-shaped player beside numbered `steps`, under the label, head and `body`; `sound: true` adds a “Play with sound” button that replays the clip once, unmuted (browsers only allow sound after a tap). |
 
+- **Badges on a light accent:** set `theme.onAccent` (for example `#111111`) when white text on the accent is too faint, as on Contice’s taxi yellow.
 - **No `shift`:** the whole page uses the "after" look (white, project accent and font) from the top.
 - **No `problem`:** if there's no "before" to tear down, drop `problem` and `shift` together.
 - **Context figure:** `context.img` (with `w`, `h`, `alt` and an optional `caption`) adds one supporting image under Context, capped at 620px wide. Use it for a source document, like BHO's daily sheet.

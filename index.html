@@ -546,7 +546,7 @@ button, input, select, textarea { font-family: inherit; }
 /* checklist: numbered decisions in two columns */
 .cs-checks { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
 .cs-checks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 0; border-top: 1px solid var(--cs-line); }
-.cs-checks__n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cs-accent); color: #fff; font-size: 13px; font-weight: 700; }
+.cs-checks__n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cs-accent); color: var(--cs-on-accent, #fff); font-size: 13px; font-weight: 700; }
 .cs-checks p { font-size: 16px; line-height: 1.55; color: var(--cs-ink); padding-top: 4px; }
 /* lo-fi / hi-fi pairs: the two columns follow the images' aspect ratios, so both show whole at the same height */
 .cs-vss { display: flex; flex-direction: column; gap: 80px; margin-top: 52px; }
@@ -589,6 +589,19 @@ button, input, select, textarea { font-family: inherit; }
   .cs-tabs__list::-webkit-scrollbar { display: none; }
   .cs-tabs .cs-step { grid-template-columns: minmax(0, 1fr); }
 }
+/* phone player (demo.phone): the clip in a phone-shaped frame beside its numbered story; demo.sound adds a
+   'Play with sound' button that replays it once, unmuted */
+.cs-demo--phone { text-align: left; align-items: stretch; }
+.cs-motion { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; margin-top: 44px; }
+.cs-phone { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.cs-phone video { display: block; width: 100%; height: auto; aspect-ratio: 402 / 874; object-fit: cover; border-radius: 40px; border: 8px solid #111; background: #fafafa; box-shadow: 0 24px 50px rgba(20, 28, 38, 0.2); box-sizing: border-box; }
+.cs-sound { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--cs-line); border-radius: 999px; background: #fff; font: 500 15px/1 var(--cs-type); color: var(--cs-ink); cursor: pointer; transition: border-color 200ms ease; }
+.cs-sound span[aria-hidden] { color: var(--cs-accent-text); }
+.cs-sound:hover { border-color: color-mix(in srgb, var(--cs-accent) 60%, transparent); }
+.cs-sound:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 2px; }
+.cs-phone figcaption { font-size: 13px; color: var(--cs-muted); text-align: center; }
+.cs-motion__steps { grid-template-columns: minmax(0, 1fr); margin: 0; }
+@media (max-width: 720px) { .cs-motion { grid-template-columns: minmax(0, 1fr); } .cs-phone { max-width: 260px; margin-inline: auto; } }
 /* block reveal (section heads): the head itself doesn't fade or rise; its words are hidden until a bar in the text color has
    swept across each line, then show as the bar retracts to the right. 1s in all, delayed like the head's own atom. */
 .cs .cs-head.cs-a:has(> .cs-br) { opacity: 1; transform: none; transition: none; }
@@ -950,8 +963,8 @@ button, input, select, textarea { font-family: inherit; }
               <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for an elderly audience.</span>
             </button></li>
             <li><button class="xp-card" type="button" data-open-project="contice">
-              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(236,196,128,0.42)">Image coming · Contice<span class="xp-card__chip glass"><span data-xp-title>Contice</span></span></span>
-              <span class="xp-card__desc">Case study coming soon. Placeholder until the details are added.</span>
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(236,196,128,0.42)"><img src="assets/contice/thumbnail-1200.webp" srcset="assets/contice/thumbnail-1200.webp 1200w, assets/contice/thumbnail-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Contice</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
+              <span class="xp-card__desc">A 311 noise-complaint app where every complaint becomes a musical note.</span>
             </button></li>
             <li><button class="xp-card" type="button" data-open-project="amealgo">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(208,128,96,0.42)">Image coming · Amealgo<span class="xp-card__chip glass"><span data-xp-title>Amealgo</span></span></span>
@@ -980,27 +993,10 @@ button, input, select, textarea { font-family: inherit; }
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
+  <!-- Contice — the full case study. Its copy lives in assets/contice/content.js; csRender() builds it into the mount below. -->
   <template data-project="contice">
     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
-    <div class="pop-scroll proj-scroll" data-proj-scroll>
-      <div class="proj-grid">
-        <div class="proj-main">
-          <header class="proj-head">
-            <p class="proj-kicker" data-proj-in>Project · placeholder</p>
-            <h2 class="proj-title" id="project-title" data-proj-title>Contice</h2>
-            <p class="proj-lede" data-proj-in>Full case study <span class="hl">coming soon</span>. This page is a placeholder until the details are added.</p>
-          </header>
-          <section class="proj-sec" data-shot="0" data-proj-in>
-            <p class="proj-kicker">In progress</p>
-            <h3 class="proj-h">The story of Contice goes here.</h3>
-            <p>Placeholder text. Replace it with the brief, the process and the outcome.</p>
-          </section>
-        </div>
-        <figure class="proj-figure" data-proj-figure>
-          <div class="shot" style="--tint:rgba(236,196,128,0.42)">Image coming · Contice</div>
-        </figure>
-      </div>
-    </div>
+    <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <template data-project="amealgo">
@@ -1063,6 +1059,7 @@ button, input, select, textarea { font-family: inherit; }
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
 <script src="assets/bcan/content.js?v=7"></script>
 <script src="assets/bho/content.js?v=11"></script>
+<script src="assets/contice/content.js?v=1"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1608,8 +1605,9 @@ class SeasonsScene {
             </div>` : ''}
             ${(P.beats || []).map(([h, b], i) => `<div class="cs-pair" style="margin-top:${i || P.img || P.stats ? 72 : 44}px" data-cs-reveal><h4 class="cs-head" style="font-size:clamp(22px,2.4vw,30px)">${h}</h4><p class="cs-body">${b}</p></div>`).join('')}
             ${P.flow ? `<ol class="cs-flow" data-cs-reveal>${P.flow.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>` : ''}
-            ${P.lofis ? `<div class="cs-lofis" data-cs-reveal>${P.lofisHead ? `<h4 class="cs-head cs-lofis__head">${P.lofisHead}</h4>` : ''}${tabs('cs-lofis', P.lofis, ([t]) => plain(t), ([t, im, w, h, alt, cap]) => `<figure class="cs-figure cs-lofi">${img(im, w, h, alt, '(max-width: 720px) 92vw, 900px')}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`, 'Claude Design wireframes')}</div>` : ''}
+            ${P.lofis && !P.cardsFirst ? `<div class="cs-lofis" data-cs-reveal>${P.lofisHead ? `<h4 class="cs-head cs-lofis__head">${P.lofisHead}</h4>` : ''}${tabs('cs-lofis', P.lofis, ([t]) => plain(t), ([t, im, w, h, alt, cap]) => `<figure class="cs-figure cs-lofi">${img(im, w, h, alt, '(max-width: 720px) 92vw, 900px')}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`, 'Claude Design wireframes')}</div>` : ''}
             ${P.cards ? `<div class="cs-trio" data-cs-reveal>${P.cards.map(([t, d], i) => `<div class="cs-trio__card"><span class="cs-trio__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>` : ''}
+            ${P.lofis && P.cardsFirst ? `<div class="cs-lofis" data-cs-reveal>${P.lofisHead ? `<h4 class="cs-head cs-lofis__head">${P.lofisHead}</h4>` : ''}${tabs('cs-lofis', P.lofis, ([t]) => plain(t), ([t, im, w, h, alt, cap]) => `<figure class="cs-figure cs-lofi">${img(im, w, h, alt, '(max-width: 720px) 92vw, 900px')}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`, 'Claude Design wireframes')}</div>` : ''}
             ${P.pull ? `<p class="cs-pull cs-pull--wide" data-cs-reveal>${P.pull}</p>` : ''}
           </section>`,
       G && `<section class="cs-sec" id="cs-gallery" tabindex="-1">${intro(G)}
@@ -1644,16 +1642,21 @@ class SeasonsScene {
             ${pil.length ? `<div class="cs-pillars${strip ? ' cs-pillars--strip' : ''}" style="--n:${pil.length}${strip ? `;--split:${split.toFixed(4)}` : ''}" data-cs-reveal>${pil.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>` : ''}
             ${O.after ? `<p class="cs-body" data-cs-reveal>${O.after}</p>` : ''}
           </section>`,
-      D && `<section class="cs-sec cs-demo" id="cs-demo" tabindex="-1">
-            <p class="cs-label" data-cs-reveal>${D.label}</p><h3 class="cs-head" data-cs-reveal>${D.head}</h3>
+      D && `<section class="cs-sec cs-demo${D.phone ? ' cs-demo--phone' : ''}" id="cs-demo" tabindex="-1">
+            ${D.phone ? `${intro(D)}<div class="cs-motion" data-cs-reveal>
+              <figure class="cs-phone"><video data-cs-video src="${A}${D.video}" poster="${A}${D.poster}" width="${D.w}" height="${D.h}" muted playsinline loop preload="none" aria-label="${D.alt || ''}"></video>
+                ${D.sound ? `<button class="cs-sound" type="button" data-cs-sound aria-pressed="false"><span aria-hidden="true">♪</span> <span data-cs-sound-label>Play with sound</span></button>` : ''}
+                ${D.caption ? `<figcaption>${D.caption}</figcaption>` : ''}</figure>
+              ${D.steps ? `<ol class="cs-checks cs-motion__steps">${D.steps.map((t, i) => `<li><span class="cs-checks__n" aria-hidden="true">${i + 1}</span><p>${t}</p></li>`).join('')}</ol>` : ''}
+            </div>` : `<p class="cs-label" data-cs-reveal>${D.label}</p><h3 class="cs-head" data-cs-reveal>${D.head}</h3>
             <figure class="cs-player" data-cs-reveal><video data-cs-video src="${A}${D.video}" poster="${A}${D.poster}" width="${D.w}" height="${D.h}" muted playsinline loop controls preload="none"></video>
-              ${D.caption ? `<figcaption>${D.caption}</figcaption>` : ''}</figure>
+              ${D.caption ? `<figcaption>${D.caption}</figcaption>` : ''}</figure>`}
             ${D.closing ? `<p class="cs-closing" data-cs-reveal>${D.closing}</p>` : ''}
           </section>`,
     ];
     const body = [...before, `<div class="cs-after">${after.filter(Boolean).join('')}</div>`].filter(Boolean).join('');
     const has = new Set(['cs-overview', ...[...body.matchAll(/class="cs-sec[^"]*" id="([^"]+)"/g)].map(m => m[1])]);
-    const theme = [T.accent && `--cs-accent:${T.accent}`, T.accentText && `--cs-accent-text:${T.accentText}`].filter(Boolean).join(';');   // type is never per project: every case study uses Inter (--cs-type)
+    const theme = [T.accent && `--cs-accent:${T.accent}`, T.accentText && `--cs-accent-text:${T.accentText}`, T.onAccent && `--cs-on-accent:${T.onAccent}`].filter(Boolean).join(';');   // type is never per project: every case study uses Inter (--cs-type)
     mount.outerHTML = `<div class="cs${SH ? '' : ' cs--brand'}" data-cs data-phase="${SH ? 'before' : 'after'}"${theme ? ` style="${theme}"` : ''}>
       <button class="proj-back glass cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
       <nav class="cs-nav" aria-label="Case study sections"><button class="proj-back glass cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${(C.nav || []).filter(([sid]) => has.has(sid)).map(([sid, t]) => `<button type="button" data-cs-go="${sid}">${t}</button>`).join('')}</nav>
@@ -1733,6 +1736,19 @@ class SeasonsScene {
       const vio = new IntersectionObserver(es => { const e = es[0];
         if (e.isIntersecting && !reduce) { vid.preload = 'auto'; vid.play().catch(() => {}); } else if (!e.isIntersecting) vid.pause(); }, { root: sc, threshold: 0.5 });
       vio.observe(vid); obs.push(vio);
+    }
+    // phone player: 'Play with sound' replays the clip once from the start, unmuted; when it ends it goes back to a
+    // silent loop. Browsers only allow sound after a tap, so it never plays sound on its own.
+    const snd = root.querySelector('[data-cs-sound]');
+    if (snd && vid) {
+      const lab = snd.querySelector('[data-cs-sound-label]');
+      const quiet = () => { vid.muted = true; vid.loop = true; snd.setAttribute('aria-pressed', 'false'); lab.textContent = 'Play with sound'; };
+      snd.addEventListener('click', () => {
+        if (!vid.muted) { quiet(); return; }
+        vid.muted = false; vid.loop = false; vid.currentTime = 0; vid.play().catch(() => {});
+        snd.setAttribute('aria-pressed', 'true'); lab.textContent = 'Mute';
+      });
+      vid.addEventListener('ended', () => { if (!vid.muted) { quiet(); vid.play().catch(() => {}); } });
     }
     this.csObs = obs;
   }
