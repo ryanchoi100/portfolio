@@ -1,7 +1,7 @@
 /* =====================================================================================================
    BCAN CASE STUDY — ALL THE COPY, IN ONE PLACE.
    Edit the text here; index.html (csRender) builds the case study from this object when the BCAN card in
-   Interfaces is opened. The schema and the rules for every field are in docs/case-study-system.md. Facts come only from the owner's case-study text (see source-text.md) and the designs.
+   Projects is opened. The schema and the rules for every field are in docs/case-study-system.md. Facts come only from the owner's case-study text (see source-text.md) and the designs.
    Alternative subheaders for every section are in NOTES.md.
    Images: `img` is a base name in this folder (see manifest.json for the original Drive filenames);
    the page loads <name>-1200.webp, and <name>-2400.webp where one exists.

@@ -200,7 +200,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .paper__shadow { position: absolute; inset: 0; border-radius: var(--radius-paper); box-shadow: 0 18px 48px rgba(20, 28, 38, 0.28), 0 3px 10px rgba(20, 28, 38, 0.16); }
 .paper__flat { position: absolute; inset: 0; border-radius: var(--radius-paper); background: var(--paper) url("resume/resume-page-2026-11.webp") 0 0 / 100% 100% no-repeat; }
 /* ======================================================================
-   INTERFACES (the "experience" page) — two views stacked in one grid cell of the panel: the project grid and
+   PROJECTS (the "experience" page) — two views stacked in one grid cell of the panel: the project grid and
    one case-study page. Sizes come from JS (xpLayout): --proj-h = the page scroller's height, --shot-w /
    --shot-h = the case-study figure (16:10, like the cards, so a card morphs into it without distortion),
    --fig-top = where the sticky figure rests.
@@ -220,7 +220,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
    lower left and room underneath for a one-line description, which rises in on hover / focus (always shown on
    touch screens, which cannot hover) */
 .xp-scroll { flex: 1; min-height: 0; margin: 0; padding: 0; overflow: visible; }   /* visible: a lifted card and its shadow are never clipped */
-/* Interfaces has no × button: Escape or a click outside the panel closes it, and Back leaves a project */
+/* Projects has no × button: Escape or a click outside the panel closes it, and Back leaves a project */
 .popup[data-page="experience"] .popup__bar { display: none; }
 .popup[data-page="experience"] .proj-bar { padding-right: 0; }
 /* desktop: the four images fill the panel's content box as a 2 × 2 grid; the gap between them equals the panel's
@@ -848,7 +848,7 @@ button, input, select, textarea { font-family: inherit; }
   <nav class="scene-nav" aria-label="Portfolio sections" data-scene-nav="">
     <button class="scene-nav__item glass" type="button" data-open="about">About Me</button>
     <button class="scene-nav__item glass" type="button" data-open="resume">Resume</button>
-    <button class="scene-nav__item glass" type="button" data-open="experience">Interfaces</button>
+    <button class="scene-nav__item glass" type="button" data-open="experience">Projects</button>
     <button class="scene-nav__item glass" type="button" data-open="playground">Playground</button>
   </nav>
 
@@ -953,7 +953,7 @@ button, input, select, textarea { font-family: inherit; }
     </div>
   </template>
 
-  <!-- Interfaces (internally the "experience" page) — opened from the boat (the snowman in winter); content from resume/RyanChoi_DesignResume.pdf.
+  <!-- Projects (internally the "experience" page) — opened from the boat (the snowman in winter); content from resume/RyanChoi_DesignResume.pdf.
        Two stacked views share the panel: a grid of four project cards and one project page at a time, cloned from
        <template data-project="id">. openProject() / closeProject() morph between them (the card's image becomes
        the page's figure and its name the page title). Each card's description appears on hover.
@@ -963,7 +963,7 @@ button, input, select, textarea { font-family: inherit; }
   <template data-popup-page="experience">
     <div class="xp" data-xp data-view="list">
       <div class="xp-view" data-xp-view="list">
-        <h2 id="popup-title" class="sr-only">Interfaces</h2>
+        <h2 id="popup-title" class="sr-only">Projects</h2>
         <div class="pop-scroll xp-scroll" data-xp-scroll data-reveal>
           <ul class="xp-cards">
             <li><button class="xp-card" type="button" data-open-project="bluehill">
@@ -995,24 +995,24 @@ button, input, select, textarea { font-family: inherit; }
        Elements marked data-proj-in fade up after the morph. -->
   <!-- BHO — the full case study. Its copy lives in assets/bho/content.js; csRender() builds it into the mount below. -->
   <template data-project="bluehill">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <!-- BCAN — the full case study. Its copy lives in assets/bcan/content.js; csRender() builds it into the mount below. -->
   <template data-project="bcan">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <!-- Contice — the full case study. Its copy lives in assets/contice/content.js; csRender() builds it into the mount below. -->
   <template data-project="contice">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <template data-project="amealgo">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll>
       <div class="proj-grid">
         <div class="proj-main">
@@ -1087,10 +1087,10 @@ class SeasonsScene {
   // wins) and arranged so none overlap: house and tree meet at x=785 / the 785–828 notch, garden sits
   // between boat and house. 'boat' is only active outside winter, 'snowman' only in winter (same spot).
   // Hover key format: "<slideIndex>:<key>", stored in this.hlKey and read by every overlay.
-  // Labels: boat/snowman → Interfaces · house → About Me · tree → Resume · garden → Playground (click opens pop-up).
+  // Labels: boat/snowman → Projects · house → About Me · tree → Resume · garden → Playground (click opens pop-up).
   // ======================================================================
   hits = [['house', 662, 362, 785, 502], ['house', 785, 380, 828, 502], ['tree', 785, 285, 1010, 505], ['boat', 360, 508, 495, 550], ['snowman', 398, 468, 460, 548], ['garden', 590, 474, 634, 506]];
-  labels = { boat: 'Interfaces', snowman: 'Interfaces', house: 'About Me', tree: 'Resume', garden: 'Playground' };
+  labels = { boat: 'Projects', snowman: 'Projects', house: 'About Me', tree: 'Resume', garden: 'Playground' };
   mouse = null; hlKey = '';
   // ======================================================================
   // TREE — falling leaves (sprites sampled from the tree PNG) or snow while the tree is hovered.
@@ -1399,7 +1399,7 @@ class SeasonsScene {
     else if (!pop.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
   }
   // ======================================================================
-  // INTERFACES — project grid + project page stacked in the panel (see the experience template).
+  // PROJECTS — project grid + project page stacked in the panel (see the experience template).
   // xpLayout sizes the case-study figure; projSync swaps it to the image of the section being read.
   // openProject / closeProject morph between the views (FLIP, transform + opacity only): the card's name grows
   // into the page title and its image glides into the figure while everything else fades.

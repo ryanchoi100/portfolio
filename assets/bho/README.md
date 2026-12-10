@@ -1,6 +1,6 @@
 # BHO case study
 
-Opens from the **BHO card in Interfaces** (the boat). It is built at runtime by `csRender()` in `index.html` from
+Opens from the **BHO card in Projects** (the boat). It is built at runtime by `csRender()` in `index.html` from
 `content.js` in this folder, using the case-study system (`docs/case-study-system.md`).
 
 ## Files

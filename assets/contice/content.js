@@ -1,6 +1,6 @@
 /* =====================================================================================================
    CONTICE CASE STUDY — ALL THE COPY, IN ONE PLACE. Built by csRender() in index.html when the Contice card in
-   Interfaces is opened. Schema and rules: docs/case-study-system.md.
+   Projects is opened. Schema and rules: docs/case-study-system.md.
    Facts come only from the owner's files (the "NYC Figma Challenge" doc and its tabs, the challenge deck PDF, the
    product guide) and from the live prototype at contice.figma.site. No personal details from the deck appear here.
    Images: screens captured from the live prototype; posters, process board and logo animation are the owner's files.

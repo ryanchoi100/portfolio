@@ -13,14 +13,14 @@ images**.
   - `assets/bcan/` (BCAN · Grant Tracker): a redesign, with the teardown and the grey-to-white shift.
   - `assets/bho/` (BHO · Weather Data Platform): a new product, with no shift, two brand fonts and the AI-process parts (process row, gallery, decisions, lo‑fi/hi‑fi pairs, reflection).
 
-Any Interfaces project whose id has an entry in `window.CASE_STUDIES` opens as a full case study. Anything else
+Any Projects project whose id has an entry in `window.CASE_STUDIES` opens as a full case study. Anything else
 keeps the simple project page.
 
 ---
 
 ## 1. Adding a case study (checklist)
 
-1. **Pick the id.** Use the Interfaces card's `data-open-project`, for example `contice`.
+1. **Pick the id.** Use the Projects card's `data-open-project`, for example `contice`.
 2. **Copy the starter.** Copy `assets/_template/` to `assets/<id>/`, then in `content.js` replace `TEMPLATE_ID` with the id (in two places).
 3. **Gather the facts first.** Collect the owner's text (save it as `assets/<id>/source-text.md`) and the design files.
    - Ask before assuming anything that isn't in them: role, dates, team, client, results.
@@ -30,12 +30,12 @@ keeps the simple project page.
 6. **Point the template at the engine.** In `index.html`, replace the project's `<template data-project="<id>">` body with the mount (copy it from BCAN's):
    ```html
    <template data-project="<id>">
-     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Interfaces</span></div>
+     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
      <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
    </template>
    ```
 7. **Load the content.** Next to the other content scripts in `index.html`, add `<script src="assets/<id>/content.js?v=1"></script>`. Whenever you change a content file, bump its `?v=` number: otherwise a browser can pair its cached old copy with the new page, and the case study won't open.
-8. **Update the card.** Set the Interfaces card's image to the hero (`thumbnail`). The card's title should match `hero.title`.
+8. **Update the card.** Set the Projects card's image to the hero (`thumbnail`). The card's title should match `hero.title`.
 9. **Check it** (section 9), then add a short entry for the project in `DESIGN.md`.
 
 ---

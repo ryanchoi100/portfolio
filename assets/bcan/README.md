@@ -1,6 +1,6 @@
 # BCAN case study
 
-The BCAN case study opens from the **BCAN card in Interfaces** (the boat) in the portfolio's pop-up. It is built
+The BCAN case study opens from the **BCAN card in Projects** (the boat) in the portfolio's pop-up. It is built
 at runtime by `csRender()` in `index.html` from the copy in this folder.
 
 It is the finished example of the case-study system: `docs/case-study-system.md` documents the layout, style and
@@ -25,7 +25,7 @@ The site must be served over HTTP (the lake scene reads image pixels):
 
     python3 -m http.server 8000
 
-Then open http://localhost:8000, click the boat (or tab to the “Interfaces” chip), then the BCAN card.
+Then open http://localhost:8000, click the boat (or tab to the “Projects” chip), then the BCAN card.
 
 ## Deploy
 GitHub Pages already serves `main` from the repository root (`.nojekyll` is set). Push to `main` and the page

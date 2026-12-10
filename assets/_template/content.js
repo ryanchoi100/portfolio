@@ -1,5 +1,5 @@
 /* =====================================================================================================
-   CASE STUDY TEMPLATE. Copy this folder to assets/<id>/ (the id is the Interfaces card's data-open-project),
+   CASE STUDY TEMPLATE. Copy this folder to assets/<id>/ (the id is the Projects card's data-open-project),
    rename nothing else, fill in the fields and delete the sections you don't need. Every section except `hero` is
    optional; the side menu lists only the sections that are present.
    Full reference: docs/case-study-system.md. BCAN (assets/bcan/content.js) is the finished example.

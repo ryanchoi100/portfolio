@@ -1,5 +1,5 @@
 /* =====================================================================================================
-   BHO CASE STUDY — ALL THE COPY, IN ONE PLACE. Built by csRender() in index.html when the BHO card in Interfaces is
+   BHO CASE STUDY — ALL THE COPY, IN ONE PLACE. Built by csRender() in index.html when the BHO card in Projects is
    opened. Schema and rules: docs/case-study-system.md.
    Facts come only from the owner's brief and messages, the BHO product specification (product facts only: no names
    or contact details from it appear here) and the designs. "[TODO: …]" renders as a visible to-do chip: those are
