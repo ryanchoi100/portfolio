@@ -166,7 +166,7 @@ this order, and every one except the hero is optional.
 
 | What | Behavior |
 |---|---|
-| **Block reveal** (every section head, `.cs-head`) | An accent bar sweeps left to right across each line of the head, then retracts to the right as the words appear (1s, `cubic-bezier(0.86, 0, 0.07, 1)` each way, delayed in step with the block's other parts). Plays once, when the block scrolls in. The head doesn't fade or rise. Reduced motion: no bar; the head fades like everything else. |
+| **Block reveal** (every section head, `.cs-head`) | A bar in the head's own text color sweeps left to right across each line of the head, then retracts to the right as the words appear (1s, `cubic-bezier(0.86, 0, 0.07, 1)` each way, delayed in step with the block's other parts). Plays once, when the block scrolls in. The head doesn't fade or rise. Reduced motion: no bar; the head fades like everything else. |
 | **Staged reveal** (every `data-cs-reveal` block) | The block's pieces animate in reading order (top, then left): label, head, copy, list items, images. Each starts 120ms after the previous one (capped at the 9th). |
 | Text piece (`.cs-a`) | Opacity 0 → 1 over 800ms. Moves 32px → 0 over 1000ms. Blur 4px → 0 over 800ms. |
 | Image piece (`.cs-a--media`) | Moves 64px → 0 and scales 0.96 → 1 over 1200ms, fading over 900ms. The picture inside settles from scale 1.12 → 1 over 1600ms, within its frame. |

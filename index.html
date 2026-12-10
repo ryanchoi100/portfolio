@@ -589,10 +589,10 @@ button, input, select, textarea { font-family: inherit; }
   .cs-tabs__list::-webkit-scrollbar { display: none; }
   .cs-tabs .cs-step { grid-template-columns: minmax(0, 1fr); }
 }
-/* block reveal (section heads): the head itself doesn't fade or rise; its words are hidden until an accent bar has
+/* block reveal (section heads): the head itself doesn't fade or rise; its words are hidden until a bar in the text color has
    swept across each line, then show as the bar retracts to the right. 1s in all, delayed like the head's own atom. */
 .cs .cs-head.cs-a:has(> .cs-br) { opacity: 1; transform: none; transition: none; }
-.cs-br { background: linear-gradient(var(--cs-accent), var(--cs-accent)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
+.cs-br { background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
 .is-in .cs-br { animation: cs-br 1000ms calc(var(--i, 0) * 120ms) both; }
 @keyframes cs-br {
   0% { background-size: 0% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1); }
