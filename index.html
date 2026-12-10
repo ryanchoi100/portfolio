@@ -589,6 +589,17 @@ button, input, select, textarea { font-family: inherit; }
   .cs-tabs__list::-webkit-scrollbar { display: none; }
   .cs-tabs .cs-step { grid-template-columns: minmax(0, 1fr); }
 }
+/* block reveal (section heads): the head itself doesn't fade or rise; its words are hidden until an accent bar has
+   swept across each line, then show as the bar retracts to the right. 1s in all, delayed like the head's own atom. */
+.cs .cs-head.cs-a:has(> .cs-br) { opacity: 1; transform: none; transition: none; }
+.cs-br { background: linear-gradient(var(--cs-accent), var(--cs-accent)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
+.is-in .cs-br { animation: cs-br 1000ms calc(var(--i, 0) * 120ms) both; }
+@keyframes cs-br {
+  0% { background-size: 0% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1); }
+  50% { background-size: 100% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; }
+  50.01% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1); }
+  100% { background-size: 0% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; }
+}
 /* scroll reveal */
 [data-cs-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); }
 [data-cs-reveal].is-in { opacity: 1; transform: none; }
@@ -1663,6 +1674,9 @@ class SeasonsScene {
     const root = pv.querySelector('[data-cs]'), sc = pv.querySelector('[data-proj-scroll]'); if (!root || !sc) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, obs = [];
     // reveals: inside each block, number its pieces in reading order (top, then left) so they ease in one after another
+    // block reveal on section heads: an accent bar sweeps across each line, then retracts to the right as the words
+    // appear. The span's background is cloned per line (box-decoration-break), so a two-line head gets two bars.
+    if (!reduce) root.querySelectorAll('[data-cs-reveal] .cs-head').forEach(h => { if (!h.querySelector('.cs-br')) h.innerHTML = `<span class="cs-br">${h.innerHTML}</span>`; });
     const ATOM = '.cs-tab, .cs-label, .cs-head, .cs-body, .cs-pull, .cs-dot, h3, h4, p, .cs-points li, .cs-facts > div, .cs-stat, .cs-figure, .cs-shot, .cs-pillar, video, .cs-flow li, .cs-trio__card, .cs-checks li, .cs-vs__fig';
     const MEDIA = '.cs-figure, .cs-shot, .cs-pillar, video, .cs-vs__fig';
     root.querySelectorAll('[data-cs-reveal]').forEach(b => {
