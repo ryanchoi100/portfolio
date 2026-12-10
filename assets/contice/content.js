@@ -15,7 +15,7 @@ window.CASE_STUDIES.contice = {
 
   hero: {
     kicker: 'NYC Noise Complaint Challenge · Case study',
-    title: 'contice · Noise, falling silent',
+    title: 'contice · noise, falling silent',
     lede: 'A 311 noise-complaint service for New York City that turns each complaint into a <b>musical note</b>, so residents can watch it move from filed to resolved.',
     img: 'cover', imgW: 2400, imgH: 1500, alt: 'A grid of contice app screens tilted on a light gray background: home, recording, tracker, check-in, neighborhood map and onboarding.',
   },
