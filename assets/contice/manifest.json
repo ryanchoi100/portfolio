@@ -1,25 +1,4 @@
 {
-  "thumbnail": {
-    "source": "thumbnail.png",
-    "crop": null,
-    "pad": null,
-    "size": [
-      2400,
-      1500
-    ],
-    "files": [
-      {
-        "file": "thumbnail-1200.webp",
-        "w": 1200,
-        "h": 750
-      },
-      {
-        "file": "thumbnail-2400.webp",
-        "w": 2400,
-        "h": 1500
-      }
-    ]
-  },
   "screens-home": {
     "source": "screens-home.png",
     "crop": null,
@@ -222,6 +201,48 @@
         "file": "motion-poster-1200.webp",
         "w": 402,
         "h": 874
+      }
+    ]
+  },
+  "screens-appstore": {
+    "source": "screens-appstore.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "screens-appstore-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "screens-appstore-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "cover": {
+    "source": "thumbnail.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "cover-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "cover-2400.webp",
+        "w": 2400,
+        "h": 1500
       }
     ]
   }

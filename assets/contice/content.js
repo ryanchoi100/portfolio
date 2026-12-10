@@ -10,19 +10,19 @@ window.CASE_STUDIES.contice = {
   assets: 'assets/contice/',
   // contice's taxi yellow leads; it's too light for small text on white, so labels use a darkened yellow
   theme: { accent: '#F2C040', accentText: '#8A6400', onAccent: '#111111' },   // onAccent: black on yellow badges   // type is Inter, shared by every case study
-  hires: ['thumbnail', 'screens-home', 'screens-record', 'screens-tracker', 'screens-closure', 'screens-notes',
+  hires: ['cover', 'screens-home', 'screens-record', 'screens-tracker', 'screens-closure', 'screens-notes', 'screens-appstore',
     'poster-v1', 'poster-v5', 'poster-final', 'poster-process'],
 
   hero: {
     kicker: 'NYC Noise Complaint Challenge · Case study',
-    title: 'Contice · Noise, falling silent',
+    title: 'contice · Noise, falling silent',
     lede: 'A 311 noise-complaint service for New York City that turns each complaint into a <b>musical note</b>, so residents can watch it move from filed to resolved.',
-    img: 'thumbnail', imgW: 2400, imgH: 1500, alt: 'Three Contice screens on taxi yellow: the home screen, the complaint tracker and the “What happened” closure screen.',
+    img: 'cover', imgW: 2400, imgH: 1500, alt: 'A grid of contice app screens tilted on a light gray background: home, recording, tracker, check-in, neighborhood map and onboarding.',
   },
   facts: [
-    ['Scope', 'Brand, product and motion for a 311 noise-complaint service'],
+    ['Scope', 'Brand, product and motion'],
     ['Challenge', 'NYC Noise Complaint Challenge, in Figma'],
-    ['Timeline', 'Oct 15 – 23, 2026'],
+    ['Timeline', 'Oct 15 – Nov 4, 2026'],
     ['Industry', 'Civic tech'],
     ['Role', 'Solo designer, all three tracks'],
     ['Tools', 'Figma Design, Figma Make, Figma Motion'],
@@ -42,7 +42,7 @@ window.CASE_STUDIES.contice = {
   },
   challenge: {
     label: 'The challenge',
-    head: 'Three tracks, nine days.',
+    head: 'Three tracks, one designer.',
     body: 'Design a human-centered noise-complaint service where a New Yorker gets <b>genuine closure</b>. I entered all three tracks on my own: <b>brand</b>, <b>product</b> and <b>motion</b>.',
     pull: 'We can’t make the noise stop, but we can make sure nobody wonders what happened.',
   },
@@ -54,16 +54,16 @@ window.CASE_STUDIES.contice = {
     body: 'Swiss poster design gives it a calm, clean look, and New York’s noise cuts through that calm. The yellow is <b>taxi yellow</b>: to me the city means taxis honking, noise in constant motion.',
     cardsFirst: true,
     cards: [
-      ['Name.', 'I researched Latin words for a loud noise fading to quiet and found <i>conticesco</i>, “falling silent.” Contice keeps the root and is easier to say.'],
+      ['Name.', 'I researched Latin words for a loud noise fading to quiet and found <i>conticesco</i>, “falling silent.” contice keeps the root and is easier to say.'],
       ['Mark.', 'A quarter rest, the musical symbol for silence, with a lowercase “c” at its base.'],
       ['Type.', 'Figtree matches the mark’s rounded strokes and contrasts with Helvetica, New York’s typeface.'],
     ],
     lofisHead: 'The poster, version by version.',
-    lofis: [   // [tab, image, w, h, alt, caption]
-      ['Version 1', 'poster-v1', 2400, 1500, 'Poster version 1 on taxi yellow: “noise written down” around a white rest, with city photos inside the Empire State Building’s silhouette.', 'The first line was “noise written down.”'],
-      ['Version 5', 'poster-v5', 2400, 1500, 'Poster version 5: “noise falling silent,” with the rest’s outline drawn over the city photos.', 'The line became “noise falling silent,” and the rest’s outline began to cut through the photos.'],
+    lofis: [   // [tab, image, w, h, alt, caption]: the final first, then the process board, then earlier versions
       ['Final', 'poster-final', 2400, 1500, 'The final poster: “noise falling silent,” the contice logo inside the white rest, city photos inside the Empire State Building, and a QR code.', 'The logo moved inside the rest. Photos of the city’s noisiest moments fill the Empire State Building, and the QR code opens the app.'],
-      ['Every version', 'poster-process', 2400, 2314, 'A board of every poster exploration, from early blue and black directions to rows of yellow “noise falling silent” variations.', 'Every exploration, from early blue and black directions to the final yellow.'],
+      ['Design process', 'poster-process', 2400, 2314, 'A board of every poster exploration, from early blue and black directions to rows of yellow “noise falling silent” variations.', 'Every exploration, from early blue and black directions to the final yellow.'],
+      ['Version 5', 'poster-v5', 2400, 1500, 'Poster version 5: “noise falling silent,” with the rest’s outline drawn over the city photos.', 'The line became “noise falling silent,” and the rest’s outline began to cut through the photos.'],
+      ['Version 1', 'poster-v1', 2400, 1500, 'Poster version 1 on taxi yellow: “noise written down” around a white rest, with city photos inside the Empire State Building’s silhouette.', 'The first line was “noise written down.”'],
     ],
     pull: 'Hear it. Note it. Be heard.',
   },
@@ -83,7 +83,7 @@ window.CASE_STUDIES.contice = {
     ],
   },
 
-  // Track 2: product, screens captured from the live Figma Make prototype
+  // Track 2: product, screens captured from the live Figma Make prototype (the App Store tab is the prototype's own mock listing)
   final: {
     layout: 'tabs',
     label: 'Track 2 · Product',
@@ -100,6 +100,8 @@ window.CASE_STUDIES.contice = {
         img: 'screens-closure', imgW: 2400, imgH: 1500, alt: 'The check-in (“Is it quiet now?” with four answers) and “What happened”: the officer visited, it was quiet, no violation was cited, and the three sources of closure.' },
       { name: 'My Notes & Nearby', head: 'Every case, and the whole block.', body: 'Each note carries a mini staff showing its stage. The map shows reports as chords at block level, and the profile stays anonymous.',
         img: 'screens-notes', imgW: 2400, imgH: 1500, alt: 'My Notes with three complaints and their stages, the block-level neighborhood map, and the anonymous profile.' },
+      { name: 'App Store preview', head: 'Be heard by your city.', body: 'A mock App Store listing inside the prototype tells the launch story: the icon, the preview screens and the privacy promise.',
+        img: 'screens-appstore', imgW: 2400, imgH: 1500, alt: 'The prototype’s mock App Store listing for contice: the yellow rest icon, “Be heard by your city,” preview screens, What’s New, About and App Privacy.' },
     ],
   },
 
