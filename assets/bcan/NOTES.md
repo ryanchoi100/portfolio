@@ -5,8 +5,8 @@ The first option in each list is the one on the page. Swap any of them in `conte
 | Section | On the page | Alternatives |
 |---|---|---|
 | Hero title | BCAN · Grant Tracker | Grant tracking, rebuilt for the people who use it · A grant tracker that feels familiar |
-| Context (Situation) | A coalition whose tools had to feel familiar. | Climate justice runs on paperwork. · Who BostonCAN serves, and who the tracker serves. |
-| Challenge (Task) | Last semester’s tracker, rebuilt to be read. | Accessible meant familiar. · Make it simpler without making it new. |
+| Context (Situation, removed to halve the text; restore by adding `context` back) | A coalition whose tools had to feel familiar. | Climate justice runs on paperwork. · Who BostonCAN serves, and who the tracker serves. |
+| Challenge (Task, removed with Context) | Last semester’s tracker, rebuilt to be read. | Accessible meant familiar. · Make it simpler without making it new. |
 | The problem | What wasn’t working. | Last semester’s tracker, under a red pen. · Three screens, three kinds of friction. |
 | The shift | So here’s what I changed. | From noise to signal. · Same data, new clarity. |
 | Process (Action) | Three prototypes. One bento. | Borrowing clarity from Outlook. · The client picked the bento. |

@@ -1,25 +1,4 @@
 {
-  "screens-home": {
-    "source": "screens-home.png",
-    "crop": null,
-    "pad": null,
-    "size": [
-      2400,
-      1500
-    ],
-    "files": [
-      {
-        "file": "screens-home-1200.webp",
-        "w": 1200,
-        "h": 750
-      },
-      {
-        "file": "screens-home-2400.webp",
-        "w": 2400,
-        "h": 1500
-      }
-    ]
-  },
   "screens-record": {
     "source": "screens-record.png",
     "crop": null,
@@ -241,6 +220,69 @@
       },
       {
         "file": "cover-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "note-move": {
+    "source": "note-move.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1500,
+      1500
+    ],
+    "files": [
+      {
+        "file": "note-move-1200.webp",
+        "w": 1200,
+        "h": 1200
+      },
+      {
+        "file": "note-move-2400.webp",
+        "w": 1500,
+        "h": 1500
+      }
+    ]
+  },
+  "every-note": {
+    "source": "every-note.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1500,
+      1500
+    ],
+    "files": [
+      {
+        "file": "every-note-1200.webp",
+        "w": 1200,
+        "h": 1200
+      },
+      {
+        "file": "every-note-2400.webp",
+        "w": 1500,
+        "h": 1500
+      }
+    ]
+  },
+  "screens-start": {
+    "source": "screens-home.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "screens-start-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "screens-start-2400.webp",
         "w": 2400,
         "h": 1500
       }

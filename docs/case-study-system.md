@@ -48,15 +48,15 @@ this order, and every one except the hero is optional.
 | # | Section id | Content key | STAR | What it does |
 |---|---|---|---|---|
 | 1 | `cs-overview` | `hero`, `facts`, `about` | — | Title on one line, a one-sentence lede, a 16:10 hero image, the fact sheet and a short "about the client". |
-| 2 | `cs-context` | `context`, `challenge` | Situation, Task | Two text blocks, each with a big pull line beside it. |
+| 2 | `cs-context` | `context`, `challenge` | Situation, Task | Two text blocks, each with a big pull line beside it. With `img`, the block sits beside that image instead (see Text beside an image). Both are optional; BCAN has neither, BHO and contice keep Context only. |
 | 3 | `cs-problem` | `problem` | (Before) | The teardown: three red "Before" cards, each with three numbered flaws drawn over the old screen. |
 | 4 | `cs-shift` | `shift` | turn | "So here's what I changed." The page turns from grey to white, in the project's accent and font, and a slider compares before and after. |
 | 5 | `cs-process` | `process` | Action | Research and wireframes, real stat tiles, then two short beats. Optional extras: `flow` (a process row of steps joined by arrows), `lofis` (early wireframes or versions in tabs: `[tab, image, w, h, alt, caption?]`, with an optional `lofisHead`; `cardsFirst: true` puts the cards above them), `cards` (three numbered cards) and `pull` (a wide closing pull line). |
 | 5a | `cs-gallery` | `gallery` | Action | Numbered images shown whole on gray mats, each with a title and one line. Five items lay out as 3 + 2. Use it for wireframes or explorations. |
-| 5b | `cs-checklist` | `checklist` | Action | Numbered decisions in two columns. |
+| 5b | `cs-checklist` | `checklist` | Action | Numbered decisions in two columns, or, with `img`, one numbered list beside that image. Keep it to three or four items. |
 | 6 | `cs-system` | `system` | Action | The design system as a ladder: Foundations → Atoms → Molecules → Organisms → Pages. It comes right after the process (and decisions), before the designs it builds, as in BCAN. |
 | 6a | `cs-pairs` | `pairs` | Action | An earlier stage beside the final, side by side at the same height (columns follow the aspect ratios), each with a tag (`lofiTag`, `hifiTag`) and an optional note below. |
-| 6b | `cs-note` | `note` | — | A label, a head and a short body, plus optional `cards` (three numbered cards, `[title, text]`) so a reflection reads in parts. |
+| 6b | `cs-note` | `note` | — | A label, a head and a short body, plus optional `cards` (three numbered cards, `[title, text]`) so a reflection reads in parts. With `img`, the cards become a numbered list beside that image. |
 | 7 | `cs-final` | `final` | Action | The final screens, alternating left and right, or in tabs (`layout:'tabs'`). A screen may add `states: [image, w, h, alt, button label]`, a full board of states behind a "See all" button. |
 | 8 | `cs-outcome` | `outcome` | Result | The result, then image "pillars", each cropped to exactly what its title names. |
 | 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. With `phone: true` it becomes a phone-shaped player beside numbered `steps`, under the label, head and `body`; `sound: true` adds a “Play with sound” button that replays the clip once, unmuted (browsers only allow sound after a tap). |
@@ -64,7 +64,8 @@ this order, and every one except the hero is optional.
 - **Badges on a light accent:** set `theme.onAccent` (for example `#111111`) when white text on the accent is too faint, as on Contice’s taxi yellow.
 - **No `shift`:** the whole page uses the "after" look (white, project accent and font) from the top.
 - **No `problem`:** if there's no "before" to tear down, drop `problem` and `shift` together.
-- **Context figure:** `context.img` (with `w`, `h`, `alt` and an optional `caption`) adds one supporting image under Context, capped at 620px wide. Use it for a source document, like BHO's daily sheet.
+- **Text beside an image:** `context`, `challenge`, `checklist` and `note` take `img` (with `w`, `h`, `alt` and an optional `caption`). The text column then sits beside that one image (`flip: true` puts the image on the left), and stacks above it on phones. The rule behind it: nowhere on the page should the screen show only text, so every text block has a picture next to it, and the words stay short (a head, one or two sentences, at most four list items).
+- **Tabbed final screens:** in `final` with `layout:'tabs'`, each screen's head and body sit in a narrow column beside its image.
 - **Tabs (`layout: 'tabs'`):** on `problem`, `pairs`, `system` or `final`, the items sit behind a row of pill tabs and show one at a time, so a run of similar blocks becomes one screen the reader steps through. Click or arrow keys (Home and End too) switch tabs, and the new panel fades in (opacity only). On phones the tab row scrolls sideways. Problem tabs are numbered to match the callouts. Use it when a section would otherwise repeat the same block three or more times.
 - **Pairs with text and states:** in tabbed `pairs`, each item can carry `head` and `body` (shown above the pair) and `states: [image, w, h, alt, button label]`, the page's full board of states behind a "See every state" button. This folds the final designs into the lo‑fi → hi‑fi tabs, so a page's lo‑fi appears once.
 - **One image, one place:** don't show the same image in two sections. If a gallery and the pairs would both show the lo‑fi, keep the pairs.

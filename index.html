@@ -380,7 +380,7 @@ button, input, select, textarea { font-family: inherit; }
   --cs-type: 'Inter', var(--font-sans);   /* one typeface for every case study (BCAN's Inter, loaded from Google Fonts) */
   position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
   --cs-pad: clamp(24px, 3.5vw, 48px);   /* one gutter: the panel's left and top edges to the side menu, at rest and while scrolling */
-  min-height: 100%; box-sizing: border-box; padding: var(--cs-pad) var(--cs-pad) 80px; border-radius: 0;
+  min-height: 100%; box-sizing: border-box; padding: var(--cs-pad) var(--cs-pad) 80px; border-radius: 0; overflow-x: clip;   /* the phone tab strip bleeds to the panel edge; never past it */
   background: var(--cs-bg); color: var(--cs-ink); transition: background-color 700ms var(--ease-out), color 700ms var(--ease-out);
 }
 .cs[data-phase="after"] { --cs-bg: #ffffff; --cs-ink: var(--cs-dark); --cs-muted: #5f6870; --cs-line: rgba(33, 37, 41, 0.1); }
@@ -400,7 +400,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-nav button[aria-current="true"]::before { opacity: 1; transform: none; background: var(--cs-red); }
 .cs[data-phase="after"] .cs-nav button[aria-current="true"]::before { background: var(--cs-accent); }
 .cs-nav button:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 0; }
-.cs-main { min-width: 0; display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); }
+.cs-main { min-width: 0; display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); }
 .cs-main :is(h2, h3, h4, p) { margin: 0; }
 .cs :is(p, li, figcaption, dd, span) { text-wrap: pretty; }
 .cs :is(h2, h3, h4) { text-wrap: balance; }
@@ -427,7 +427,7 @@ button, input, select, textarea { font-family: inherit; }
 /* pull line */
 .cs-pull { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; position: relative; padding-left: 21px; max-width: 24ch; }   /* the 3px orange rule is ::before, so it can draw in */
 .cs-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(24px, 4vw, 56px); align-items: end; }
-.cs-pair + .cs-pair { margin-top: 72px; }
+.cs-pair + .cs-pair, .cs-split + .cs-split, .cs-pair + .cs-split, .cs-split + .cs-pair { margin-top: 96px; }
 .cs-pair > div { display: flex; flex-direction: column; gap: 16px; }
 /* BEFORE cards: grey card, pink fading in from the right, red dot, title, one line; the screenshot on the right with
    numbered red outlines drawn over it (not baked into the image) */
@@ -465,7 +465,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-compare:has(input:focus-visible) { outline: 2px solid var(--cs-dark); outline-offset: 3px; }
 .cs-hint { margin-top: 12px; font-size: 13px; color: var(--cs-muted); }
 /* AFTER: the project's accent (--cs-accent); the type stays Inter (--cs-type) */
-.cs-after { display: flex; flex-direction: column; gap: clamp(88px, 12vw, 150px); font-family: var(--cs-type); }   /* every case study uses Inter, never a per-project font */
+.cs-after { display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); font-family: var(--cs-type); }   /* every case study uses Inter, never a per-project font */
 .cs-figure { margin: 0; overflow: hidden; border-radius: var(--radius-glass); background: #f2f2f2; box-shadow: 0 14px 34px rgba(20, 28, 38, 0.12); }
 .cs-figure img { display: block; width: 100%; height: auto; }
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
@@ -522,7 +522,6 @@ button, input, select, textarea { font-family: inherit; }
 .cs-todo { display: inline; padding: 2px 8px; border: 1.5px dashed #b4690e; border-radius: 6px; background: #fff6e0; color: #6b3d05; font-family: var(--cs-type); font-size: 0.92em; font-style: normal; line-height: 1.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .cs-todo b { margin-right: 4px; font-weight: 700; font-size: max(12px, 0.78em); letter-spacing: 0.08em; text-transform: uppercase; color: #8a4f0a; }
 /* context figure + caption */
-.cs-context__fig { margin-top: 64px; max-width: 620px; }   /* a supporting document, not a hero */
 .cs-cap { padding: 12px 16px; font-size: 13px; color: var(--cs-muted); background: #fff; }
 /* process row: three steps joined by arrows */
 .cs-flow { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 40px; counter-reset: f; }
@@ -569,7 +568,6 @@ button, input, select, textarea { font-family: inherit; }
 .cs-tabs__panel:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 6px; border-radius: 6px; }
 .cs-tabs .cs-step::before { display: none; }
 .cs-tabs .cs-step { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); }
-.cs-tabs .cs-screen, .cs-tabs .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
 .cs-tabs .cs-screen__text { max-width: 60ch; }
 .cs-vs__text h4 { font-size: clamp(20px, 2.1vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
 .cs-vs__text p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--cs-muted); max-width: 64ch; }
@@ -589,6 +587,20 @@ button, input, select, textarea { font-family: inherit; }
   .cs-tabs__list::-webkit-scrollbar { display: none; }
   .cs-tabs .cs-step { grid-template-columns: minmax(0, 1fr); }
 }
+/* split: text beside an image (pair, checklist and note sections with an img) */
+.cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.cs-split--flip > .cs-split__text { order: 2; }
+.cs-split__text { display: flex; flex-direction: column; gap: 16px; }
+.cs-split .cs-head { font-size: clamp(24px, 2.4vw, 34px); }   /* shares its row with an image, so one step smaller */
+.cs-split__fig { margin: 0; }
+.cs-split__fig img { max-height: 76vh; width: auto; max-width: 100%; margin-inline: auto; }
+.cs-split .cs-pull { margin-top: 12px; }
+.cs-checks--one { grid-template-columns: minmax(0, 1fr); margin-top: 8px; gap: 0; }
+.cs-checks--one li { padding: 14px 0; }
+.cs-checks--one p { font-size: 15px; }
+.cs-tabs .cs-screen, .cs-tabs .cs-screen:nth-child(even) { grid-template-columns: minmax(240px, 0.64fr) minmax(0, 1.36fr); gap: clamp(24px, 3.5vw, 48px); align-items: center; }
+.cs-tabs .cs-screen__text h3 { font-size: clamp(20px, 1.9vw, 24px); }
+@media (max-width: 720px) { .cs-split, .cs-tabs .cs-screen, .cs-tabs .cs-screen:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .cs-split--flip > .cs-split__text { order: 0; } }
 /* phone player (demo.phone): the clip in a phone-shaped frame beside its numbered story; demo.sound adds a
    'Play with sound' button that replays it once, unmuted */
 .cs-demo--phone { text-align: left; align-items: stretch; }
@@ -1057,9 +1069,9 @@ button, input, select, textarea { font-family: inherit; }
   </template>
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
-<script src="assets/bcan/content.js?v=7"></script>
-<script src="assets/bho/content.js?v=11"></script>
-<script src="assets/contice/content.js?v=3"></script>
+<script src="assets/bcan/content.js?v=8"></script>
+<script src="assets/bho/content.js?v=12"></script>
+<script src="assets/contice/content.js?v=4"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1574,7 +1586,13 @@ class SeasonsScene {
         ${items.map((it, i) => `<div class="cs-tabs__panel" role="tabpanel" id="${sid}-panel-${i}" aria-labelledby="${sid}-tab-${i}" tabindex="0"${i ? ' hidden' : ''}>${panel(it, i)}</div>`).join('')}
       </div>`;
     const plain = t => String(t).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
-    const pair = (o, sid) => `<section class="cs-sec cs-pair" id="${sid}" tabindex="-1" data-cs-reveal>
+    // split: a text column beside one image, so no screen is text alone (context, challenge, checklist, note).
+    // o.flip puts the image on the left; `extra` is markup appended to the text column (a list)
+    const beside = (o, sid, extra = '', cls = '') => `<section class="cs-sec cs-split${o.flip ? ' cs-split--flip' : ''}${cls}" id="${sid}" tabindex="-1">
+        <div class="cs-split__text" data-cs-reveal>${label(o.label)}<h3 class="cs-head">${o.head}</h3>${o.body ? `<p class="cs-body">${o.body}</p>` : ''}${o.pull ? `<p class="cs-pull">${o.pull}</p>` : ''}${extra}</div>
+        <figure class="cs-figure cs-split__fig" data-cs-reveal>${img(o.img, o.w || o.imgW, o.h || o.imgH, o.alt, '(max-width: 720px) 92vw, 700px')}${o.caption ? `<figcaption class="cs-cap">${o.caption}</figcaption>` : ''}</figure></section>`;
+    const nlist = items => `<ol class="cs-checks cs-checks--one">${items.map((t, i) => `<li><span class="cs-checks__n" aria-hidden="true">${i + 1}</span><p>${t}</p></li>`).join('')}</ol>`;
+    const pair = (o, sid) => o.img ? beside(o, sid) : `<section class="cs-sec cs-pair" id="${sid}" tabindex="-1" data-cs-reveal>
         <div>${label(o.label)}<h3 class="cs-head">${o.head}</h3><p class="cs-body">${o.body}</p></div>${o.pull ? `<p class="cs-pull">${o.pull}</p>` : ''}</section>`;
     // outcome pillars: equal columns by default; layout 'strip' puts the 2nd pillar full width on top and splits the other
     // two by their aspect ratios, so both show whole at the same height
@@ -1583,7 +1601,7 @@ class SeasonsScene {
 
     // every section is optional: only what the content file defines is rendered (and listed in the side menu)
     const before = [
-      (C2.context || C2.challenge) && `<div class="cs-sec" id="cs-context" tabindex="-1">${C2.context ? pair(C2.context, 'cs-context-a') : ''}${C2.challenge ? pair(C2.challenge, 'cs-challenge') : ''}${C2.context?.img ? `<figure class="cs-figure cs-context__fig" data-cs-reveal>${img(C2.context.img, C2.context.w, C2.context.h, C2.context.alt, '(max-width: 720px) 92vw, 760px')}${C2.context.caption ? `<figcaption class="cs-cap">${C2.context.caption}</figcaption>` : ''}</figure>` : ''}</div>`,
+      (C2.context || C2.challenge) && `<div class="cs-sec" id="cs-context" tabindex="-1">${C2.context ? pair(C2.context, 'cs-context-a') : ''}${C2.challenge ? pair(C2.challenge, 'cs-challenge') : ''}</div>`,
       PR && `<section class="cs-sec" id="cs-problem" tabindex="-1">${intro(PR)}${PR.layout === 'tabs'
         ? tabs('cs-problem', PR.cards || [], (c, i) => `<span class="cs-tab__n" aria-hidden="true">${i + 1}</span>${plain(c.title)}`, card, 'Flaws')
         : `<div class="cs-cards">${(PR.cards || []).map(card).join('')}</div>`}</section>`,
@@ -1613,9 +1631,9 @@ class SeasonsScene {
       G && `<section class="cs-sec" id="cs-gallery" tabindex="-1">${intro(G)}
             <ol class="cs-gallery${G.items.length === 5 ? ' cs-gallery--5' : ''}" data-cs-reveal>${G.items.map(([t, d, im, w, h, alt], i) => `<li class="cs-pillar"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 520px')}</div><div class="cs-pillar__text"><strong><span class="cs-gallery__n">${String(i + 1).padStart(2, '0')}</span> ${t}</strong><span>${d}</span></div></li>`).join('')}</ol>
           </section>`,
-      K && `<section class="cs-sec" id="cs-checklist" tabindex="-1">${intro(K)}
+      K && (K.img ? beside(K, 'cs-checklist', nlist(K.items)) : `<section class="cs-sec" id="cs-checklist" tabindex="-1">${intro(K)}
             <ol class="cs-checks" data-cs-reveal>${K.items.map((t, i) => `<li><span class="cs-checks__n" aria-hidden="true">${i + 1}</span><p>${t}</p></li>`).join('')}</ol>
-          </section>`,
+          </section>`),
       S && `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
             ${(() => { const step = ([t, d, im, w, h, alt], tag = 'li') => `<${tag} class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 620px')}</figure></${tag}>`;
               return S.layout === 'tabs' ? tabs('cs-system', S.levels || [], ([t]) => plain(t), l => step(l, 'div'), 'Design system levels')
@@ -1637,7 +1655,7 @@ class SeasonsScene {
               return F.layout === 'tabs' ? tabs('cs-final', F.screens || [], sc => plain(sc.name), sc => scr(sc, true), 'Screens')
                 : `<div class="cs-screens">${(F.screens || []).map(sc => scr(sc, false)).join('')}</div>`; })()}
           </section>`,
-      N && `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}${N.cards ? `<div class="cs-trio" data-cs-reveal>${N.cards.map(([t, d], i) => `<div class="cs-trio__card"><span class="cs-trio__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>` : ''}</section>`,
+      N && (N.img ? beside(N, 'cs-note', N.cards ? nlist(N.cards.map(([t, d]) => `<b>${t}</b> ${d}`)) : '') : `<section class="cs-sec" id="cs-note" tabindex="-1">${intro(N)}${N.cards ? `<div class="cs-trio" data-cs-reveal>${N.cards.map(([t, d], i) => `<div class="cs-trio__card"><span class="cs-trio__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>` : ''}</section>`),
       O && `<section class="cs-sec cs-outcome" id="cs-outcome" tabindex="-1">${intro(O)}
             ${pil.length ? `<div class="cs-pillars${strip ? ' cs-pillars--strip' : ''}" style="--n:${pil.length}${strip ? `;--split:${split.toFixed(4)}` : ''}" data-cs-reveal>${pil.map(([t, s, im, w, h, alt]) => `<figure class="cs-pillar" style="margin:0"><div class="cs-pillar__img">${img(im, w, h, alt, '(max-width: 720px) 92vw, 560px')}</div><figcaption class="cs-pillar__text"><strong>${t}</strong><span>${s}</span></figcaption></figure>`).join('')}</div>` : ''}
             ${O.after ? `<p class="cs-body" data-cs-reveal>${O.after}</p>` : ''}
