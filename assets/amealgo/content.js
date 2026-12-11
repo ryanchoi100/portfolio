@@ -15,7 +15,7 @@ window.CASE_STUDIES.amealgo = {
     kicker: 'HCI semester project · Case study',
     title: 'Amealgo · find your community',
     lede: 'A mobile app that helps college students feel <b>less lonely</b> by connecting them through <b>food</b>.',
-    img: 'cover', imgW: 2400, imgH: 1500, alt: 'Five Amealgo screens on green: messages, home, a chicken noodle soup recipe, a community and a profile.',
+    img: 'cover', imgW: 2400, imgH: 1500, alt: 'A grid of Amealgo phones tilted on a pale blue background: pinned and saved recipes, badges, a chicken noodle soup recipe, messages and sign-in.',
   },
   facts: [
     ['Scope', 'Reducing loneliness through food'],
@@ -70,7 +70,7 @@ window.CASE_STUDIES.amealgo = {
     head: 'Mulish, green and white.',
     body: '<b>Mulish</b> in four weights, a deep green with white, and soft grays for surfaces.',
     img: 'design-style', w: 1202, h: 1202,
-    alt: 'Amealgo’s design style: Mulish in Regular, Medium, Semibold and Bold, and a palette of deep green, white, three light greens and three grays.',
+    alt: 'Amealgo’s design style: Mulish in Regular, Medium, Semibold and Bold, and a palette of deep green #307A59, black #000000, three light greens and three grays.',
   },
 
   // usability testing: before and after, from the T8 documentation

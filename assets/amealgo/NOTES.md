@@ -11,6 +11,6 @@
   "Before" phones come from the T8 doc. `apps` and `join-cards` come from the deck.
 - **Walkthrough:** the recording's phone bezel was cropped (the player draws its own), sound removed, and the sign-in
   email field covered from 0.7s to 6.2s.
-- **Design style board:** the green swatch was labelled "#E16F39" (BostonCAN orange) in the source; the exported image relabels it "#307A59" (Inter Regular 28px, as the owner asked).
+- **Design style board:** the green swatch was labelled "#E16F39" (BostonCAN orange) in the source; the exported image relabels it "#307A59" (Inter Regular 28px, as the owner asked), and the black swatch, labelled "#FFFFFF" in the source, reads "#000000".
 - **Left out:** the T2 targets (80% / 60% / 40%) were goals, not results, so they don't appear. The testing outcome is
   the owner's own wording, with no numbers.
