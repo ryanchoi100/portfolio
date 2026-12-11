@@ -9,7 +9,7 @@ window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.amealgo = {
   assets: 'assets/amealgo/',
   theme: { accent: '#307A59' },   // Amealgo's green from its design style; type is Inter, shared by every case study
-  hires: ['cover', 'screens-profile', 'screens-communities', 'screens-chat', 'screens-recipes', 'screens-create', 'design-style'],
+  hires: ['cover', 'screens-profile', 'screens-communities', 'screens-chat', 'screens-recipes', 'screens-create', 'design-style', 'after-chat', 'after-recipes'],
 
   hero: {
     kicker: 'HCI semester project · Case study',
@@ -82,10 +82,10 @@ window.CASE_STUDIES.amealgo = {
     items: [
       { name: 'Chat', head: 'One chat, not two.', body: 'Testers couldn’t tell “Chat” from “Group.” We merged them and put <b>your group</b> at the top of Chat.',
         lofi: ['before-chat', 640, 1000, 'Before: the community with separate Home, Chat and Group tabs, showing the group chat.'],
-        hifi: ['after-chat', 640, 1000, 'After: Home and Chat only, with My Group Chat pinned at the top of Chat.'] },
+        hifi: ['after-chat', 1280, 2000, 'After: Home and Chat only, with My Group Chat pinned at the top of Chat.'] },
       { name: 'My Recipes', head: 'Recipes where people look.', body: 'Testers looked for their recipes on Home, not in Profile. We added <b>My Recipes</b> to Home.',
         lofi: ['before-recipes', 640, 1000, 'Before: the home screen with Popular communities and Recommended for You, and no recipes.'],
-        hifi: ['after-recipes', 640, 1000, 'After: the home screen with a My Recipes row above Popular communities.'] },
+        hifi: ['after-recipes', 1280, 2000, 'After: the home screen with a My Recipes row above Popular communities.'] },
     ],
   },
 

@@ -146,14 +146,19 @@
     "crop": null,
     "pad": null,
     "size": [
-      640,
-      1000
+      1280,
+      2000
     ],
     "files": [
       {
         "file": "after-chat-1200.webp",
-        "w": 640,
-        "h": 1000
+        "w": 1200,
+        "h": 1875
+      },
+      {
+        "file": "after-chat-2400.webp",
+        "w": 1280,
+        "h": 2000
       }
     ]
   },
@@ -178,14 +183,19 @@
     "crop": null,
     "pad": null,
     "size": [
-      640,
-      1000
+      1280,
+      2000
     ],
     "files": [
       {
         "file": "after-recipes-1200.webp",
-        "w": 640,
-        "h": 1000
+        "w": 1200,
+        "h": 1875
+      },
+      {
+        "file": "after-recipes-2400.webp",
+        "w": 1280,
+        "h": 2000
       }
     ]
   },

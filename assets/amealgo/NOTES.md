@@ -7,10 +7,10 @@
 - **Name:** the app is Amealgo; it began as BudgetBite, a grocery-sale tracker (owner's choice).
 - **Role:** team lead and main designer, about 90% of the screens in Figma (owner's words). The rest of the team
   focused on the presentations and documents.
-- **Images:** phones were cut from the Figma boards at their 393 × 852 export size and set on boards. The testing
+- **Images:** phones were cut from the 3x Figma boards (1179 × 2556 each) and set on boards. The testing
   "Before" phones come from the T8 doc. `apps` and `join-cards` come from the deck.
 - **Walkthrough:** the recording's phone bezel was cropped (the player draws its own), sound removed, and the sign-in
   email field covered from 0.7s to 6.2s.
-- **Check:** the team's Design Style board labels the green swatch "#E16F39" (BostonCAN orange). The green is #307A59.
+- **Design style board:** the green swatch was labelled "#E16F39" (BostonCAN orange) in the source; the exported image relabels it "#307A59" (Inter Regular 28px, as the owner asked).
 - **Left out:** the T2 targets (80% / 60% / 40%) were goals, not results, so they don't appear. The testing outcome is
   the owner's own wording, with no numbers.
