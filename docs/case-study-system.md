@@ -14,6 +14,7 @@ images**.
   - `assets/bho/` (BHO · Weather Data Platform): a new product, with no shift, two brand fonts and the AI-process parts (process row, gallery, decisions, lo‑fi/hi‑fi pairs, reflection).
   - `assets/contice/` (contice): three tracks (brand, product, motion), poster tabs and the phone player with sound.
   - `assets/amealgo/` (Amealgo): a team project, with usability-testing before/after pairs, a design style beside its board and a phone walkthrough.
+  - `assets/rainfall/` (Rainfall): a brand identity, with the sketch sheet and pitch cards, a design style board and the wide player with sound.
 
 Any Projects project whose id has an entry in `window.CASE_STUDIES` opens as a full case study. Anything else
 keeps the simple project page.
@@ -61,7 +62,7 @@ this order, and every one except the hero is optional.
 | 6b | `cs-note` | `note` | — | A label, a head and a short body, plus optional `cards` (three numbered cards, `[title, text]`) so a reflection reads in parts. With `img`, the cards become a numbered list beside that image. |
 | 7 | `cs-final` | `final` | Action | The final screens, alternating left and right, or in tabs (`layout:'tabs'`). A screen may add `states: [image, w, h, alt, button label]`, a full board of states behind a "See all" button. |
 | 8 | `cs-outcome` | `outcome` | Result | The result, then image "pillars", each cropped to exactly what its title names. |
-| 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. With `phone: true` it becomes a phone-shaped player beside numbered `steps`, under the label, head and `body`; `sound: true` adds a “Play with sound” button that replays the clip once, unmuted (browsers only allow sound after a tap). |
+| 9 | `cs-demo` | `demo` | — | A muted walkthrough video that autoplays in view, and a closing line. With `phone: true` it becomes a phone-shaped player beside numbered `steps`, under the label, head and `body`; `sound: true` adds a “Play with sound” button that replays the clip once, unmuted (browsers only allow sound after a tap); it works in the wide player too, which then drops its native controls and shows `body` under the head. |
 
 - **Badges on a light accent:** set `theme.onAccent` (for example `#111111`) when white text on the accent is too faint, as on Contice’s taxi yellow.
 - **No `shift`:** the whole page uses the "after" look (white, project accent and font) from the top.
