@@ -241,6 +241,11 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
    left and the cards on the right, so the card has even spacing all round; the title row leaves room for it */
 .popup[data-page="experience"] .popup__bar, .popup[data-page="about"] .popup__bar { top: var(--panel-pad); right: var(--panel-pad); }
 .popup[data-page="experience"] .xp-head { padding-right: 56px; }
+/* Projects: the × fades out while you scroll down and back in when you scroll up (or reach the top);
+   it stays clickable only while shown, and comes back if keyboard focus lands on it */
+.popup[data-page="experience"] .popup__bar { transition: opacity 240ms var(--ease-out), visibility 0s linear 0s; }
+.popup[data-page="experience"][data-xhide] .popup__bar { opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease-out), visibility 0s linear 240ms; }
+.popup[data-page="experience"][data-xhide] .popup__bar:has(:focus-visible) { opacity: 1; visibility: visible; transition: none; }
 /* desktop: two columns of 16:10 cards that run down the page and scroll; the gap between them equals the panel's
    padding, so every image has the same margin to its neighbours. Phones: one column (see the media query). */
 .xp-cards { list-style: none; margin: 0; padding: 0; box-sizing: border-box; display: grid;
@@ -1386,7 +1391,7 @@ class SeasonsScene {
     const finish = () => {
       if (done || this.pgOpen) return; done = true;
       pop.removeEventListener('transitionend', onEnd); clearTimeout(this.popupTimer);
-      pop.dataset.state = 'closed'; pop.querySelector('[data-popup-content]').replaceChildren();
+      pop.dataset.state = 'closed'; delete pop.dataset.xhide; pop.querySelector('[data-popup-content]').replaceChildren();
       this.paperAnims?.forEach(a => a.cancel()); this.paperAnims = null; delete pop.dataset.variant;
       this.xpRO?.disconnect(); this.xpRO = null; this.xpAnims?.forEach(a => a.cancel()); this.xpAnims = null;
       this.xpProject = null; this.xpBusy = false; pop.setAttribute('aria-labelledby', 'popup-title');
@@ -1421,7 +1426,7 @@ class SeasonsScene {
     const xp = pop.querySelector('[data-xp]'); if (!xp) return;
     this.xpRO = new ResizeObserver(() => this.xpLayout(xp)); this.xpRO.observe(xp);
     this.xpLayout(xp);
-    xp.querySelector('.xp-card')?.focus({ preventScroll: true });   // no × here: focus starts on the first project
+    xp.querySelector('.xp-card')?.focus({ preventScroll: true });   // focus starts on the first project
     // filter pills: show only the cards whose data-tags include the chosen one ("all" shows every card)
     const fl = xp.querySelector('[data-xp-filters]');
     fl?.addEventListener('click', e => {
@@ -1433,6 +1438,15 @@ class SeasonsScene {
         li.hidden = !on; li.classList.remove('is-shown'); if (on) { void li.offsetWidth; li.classList.add('is-shown'); }
       });
     });
+    // the × fades out while scrolling down and back in while scrolling up (either scroller: the list or a project)
+    const lastTop = new WeakMap();
+    xp.addEventListener('scroll', e => {
+      const sc = e.target; if (!(sc instanceof Element) || !sc.classList.contains('pop-scroll')) return;
+      const top = sc.scrollTop, prev = lastTop.get(sc) ?? 0, d = top - prev;
+      if (top <= 8 || d < -4) delete pop.dataset.xhide;
+      else if (d > 4) pop.dataset.xhide = '';
+      if (Math.abs(d) > 4 || top <= 8) lastTop.set(sc, top);
+    }, { capture: true, passive: true });
   }
   // the case-study figure: 16:10 like the cards, up to 46% of the panel's width, centred in the page's height
   xpLayout(xp) {
@@ -1465,6 +1479,7 @@ class SeasonsScene {
     const pop = this.rootRef.current?.querySelector('[data-popup]'), xp = pop?.querySelector('[data-xp]');
     const tpl = this.rootRef.current?.querySelector(`template[data-project="${id}"]`);
     if (!xp || !tpl || this.xpProject || this.xpBusy) return;
+    delete pop.dataset.xhide;   // a new view starts at its top, with the × shown
     const lv = xp.querySelector('[data-xp-view="list"]'), pv = xp.querySelector('[data-xp-view="project"]');
     const src = this.xpParts(lv, id); if (!src.title || !src.shot) return;
     const a = src.title.getBoundingClientRect(), s1 = src.shot.getBoundingClientRect(), fa = parseFloat(getComputedStyle(src.title).fontSize);
@@ -1510,6 +1525,7 @@ class SeasonsScene {
   closeProject() {
     const pop = this.rootRef.current?.querySelector('[data-popup]'), xp = pop?.querySelector('[data-xp]');
     if (!xp || !this.xpProject || this.xpBusy) return;
+    delete pop.dataset.xhide;
     const lv = xp.querySelector('[data-xp-view="list"]'), pv = xp.querySelector('[data-xp-view="project"]');
     const title = pv.querySelector('[data-proj-title]'), fig = pv.querySelector('[data-proj-figure]');
     const b = title.getBoundingClientRect(), s2 = fig.getBoundingClientRect(), fb = parseFloat(getComputedStyle(title).fontSize);
