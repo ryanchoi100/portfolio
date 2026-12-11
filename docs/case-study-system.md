@@ -15,6 +15,7 @@ images**.
   - `assets/contice/` (contice): three tracks (brand, product, motion), poster tabs and the phone player with sound.
   - `assets/amealgo/` (Amealgo): a team project, with usability-testing before/after pairs, a design style beside its board and a phone walkthrough.
   - `assets/rainfall/` (Rainfall): a brand identity, with the sketch sheet and pitch cards, a design style board and the wide player with sound.
+  - `assets/recreon/` (Recreon): a second brand identity in Rainfall's layout, with `accentText` for a light green.
 
 Any Projects project whose id has an entry in `window.CASE_STUDIES` opens as a full case study. Anything else
 keeps the simple project page.

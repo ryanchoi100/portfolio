@@ -1,0 +1,102 @@
+{
+  "cover": {
+    "source": "cover.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "cover-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "cover-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "mark": {
+    "source": "mark.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1200,
+      1200
+    ],
+    "files": [
+      {
+        "file": "mark-1200.webp",
+        "w": 1200,
+        "h": 1200
+      }
+    ]
+  },
+  "sketches": {
+    "source": "sketches.jpg",
+    "crop": null,
+    "pad": null,
+    "size": [
+      3016,
+      3016
+    ],
+    "files": [
+      {
+        "file": "sketches-1200.webp",
+        "w": 1200,
+        "h": 1200
+      },
+      {
+        "file": "sketches-2400.webp",
+        "w": 2400,
+        "h": 2400
+      }
+    ]
+  },
+  "design-style": {
+    "source": "style.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1202,
+      1202
+    ],
+    "files": [
+      {
+        "file": "design-style-1200.webp",
+        "w": 1200,
+        "h": 1200
+      },
+      {
+        "file": "design-style-2400.webp",
+        "w": 1202,
+        "h": 1202
+      }
+    ]
+  },
+  "home-screen": {
+    "source": "phone.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1600,
+      1600
+    ],
+    "files": [
+      {
+        "file": "home-screen-1200.webp",
+        "w": 1200,
+        "h": 1200
+      },
+      {
+        "file": "home-screen-2400.webp",
+        "w": 1600,
+        "h": 1600
+      }
+    ]
+  }
+}

@@ -1018,6 +1018,10 @@ button, input, select, textarea { font-family: inherit; }
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(40,53,142,0.42)"><img src="assets/rainfall/cover-1200.webp" srcset="assets/rainfall/cover-1200.webp 1200w, assets/rainfall/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Rainfall</span><small aria-hidden="true">·</small><small>Summer 2025</small></span></span>
               <span class="xp-card__desc">The brand identity for a student-led Python tutoring platform.</span>
             </button></li>
+            <li data-tags="branding"><button class="xp-card" type="button" data-open-project="recreon">
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(0,153,100,0.42)"><img src="assets/recreon/cover-1200.webp" srcset="assets/recreon/cover-1200.webp 1200w, assets/recreon/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Recreon</span><small aria-hidden="true">·</small><small>Summer 2025</small></span></span>
+              <span class="xp-card__desc">The brand identity for an app that connects people through recreational sports.</span>
+            </button></li>
           </ul>
         </div>
       </div>
@@ -1054,6 +1058,11 @@ button, input, select, textarea { font-family: inherit; }
   </template>
   <!-- Rainfall — the full case study. Its copy lives in assets/rainfall/content.js; csRender() builds it into the mount below. -->
   <template data-project="rainfall">
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
+    <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
+  </template>
+  <!-- Recreon — the full case study. Its copy lives in assets/recreon/content.js; csRender() builds it into the mount below. -->
+  <template data-project="recreon">
     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
@@ -1098,6 +1107,7 @@ button, input, select, textarea { font-family: inherit; }
 <script src="assets/contice/content.js?v=4"></script>
 <script src="assets/amealgo/content.js?v=6"></script>
 <script src="assets/rainfall/content.js?v=1"></script>
+<script src="assets/recreon/content.js?v=1"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
