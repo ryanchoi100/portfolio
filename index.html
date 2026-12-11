@@ -237,9 +237,8 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .xp-cards > li[hidden] { display: none; }
 .xp-cards > li.is-shown { animation: xp-in 360ms var(--ease-out) both; }
 @keyframes xp-in { from { opacity: 0; translate: 0 8px; } }
-/* Projects has no × button: Escape or a click outside the panel closes it, and Back leaves a project */
-.popup[data-page="experience"] .popup__bar { display: none; }
-.popup[data-page="experience"] .proj-bar { padding-right: 0; }
+/* Projects keeps the × (top right) like every page; the title row leaves room for it */
+.popup[data-page="experience"] .xp-head { padding-right: 56px; }
 /* desktop: two columns of 16:10 cards that run down the page and scroll; the gap between them equals the panel's
    padding, so every image has the same margin to its neighbours. Phones: one column (see the media query). */
 .xp-cards { list-style: none; margin: 0; padding: 0; box-sizing: border-box; display: grid;
