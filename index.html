@@ -219,18 +219,33 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* grid: four project cards, two to a row (one on phones). Each card is a 16:10 image with a glass name chip on its
    lower left and room underneath for a one-line description, which rises in on hover / focus (always shown on
    touch screens, which cannot hover) */
-.xp-scroll { flex: 1; min-height: 0; margin: 0; padding: 0; overflow: visible; }   /* visible: a lifted card and its shadow are never clipped */
+.xp-scroll { flex: 1; min-height: 0; margin: -8px; padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }   /* scrolls down the page; 8px of room so a lifted card and its shadow are never clipped */
+.xp-scroll::-webkit-scrollbar { display: none; }
+/* header: the page title, then the filter pills (All / Web / Mobile / Branding); it scrolls away with the cards */
+.xp-head { display: flex; flex-direction: column; gap: 18px; padding-bottom: 22px; margin-bottom: var(--panel-pad); border-bottom: 1px solid var(--hairline); }
+.xp-title { margin: 0; font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: var(--lake-ink); }
+.xp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-filter {
+  min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--lake-ink-muted); cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover), box-shadow var(--dur-hover) var(--ease-hover), transform var(--dur-press) var(--ease-out);
+}
+.xp-filter[aria-pressed="true"] { background: rgba(255, 255, 255, 0.72); color: var(--lake-ink); box-shadow: var(--shadow-resting); }
+.xp-filter:active { transform: scale(0.97); }
+.xp-filter:focus-visible { outline: 2px solid var(--lake-ink); outline-offset: 2px; }
+.xp-cards > li[hidden] { display: none; }
+.xp-cards > li.is-shown { animation: xp-in 360ms var(--ease-out) both; }
+@keyframes xp-in { from { opacity: 0; translate: 0 8px; } }
 /* Projects has no × button: Escape or a click outside the panel closes it, and Back leaves a project */
 .popup[data-page="experience"] .popup__bar { display: none; }
 .popup[data-page="experience"] .proj-bar { padding-right: 0; }
-/* desktop: the four images fill the panel's content box as a 2 × 2 grid; the gap between them equals the panel's
-   padding, so every image has the same margin all round, to the panel's edge and to its neighbours. Image
-   proportions adapt to the screen. Phones: one column of 16:10 cards that scrolls (see the media query). */
-.xp-cards { list-style: none; margin: 0; padding: 0; height: 100%; box-sizing: border-box; display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--panel-pad); }
+/* desktop: two columns of 16:10 cards that run down the page and scroll; the gap between them equals the panel's
+   padding, so every image has the same margin to its neighbours. Phones: one column (see the media query). */
+.xp-cards { list-style: none; margin: 0; padding: 0; box-sizing: border-box; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--panel-pad); }
 .xp-cards > li { display: flex; min-height: 0; }
 .xp-card { position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-glass); }
-.xp-card__img { position: relative; width: 100%; flex: 1; min-height: 0; box-shadow: var(--shadow-resting); transition: box-shadow 250ms var(--ease-hover), translate 250ms var(--ease-out); }
+.xp-card__img { position: relative; width: 100%; flex: none; aspect-ratio: 16 / 10; min-height: 0; box-shadow: var(--shadow-resting); transition: box-shadow 250ms var(--ease-hover), translate 250ms var(--ease-out); }
 .xp-card__chip {
   position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px;
   font-size: 13px; line-height: 1.2; text-transform: none; letter-spacing: 0; border-radius: var(--radius-glass);
@@ -280,8 +295,9 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
   .xp-card__chip { left: 6px; bottom: 6px; padding: 4px 8px; }
   .xp-card__chip, .xp-card__chip small, .xp-card__desc { font-size: 12px; }
   /* phones: one column of 16:10 cards that scrolls, each description always shown under its image */
-  .xp-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-  .xp-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; padding: 4px; margin: -4px; }   /* room for the focus ring */
+  .xp-cards { grid-template-columns: minmax(0, 1fr); }
+  .xp-head { gap: 14px; padding-bottom: 16px; }
+  .xp-filter { min-height: 36px; padding: 0 14px; font-size: 14px; }
   .xp-card__img { flex: none; aspect-ratio: 16 / 10; }
   .xp-card__desc { position: static; white-space: normal; padding: 0 2px; }
   .proj-main { padding-top: 24px; }
@@ -722,6 +738,7 @@ button, input, select, textarea { font-family: inherit; }
   .popup__close:active, .pop-button:active { transform: none; }
   .xp-card__img, .proj-back > span { transition-property: box-shadow; }
   .xp-card__desc { translate: none; transition-property: opacity; }
+  .xp-cards > li.is-shown { animation: none; }
   .xp-card:hover .xp-card__img { translate: none; }
   .proj-back:hover > span, .proj-back:active { transform: none; }
   .proj-figure > .shot { transform: none; transition: opacity 150ms ease; }
@@ -963,22 +980,30 @@ button, input, select, textarea { font-family: inherit; }
   <template data-popup-page="experience">
     <div class="xp" data-xp data-view="list">
       <div class="xp-view" data-xp-view="list">
-        <h2 id="popup-title" class="sr-only">Projects</h2>
         <div class="pop-scroll xp-scroll" data-xp-scroll data-reveal>
+          <header class="xp-head">
+            <h2 id="popup-title" class="xp-title">Projects</h2>
+            <div class="xp-filters" role="group" aria-label="Filter projects" data-xp-filters>
+              <button class="xp-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="xp-filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+              <button class="xp-filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+              <button class="xp-filter" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+            </div>
+          </header>
           <ul class="xp-cards">
-            <li><button class="xp-card" type="button" data-open-project="bluehill">
+            <li data-tags="web"><button class="xp-card" type="button" data-open-project="bluehill">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(124,146,150,0.42)"><img src="assets/bho/thumbnail-1200.webp" srcset="assets/bho/thumbnail-1200.webp 1200w, assets/bho/thumbnail-2400.webp 1440w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BHO</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
               <span class="xp-card__desc">A staff tool for entering, reviewing and monitoring Blue Hill Observatory’s weather data.</span>
             </button></li>
-            <li><button class="xp-card" type="button" data-open-project="bcan">
+            <li data-tags="web"><button class="xp-card" type="button" data-open-project="bcan">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>Spring 2026</small></span></span>
               <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for an elderly audience.</span>
             </button></li>
-            <li><button class="xp-card" type="button" data-open-project="contice">
+            <li data-tags="mobile branding"><button class="xp-card" type="button" data-open-project="contice">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(236,196,128,0.42)"><img src="assets/contice/cover-1200.webp" srcset="assets/contice/cover-1200.webp 1200w, assets/contice/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>contice</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
               <span class="xp-card__desc">A 311 noise-complaint app where every complaint becomes a musical note.</span>
             </button></li>
-            <li><button class="xp-card" type="button" data-open-project="amealgo">
+            <li data-tags="mobile"><button class="xp-card" type="button" data-open-project="amealgo">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(208,128,96,0.42)">Image coming · Amealgo<span class="xp-card__chip glass"><span data-xp-title>Amealgo</span></span></span>
               <span class="xp-card__desc">Case study coming soon. Placeholder until the details are added.</span>
             </button></li>
@@ -1411,6 +1436,17 @@ class SeasonsScene {
     this.xpRO = new ResizeObserver(() => this.xpLayout(xp)); this.xpRO.observe(xp);
     this.xpLayout(xp);
     xp.querySelector('.xp-card')?.focus({ preventScroll: true });   // no × here: focus starts on the first project
+    // filter pills: show only the cards whose data-tags include the chosen one ("all" shows every card)
+    const fl = xp.querySelector('[data-xp-filters]');
+    fl?.addEventListener('click', e => {
+      const b = e.target.closest('[data-filter]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      fl.querySelectorAll('[data-filter]').forEach(n => n.setAttribute('aria-pressed', String(n === b)));
+      const f = b.dataset.filter;
+      xp.querySelectorAll('.xp-cards > li').forEach(li => {
+        const on = f === 'all' || (li.dataset.tags || '').split(' ').includes(f);
+        li.hidden = !on; li.classList.remove('is-shown'); if (on) { void li.offsetWidth; li.classList.add('is-shown'); }
+      });
+    });
   }
   // the case-study figure: 16:10 like the cards, up to 46% of the panel's width, centred in the page's height
   xpLayout(xp) {
