@@ -104,7 +104,7 @@ this order, and every one except the hero is optional.
 | Pattern | Class | Layout |
 |---|---|---|
 | Hero | `.cs-hero` | Kicker, a one-line title (`clamp(28px, 4.4vw, 58px)`, `nowrap`), a lede up to 60ch, and a 16:10 cover image with 9px corners and a big soft shadow. |
-| Fact sheet | `.cs-facts` | 3 columns: `1fr max-content 1fr`. The middle one fits its value on one line. A 1px hairline sits on top. |
+| Fact sheet | `.cs-facts` | 3 equal columns (`repeat(3, 1fr)`), so the space between them is even; a long value wraps. A 1px hairline sits on top. |
 | Pair | `.cs-pair` | Two equal columns aligned to the bottom: text on the left, the pull line on the right. 72px between pairs. |
 | Pull line | `.cs-pull` | `clamp(22px, 2.4vw, 30px)` at weight 600, at most 24ch, with a 3px accent rule on the left. |
 | Before card | `.cs-card` | A text column (200–250px) beside the screenshot. The card is grey `#f3f3f3`, fading to pink on the right, with 9px corners. The screenshot bleeds off the right edge. |

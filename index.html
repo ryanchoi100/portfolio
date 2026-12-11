@@ -441,11 +441,10 @@ button, input, select, textarea { font-family: inherit; }
 .cs-hero .proj-lede { font-size: clamp(17px, 1.6vw, 21px); max-width: 60ch; }
 .cs-hero__fig { position: relative; margin: 18px 0 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius-glass); box-shadow: 0 18px 40px rgba(20, 28, 38, 0.16); }
 .cs-hero__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cs-facts { display: grid; grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);   /* the middle column fits the client's name on one line */
+.cs-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));   /* three equal columns, so the space between them is even */
   gap: 22px 28px; position: relative; margin: 0; padding-top: 26px; }   /* the hairline on top is ::before, so it can draw in */
 .cs-facts dt { margin-bottom: 8px; }
 .cs-facts dd { margin: 0; font-size: 15px; line-height: 1.45; }
-.cs-facts div:nth-child(2) dd { white-space: nowrap; }   /* the client's name stays on one line */
 .cs-main .cs-about { margin-top: 32px; }
 /* pull line */
 .cs-pull { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; position: relative; padding-left: 21px; max-width: 24ch; }   /* the 3px orange rule is ::before, so it can draw in */
