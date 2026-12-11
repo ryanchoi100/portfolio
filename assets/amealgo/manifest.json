@@ -1,0 +1,298 @@
+{
+  "cover": {
+    "source": "cover.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "cover-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "cover-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "screens-profile": {
+    "source": "screens-profile.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "screens-profile-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "screens-profile-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "screens-communities": {
+    "source": "screens-communities.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "screens-communities-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "screens-communities-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "screens-chat": {
+    "source": "screens-chat.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "screens-chat-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "screens-chat-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "screens-recipes": {
+    "source": "screens-recipes.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "screens-recipes-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "screens-recipes-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "screens-create": {
+    "source": "screens-create.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "screens-create-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "screens-create-2400.webp",
+        "w": 2400,
+        "h": 1500
+      }
+    ]
+  },
+  "before-chat": {
+    "source": "before-chat.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      640,
+      1000
+    ],
+    "files": [
+      {
+        "file": "before-chat-1200.webp",
+        "w": 640,
+        "h": 1000
+      }
+    ]
+  },
+  "after-chat": {
+    "source": "after-chat.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      640,
+      1000
+    ],
+    "files": [
+      {
+        "file": "after-chat-1200.webp",
+        "w": 640,
+        "h": 1000
+      }
+    ]
+  },
+  "before-recipes": {
+    "source": "before-recipes.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      640,
+      1000
+    ],
+    "files": [
+      {
+        "file": "before-recipes-1200.webp",
+        "w": 640,
+        "h": 1000
+      }
+    ]
+  },
+  "after-recipes": {
+    "source": "after-recipes.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      640,
+      1000
+    ],
+    "files": [
+      {
+        "file": "after-recipes-1200.webp",
+        "w": 640,
+        "h": 1000
+      }
+    ]
+  },
+  "apps": {
+    "source": "image3.jpg",
+    "crop": null,
+    "pad": null,
+    "size": [
+      535,
+      1000
+    ],
+    "files": [
+      {
+        "file": "apps-1200.webp",
+        "w": 535,
+        "h": 1000
+      }
+    ]
+  },
+  "join-cards": {
+    "source": "image6.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      608,
+      396
+    ],
+    "files": [
+      {
+        "file": "join-cards-1200.webp",
+        "w": 608,
+        "h": 396
+      }
+    ]
+  },
+  "sketch-to-hifi": {
+    "source": "frame33.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1170,
+      1170
+    ],
+    "files": [
+      {
+        "file": "sketch-to-hifi-1200.webp",
+        "w": 1170,
+        "h": 1170
+      }
+    ]
+  },
+  "design-style": {
+    "source": "design-style.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      1202,
+      1202
+    ],
+    "files": [
+      {
+        "file": "design-style-1200.webp",
+        "w": 1200,
+        "h": 1200
+      },
+      {
+        "file": "design-style-2400.webp",
+        "w": 1202,
+        "h": 1202
+      }
+    ]
+  },
+  "community-preview": {
+    "source": "9.img",
+    "crop": [
+      13,
+      27,
+      362,
+      784
+    ],
+    "pad": 24,
+    "size": [
+      397,
+      805
+    ],
+    "files": [
+      {
+        "file": "community-preview-1200.webp",
+        "w": 397,
+        "h": 805
+      }
+    ]
+  },
+  "walkthrough-poster": {
+    "source": "wpost.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      600,
+      1236
+    ],
+    "files": [
+      {
+        "file": "walkthrough-poster-1200.webp",
+        "w": 600,
+        "h": 1236
+      }
+    ]
+  }
+}

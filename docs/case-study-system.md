@@ -12,6 +12,8 @@ images**.
 - **Finished examples:**
   - `assets/bcan/` (BCAN · Grant Tracker): a redesign, with the teardown and the grey-to-white shift.
   - `assets/bho/` (BHO · Weather Data Platform): a new product, with no shift, two brand fonts and the AI-process parts (process row, gallery, decisions, lo‑fi/hi‑fi pairs, reflection).
+  - `assets/contice/` (contice): three tracks (brand, product, motion), poster tabs and the phone player with sound.
+  - `assets/amealgo/` (Amealgo): a team project, with usability-testing before/after pairs, a design style beside its board and a phone walkthrough.
 
 Any Projects project whose id has an entry in `window.CASE_STUDIES` opens as a full case study. Anything else
 keeps the simple project page.
@@ -64,7 +66,7 @@ this order, and every one except the hero is optional.
 - **Badges on a light accent:** set `theme.onAccent` (for example `#111111`) when white text on the accent is too faint, as on Contice’s taxi yellow.
 - **No `shift`:** the whole page uses the "after" look (white, project accent and font) from the top.
 - **No `problem`:** if there's no "before" to tear down, drop `problem` and `shift` together.
-- **Text beside an image:** `context`, `challenge`, `checklist` and `note` take `img` (with `w`, `h`, `alt` and an optional `caption`). The text column then sits beside that one image (`flip: true` puts the image on the left), and stacks above it on phones. The rule behind it: nowhere on the page should the screen show only text, so every text block has a picture next to it, and the words stay short (a head, one or two sentences, at most four list items).
+- **Text beside an image:** `context`, `challenge`, `checklist`, `system` and `note` take `img` (with `w`, `h`, `alt` and an optional `caption`). The text column then sits beside that one image (`flip: true` puts the image on the left), and stacks above it on phones. The rule behind it: nowhere on the page should the screen show only text, so every text block has a picture next to it, and the words stay short (a head, one or two sentences, at most four list items).
 - **Tabbed final screens:** in `final` with `layout:'tabs'`, each screen's head and body sit in a narrow column beside its image.
 - **Tabs (`layout: 'tabs'`):** on `problem`, `pairs`, `system` or `final`, the items sit behind a row of pill tabs and show one at a time, so a run of similar blocks becomes one screen the reader steps through. Click or arrow keys (Home and End too) switch tabs, and the new panel fades in (opacity only). On phones the tab row scrolls sideways. Problem tabs are numbered to match the callouts. Use it when a section would otherwise repeat the same block three or more times.
 - **Pairs with text and states:** in tabbed `pairs`, each item can carry `head` and `body` (shown above the pair) and `states: [image, w, h, alt, button label]`, the page's full board of states behind a "See every state" button. This folds the final designs into the lo‑fi → hi‑fi tabs, so a page's lo‑fi appears once.

@@ -1004,8 +1004,8 @@ button, input, select, textarea { font-family: inherit; }
               <span class="xp-card__desc">A 311 noise-complaint app where every complaint becomes a musical note.</span>
             </button></li>
             <li data-tags="mobile"><button class="xp-card" type="button" data-open-project="amealgo">
-              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(208,128,96,0.42)">Image coming · Amealgo<span class="xp-card__chip glass"><span data-xp-title>Amealgo</span></span></span>
-              <span class="xp-card__desc">Case study coming soon. Placeholder until the details are added.</span>
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(48,122,89,0.42)"><img src="assets/amealgo/cover-1200.webp" srcset="assets/amealgo/cover-1200.webp 1200w, assets/amealgo/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Amealgo</span><small aria-hidden="true">·</small><small>Fall 2025</small></span></span>
+              <span class="xp-card__desc">A mobile app that helps college students feel less lonely, connecting them through food.</span>
             </button></li>
           </ul>
         </div>
@@ -1036,27 +1036,10 @@ button, input, select, textarea { font-family: inherit; }
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
+  <!-- Amealgo — the full case study. Its copy lives in assets/amealgo/content.js; csRender() builds it into the mount below. -->
   <template data-project="amealgo">
     <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
-    <div class="pop-scroll proj-scroll" data-proj-scroll>
-      <div class="proj-grid">
-        <div class="proj-main">
-          <header class="proj-head">
-            <p class="proj-kicker" data-proj-in>Project · placeholder</p>
-            <h2 class="proj-title" id="project-title" data-proj-title>Amealgo</h2>
-            <p class="proj-lede" data-proj-in>Full case study <span class="hl">coming soon</span>. This page is a placeholder until the details are added.</p>
-          </header>
-          <section class="proj-sec" data-shot="0" data-proj-in>
-            <p class="proj-kicker">In progress</p>
-            <h3 class="proj-h">The story of Amealgo goes here.</h3>
-            <p>Placeholder text. Replace it with the brief, the process and the outcome.</p>
-          </section>
-        </div>
-        <figure class="proj-figure" data-proj-figure>
-          <div class="shot" style="--tint:rgba(208,128,96,0.42)">Image coming · Amealgo</div>
-        </figure>
-      </div>
-    </div>
+    <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <!-- Playground — opened from the garden. "Assembly": rows of rounded-square logo tiles that overlap and drift
@@ -1097,6 +1080,7 @@ button, input, select, textarea { font-family: inherit; }
 <script src="assets/bcan/content.js?v=8"></script>
 <script src="assets/bho/content.js?v=12"></script>
 <script src="assets/contice/content.js?v=4"></script>
+<script src="assets/amealgo/content.js?v=3"></script>
 <script>
 class SeasonsScene {
   rootRef = { current: null };
@@ -1670,11 +1654,11 @@ class SeasonsScene {
       K && (K.img ? beside(K, 'cs-checklist', nlist(K.items)) : `<section class="cs-sec" id="cs-checklist" tabindex="-1">${intro(K)}
             <ol class="cs-checks" data-cs-reveal>${K.items.map((t, i) => `<li><span class="cs-checks__n" aria-hidden="true">${i + 1}</span><p>${t}</p></li>`).join('')}</ol>
           </section>`),
-      S && `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
+      S && (S.img ? beside(S, 'cs-system') : `<section class="cs-sec" id="cs-system" tabindex="-1">${intro(S)}
             ${(() => { const step = ([t, d, im, w, h, alt], tag = 'li') => `<${tag} class="cs-step" data-cs-reveal><div><h4>${t}</h4><p>${d}</p></div><figure class="cs-figure${h / w > 1.1 ? ' cs-figure--tall' : ''}">${img(im, w, h, alt, '(max-width: 720px) 88vw, 620px')}</figure></${tag}>`;
               return S.layout === 'tabs' ? tabs('cs-system', S.levels || [], ([t]) => plain(t), l => step(l, 'div'), 'Design system levels')
                 : `<ol class="cs-ladder">${(S.levels || []).map(l => step(l)).join('')}</ol>`; })()}
-          </section>`,
+          </section>`),
       V && `<section class="cs-sec" id="cs-pairs" tabindex="-1">${intro(V)}${(() => {
             const vs = (it, tabbed) => { const a1 = it.lofi[1] / it.lofi[2], a2 = it.hifi[1] / it.hifi[2];
               return `<article class="cs-vs" data-cs-reveal>${tabbed ? (it.head ? `<div class="cs-vs__text"><h4>${it.head}</h4>${it.body ? `<p>${it.body}</p>` : ''}</div>` : '') : `<p class="cs-label">${it.name}</p>`}
