@@ -28,7 +28,7 @@ window.CASE_STUDIES.bcan = {
     ['Timeline', 'Jan – Apr 2026'],
     ['Industry', 'Climate action'],
     ['Role', 'Design Lead'],
-    ['Tools', 'FigJam, Figma'],
+    ['Project Manager', 'Alex Choi'],
   ],
   about: 'A Boston coalition working for <b>climate justice and environmental equity</b>.',
 

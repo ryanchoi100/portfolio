@@ -27,7 +27,7 @@ window.CASE_STUDIES.bluehill = {
     ['Timeline', 'Sep – Dec 2026'],
     ['Industry', 'Weather data'],
     ['Role', 'Design Lead'],
-    ['Tools', 'FigJam, Claude Design, Figma, Pinterest, GitHub'],
+    ['Project Manager', 'Janet Liu'],
   ],
   about: 'Blue Hill Observatory has recorded the weather for <b>141 years</b>, much of it read by hand.',
 
