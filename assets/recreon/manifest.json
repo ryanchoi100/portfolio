@@ -1,25 +1,4 @@
 {
-  "cover": {
-    "source": "cover2.png",
-    "crop": null,
-    "pad": null,
-    "size": [
-      2400,
-      1500
-    ],
-    "files": [
-      {
-        "file": "cover-1200.webp",
-        "w": 1200,
-        "h": 750
-      },
-      {
-        "file": "cover-2400.webp",
-        "w": 2400,
-        "h": 1500
-      }
-    ]
-  },
   "mark": {
     "source": "mark.png",
     "crop": null,
@@ -96,6 +75,27 @@
         "file": "logo-2400.webp",
         "w": 1600,
         "h": 1000
+      }
+    ]
+  },
+  "cover-phone": {
+    "source": "cover2.png",
+    "crop": null,
+    "pad": null,
+    "size": [
+      2400,
+      1500
+    ],
+    "files": [
+      {
+        "file": "cover-phone-1200.webp",
+        "w": 1200,
+        "h": 750
+      },
+      {
+        "file": "cover-phone-2400.webp",
+        "w": 2400,
+        "h": 1500
       }
     ]
   }

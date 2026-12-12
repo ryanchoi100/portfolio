@@ -9,13 +9,13 @@ window.CASE_STUDIES.recreon = {
   assets: 'assets/recreon/',
   // Recreon's green is 3.7:1 on white, so labels, fact keys and numbers use a darker green (5.4:1)
   theme: { accent: '#009964', accentText: '#007A50' },   // type is Inter, shared by every case study
-  hires: ['cover', 'sketches', 'design-style', 'logo'],
+  hires: ['cover-phone', 'sketches', 'design-style', 'logo'],
 
   hero: {
     kicker: 'Brand identity · Case study',
     title: 'Recreon · match, chat, play',
     lede: 'A mobile app that connects people through <b>recreational sports</b>. I researched and presented its name, and designed the <b>final logo and animation</b>.',
-    img: 'cover', imgW: 2400, imgH: 1500, alt: 'The Recreon logo on white and in white on green, beside a phone home screen with the green Recreon app icon next to Messages, Photos and Google Maps.',
+    img: 'cover-phone', imgW: 2400, imgH: 1500, alt: 'The Recreon logo on white and in white on green, beside a phone home screen with the green Recreon app icon next to Messages, Photos and Google Maps.',
   },
   facts: [
     ['Scope', 'Brand identity'],
