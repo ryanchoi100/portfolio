@@ -246,14 +246,13 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .popup[data-page="experience"] .popup__bar { transition: opacity 240ms var(--ease-out), visibility 0s linear 0s; }
 .popup[data-page="experience"][data-xhide] .popup__bar { opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease-out), visibility 0s linear 240ms; }
 .popup[data-page="experience"][data-xhide] .popup__bar:has(:focus-visible) { opacity: 1; visibility: visible; transition: none; }
-/* ABOUT INTRO — the logo animation, then the logo's own lines slide off as blades and the cover splits open
+/* ABOUT INTRO — the logo animation, then the logo's own lines slide off and the page fades in under them
    (aboutIntro). The cover sits over the whole panel; the × stays above it so the pop-up can close mid-intro. */
 .popup[data-page="about"] .popup__bar { z-index: 6; }
 .ab-intro { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; cursor: pointer; contain: strict; }
 .ab-cover { position: absolute; inset: 0; background: #fff; }
 .ab-intro video { position: absolute; display: block; background: #fff; }
 .ab-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ab-piece { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
 /* desktop: two columns of 16:10 cards that run down the page and scroll; the gap between them equals the panel's
    padding, so every image has the same margin to its neighbours. Phones: one column (see the media query). */
 .xp-cards { list-style: none; margin: 0; padding: 0; box-sizing: border-box; display: grid;
@@ -1402,11 +1401,11 @@ class SeasonsScene {
   }
   // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
   // inline SVG of assets/about/logo.svg takes its place at the same size and spot. 2) The smile's eye fades. 3) The
-  // logo's two lines slide off along their own paths like blades, each keeping its length: the black R runs down its
+  // logo's two lines slide off along their own paths, each keeping its length: the black R runs down its
   // stem and out the bottom; the green C (one solid line, open only where it passes behind the black) runs out of its lower end, up and
-  // out of the panel, motion-blurred by their speed. Where they pass is a cut. 4) The cover splits along the two cuts
-  // into three soft-edged pieces that slide apart, motion-blurred. Steps 2–4 overlap at a steady speed (linear): blades at
-  // the eye fade's midpoint, the split 0.3s later at the blades' speed, ending with them. All of it plays on every open.
+  // out of the panel, motion-blurred by their speed. 4) As they near the edge, the white cover fades out and the page
+  // fades in under them. The blades start at the eye fade's midpoint and move at a steady speed (linear). All of it
+  // plays on every open.
   // A click skips it; reduced motion skips it entirely. Geometry is in logo units (viewBox 0 0 576 576).
   AB = {
     eye: 'M407.16,212.38c15.95-21.26,37.19-23.18,53.8,0', gtop: 'M544.47,180.71h0c-8.8,0-16.71-5.24-20.29-13.29-29.12-65.47-91.71-112.78-166.04-120.2-11.63-1.16-20.54-10.83-20.54-22.51h0c0-13.46,11.67-23.85,25.06-22.5,90.82,9.12,167.18,67.28,202.17,147.61,6.35,14.59-4.46,30.9-20.37,30.9Z', gbig: 'M545.06,317.53c15.48,0,25.94,15.88,19.76,30.08-38.18,87.6-125.54,148.82-227.22,148.82-130.5,0-237.44-100.9-247.04-228.98-.45-6.19-.7-12.45-.7-18.77,0-20.65,2.53-40.73,7.31-59.92,7.96-32.09,22.19-61.71,41.29-87.49,4.16-5.62,10.81-8.86,17.81-8.86h0c18.28,0,28.94,20.89,17.97,35.51-24.76,33.01-39.75,73.77-40.68,117.98-.03,1.46-.05,2.92-.05,4.39,0,18.44,2.45,36.33,7.04,53.32,23.45,86.86,102.8,150.76,197.05,150.76,84.19,0,156.47-50.97,187.66-123.72,3.41-7.94,11.16-13.14,19.8-13.14h0Z', black: 'M441.76,317.53c18.08,0,27.89,21.18,16.18,34.95-28.95,34.07-72.11,55.67-120.34,55.67-63.27,0-117.84-37.22-143.01-90.97-3.21-6.84-5.94-13.95-8.15-21.28-3.64-12.08,5.49-24.02,18.11-23.99.08,0,.16,0,.25,0,7.86,0,15.53-.83,22.93-2.39,50.61-10.69,88.61-56.09,88.61-110.48,0-6.13-.49-12.14-1.41-18-2.52-15.91-8.33-30.71-16.7-43.67-9.57-14.82-22.5-27.23-37.71-36.12-16.39-9.57-35.42-15.06-55.71-15.06H58.45c-7.54,0-13.65,6.11-13.65,13.65v369.45c0,12.35-10.01,22.36-22.36,22.36h0c-12.35,0-22.36-10.01-22.36-22.36V23.07c0-12.22,9.88-22.14,22.1-22.16,52.35-.1,179.73-.33,182.6-.33,20.83,0,69.82,5.51,111.08,46.78,43.73,43.73,45.54,105.62,45.54,111.7,0,68.91-43.47,127.55-104.18,149.37-6.17,2.22-8.15,10.05-3.85,15,20.44,23.54,50.6,38.42,84.21,38.42,31.82,0,60.51-13.31,80.83-34.67,5.97-6.28,14.39-9.63,23.05-9.63h.28Z',
@@ -1485,54 +1484,18 @@ class SeasonsScene {
     };
     greenDash(0, 0); runB.style.strokeDasharray = `${LR} ${BIG}`;
     const anims = this.abAnims = []; let raf = 0, done = false, timer = 0;
-    // after the video: the eye fades; halfway through, the lines run off (fast); 0.3s later the screen splits, its pieces
-    // moving at the lines' speed and ending with them, so the lines and the white are gone at the same moment
-    const T = { eye: 440, lines: 220, run: 900, gap: 300 }; T.split = T.run - T.gap;
-    const vLine = (bEnd + gEnd) / 2 * S / T.run;   // the lines' speed, px per ms
-    // everything after the video moves at a steady speed (linear), like the logo animation's strokes
+    // after the video: the eye fades; halfway through, the lines run off at a steady speed (linear, like the logo
+    // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
+    const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
     const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
       el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); };
     this.abStop = () => { done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
-    // 4) split: the cover becomes three pieces cut along the two blades' paths, which slide apart
-    const split = () => {
-      if (done) return;
-      const P = p => px(p).map(v => +v.toFixed(2)).join(','), Rp = r * S;
-      // where the tail end's tangent meets the head's exit line, closing the C into one piece
-      const dT = [-Math.sin(rad(A.gTop[1])), Math.cos(rad(A.gTop[1]))], den = dT[0] * -dH[1] + dT[1] * dH[0];
-      const t = ((H1[0] - T0[0]) * -dH[1] + (H1[1] - T0[1]) * dH[0]) / den, X = [T0[0] + dT[0] * t, T0[1] + dT[1] * t];
-      const E = px([H1[0] + dH[0] * (gOut - 30), H1[1] + dH[1] * (gOut - 30)]);
-      // where the R first crosses the circle, coming from the stem
-      let ci = rp.findIndex(p => Math.hypot(p[0] - C[0], p[1] - C[1]) < r); if (ci < 1) ci = 1;
-      const a0 = rp[ci - 1], a1 = rp[ci], f = (Math.hypot(a0[0] - C[0], a0[1] - C[1]) - r) / (Math.hypot(a0[0] - C[0], a0[1] - C[1]) - Math.hypot(a1[0] - C[0], a1[1] - C[1]));
-      const Cx = [a0[0] + (a1[0] - a0[0]) * f, a0[1] + (a1[1] - a0[1]) * f];
-      const disc = `M${P(T0)}A${Rp},${Rp} 0 1 0 ${P(H1)}L${P(X)}Z`;
-      const corner = E[1] <= 0.5 ? '' : `L${W},0`;
-      const left = `M${px([stem[0], 0])[0]},${H}L0,${H}L0,0${corner}L${E.join(',')}L${P(X)}L${P(T0)}A${Rp},${Rp} 0 0 0 ${P(Cx)}` +
-        `${rp.slice(0, ci).reverse().map(p => 'L' + P(p)).join('')}L${px([stem[0], 0])[0]},${H}Z`;
-      const rest = `M0,0H${W}V${H}H0Z${disc}${left}`;
-      // each piece travels at the lines' speed; if that isn't far enough to clear the panel, it fades out as it goes
-      const need = Math.hypot(W, H) * 0.85, D = vLine * T.split, fadeAt = D >= need ? 1 : 0.35, mb = Math.min(12, vLine * 16.7 * 0.3);
-      // each piece eases in/out; its blur grows with its speed (motion blur) and its cut edges stay soft (2px)
-      // each piece is painted once into a canvas, already blurred (soft edges + motion blur; the speed is steady, so the
-      // blur is too) with its soft shadow; then only its transform animates, which the compositor runs on its own.
-      // The blur is a canvas shadow of the shape drawn off-canvas (works in every browser, unlike ctx.filter).
-      const dpr = Math.min(2, devicePixelRatio || 1), OFF = 4 * W;
-      const paint = d => { const c = document.createElement('canvas'); c.className = 'ab-piece'; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
-        const x = c.getContext('2d'), p = new Path2D(d); x.setTransform(dpr, 0, 0, dpr, -OFF * dpr, 0); x.fillStyle = '#fff';
-        x.shadowOffsetX = OFF * dpr;
-        x.shadowColor = 'rgba(20, 28, 38, 0.16)'; x.shadowBlur = 28 * dpr; x.shadowOffsetY = 10 * dpr; x.fill(p, 'evenodd');
-        x.shadowColor = '#fff'; x.shadowBlur = 2 * (2 + mb) * dpr; x.shadowOffsetY = 0; x.fill(p, 'evenodd'); x.fill(p, 'evenodd');
-        return c; };
-      [[left, -0.78, -0.62], [disc, 0.42, -0.9], [rest, 0.62, 0.78]].forEach(([d, x, y]) => {
-        const w = paint(d); el.insertBefore(w, el.querySelector('.ab-svg'));
-        const at = f => `translate(${(x * D * f).toFixed(1)}px,${(y * D * f).toFixed(1)}px)`;
-        anims.push(w.animate([{ offset: 0, transform: at(0), opacity: 1 }, { offset: fadeAt, transform: at(fadeAt), opacity: 1 }, { offset: 1, transform: at(1), opacity: fadeAt < 1 ? 0 : 1 }],
-          { duration: T.split, easing: 'linear', fill: 'forwards' }));
-      });
-      vid?.remove();   // the white cover stays under the pieces for a moment, so their touching edges show no seam
-      anims.push(cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' }));
-      timer = setTimeout(() => { if (!done) { done = true; el.remove(); } }, T.split + 40);
+    // 4) the page fades in: the cover fades out under the lines, then the intro is removed
+    const reveal = () => {
+      if (done) return; vid?.remove();
+      const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
+      a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
     // 3) the blades: both lines slide along their tracks at a steady speed, each keeping its length, blurred by their speed
     const run = () => {
@@ -1549,13 +1512,12 @@ class SeasonsScene {
         if (u < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     };
-    // 2) the SVG takes over from the video; the eye fades, the blades go halfway through it, the split 0.3s after them
+    // 2) the SVG takes over from the video; the eye fades, the blades go halfway through it, the page fades in as they leave
     let swapped = false;
     const swap = () => {
       if (done || swapped) return; swapped = true; clearTimeout(timer); g.style.visibility = 'visible'; if (vid) vid.style.visibility = 'hidden';
-      // the eye fades; the lines go halfway through it; the split follows 0.3s after the lines
       anims.push(el.querySelector('.ab-eye').animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.eye, easing: 'linear', fill: 'forwards' }));
-      setTimeout(run, T.lines); setTimeout(split, T.lines + T.gap);
+      setTimeout(run, T.lines); setTimeout(reveal, T.lines + T.run * T.fadeAt);
     };
     // 1) the video, once; the SVG takes over on its last frame (or after 3s if it never plays)
     if (vid) {
