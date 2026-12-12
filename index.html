@@ -1404,7 +1404,7 @@ class SeasonsScene {
   // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
   // inline SVG of assets/about/logo.svg takes its place at the same size and spot. 2) The smile's eye fades. 3) The
   // logo's two lines slide off along their own paths like blades, each keeping its length: the black R runs down its
-  // stem and out the bottom; the green C (its two arcs as one line, gap included) runs out of its lower end, up and
+  // stem and out the bottom; the green C (one solid line, open only where it passes behind the black) runs out of its lower end, up and
   // out of the panel. Where they pass is a cut. 4) The cover splits along the two cuts into three pieces that slide
   // apart. First open per visit plays it all; later opens skip the video and run faster. A click skips it; reduced
   // motion skips it entirely. Geometry is in logo units (viewBox 0 0 576 576).
@@ -1456,7 +1456,35 @@ class SeasonsScene {
     const Ltop = r * rad(A.gTop[1] - A.gTop[0]), Lgap = r * rad(A.gTop[0] - (A.gBig[0] - 360)), Lbig = r * rad(A.gBig[0] - A.gBig[1]);
     const gOut = toEdge(H1, dH) + 30, gEnd = Ltop + Lgap + Lbig + gOut;
     runG.setAttribute('d', `M${T0}A${r},${r} 0 1 0 ${H1}L${H1[0] + dH[0] * (gOut + 2000)},${H1[1] + dH[1] * (gOut + 2000)}`);
-    runG.style.strokeDasharray = `${Ltop} ${Lgap} ${Lbig} ${BIG}`; runB.style.strokeDasharray = `${LR} ${BIG}`;
+    // the green is one solid line, cut only where it passes behind the black: wherever its centerline comes within GD
+    // of the black's centerline (the logo's own gap, made even all round), with round ends like the logo's
+    const Lg = Ltop + Lgap + Lbig, Larc = r * rad(A.gTop[1] - (A.gBig[1] - 360)), GD = 65, GC = 45.3 / 2;
+    const bp = [...rp].reverse().concat([[stem[0], stem[1] + bExit + 60]]), bl = [0];
+    for (let i = 1; i < bp.length; i++) bl.push(bl[i - 1] + Math.hypot(bp[i][0] - bp[i - 1][0], bp[i][1] - bp[i - 1][1]));
+    const gAt = s => s < Larc ? at(A.gTop[1] - s / r * 180 / Math.PI) : [H1[0] + dH[0] * (s - Larc), H1[1] + dH[1] * (s - Larc)];
+    const near = (p, a0, a1) => {   // is p within GD of the black between track positions a0 and a1?
+      for (let i = 0; i < bp.length - 1; i++) {
+        if (bl[i + 1] < a0 || bl[i] > a1) continue;
+        const L = bl[i + 1] - bl[i] || 1, f0 = Math.max(0, (a0 - bl[i]) / L), f1 = Math.min(1, (a1 - bl[i]) / L);
+        const P = bp[i], Q = bp[i + 1], dx = Q[0] - P[0], dy = Q[1] - P[1];
+        const t = Math.min(f1, Math.max(f0, ((p[0] - P[0]) * dx + (p[1] - P[1]) * dy) / (L * L)));
+        if (Math.hypot(p[0] - P[0] - t * dx, p[1] - P[1] - t * dy) < GD) return true;
+      }
+      return false;
+    };
+    const greenDash = (sg, sb) => {
+      const iv = []; let st = null;
+      for (let s = sg; ; s = Math.min(s + 3, sg + Lg)) {
+        const free = !near(gAt(s), sb, sb + LR);
+        if (free && st === null) st = s;
+        if ((!free || s >= sg + Lg) && st !== null) { iv.push([st === sg ? st : st + GC, free ? s : s - GC]); st = null; }
+        if (s >= sg + Lg) break;
+      }
+      const v = iv.filter(([x, y]) => y > x); if (!v.length) { runG.style.strokeDasharray = `0 ${BIG}`; runG.style.strokeDashoffset = BIG; return; }
+      const arr = []; v.forEach(([x, y], i) => { arr.push(y - x, i < v.length - 1 ? v[i + 1][0] - y : BIG); });
+      runG.style.strokeDasharray = arr.join(' '); runG.style.strokeDashoffset = -v[0][0];
+    };
+    greenDash(0, 0); runB.style.strokeDasharray = `${LR} ${BIG}`;
     cutB.setAttribute('d', runB.getAttribute('d')); cutG.setAttribute('d', runG.getAttribute('d'));
     cutB.style.strokeDasharray = cutG.style.strokeDasharray = `0 ${BIG}`;
     const anims = this.abAnims = []; let raf = 0, done = false, timer = 0;
@@ -1500,7 +1528,7 @@ class SeasonsScene {
       const step = now => { if (done) return;
         const u = Math.min(1, (now - t0) / T.run), e = u * u * (1.6 - 0.6 * u);   // ease-in, still moving at the end
         const sb = bEnd * e, sg = gEnd * e;
-        runB.style.strokeDashoffset = -sb; runG.style.strokeDashoffset = -sg;
+        runB.style.strokeDashoffset = -sb; greenDash(sg, sb);
         cutB.style.strokeDasharray = `${sb} ${BIG}`; cutG.style.strokeDasharray = `${sg} ${BIG}`;
         if (u < 1) raf = requestAnimationFrame(step); else split(); };
       raf = requestAnimationFrame(step);
