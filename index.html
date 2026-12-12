@@ -1403,7 +1403,7 @@ class SeasonsScene {
   // inline SVG of assets/about/logo.svg takes its place at the same size and spot. 2) The smile's eye fades. 3) The
   // logo's two lines slide off along their own paths, each keeping its length: the black R runs down its
   // stem and out the bottom; the green C (one solid line, open only where it passes behind the black) runs out of its lower end, up and
-  // out of the panel, motion-blurred by their speed. 4) As they near the edge, the white cover fades out and the page
+  // out of the panel. 4) As they near the edge, the white cover fades out and the page
   // fades in under them. The blades start at the eye fade's midpoint and move at a steady speed (linear). All of it
   // plays on every open.
   // A click skips it; reduced motion skips it entirely. Geometry is in logo units (viewBox 0 0 576 576).
@@ -1430,14 +1430,12 @@ class SeasonsScene {
       <svg class="ab-svg" viewBox="0 0 ${W} ${H}"><g transform="translate(${ox} ${oy}) scale(${S})" style="visibility:${full ? 'hidden' : 'visible'}">
         <path class="ab-l" fill="#21b685" d="${A.gtop}"/><path class="ab-l" fill="#21b685" d="${A.gbig}"/><path class="ab-l" d="${A.black}"/>
         <path class="ab-eye" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28.09" d="${A.eye}"/>
-        <filter id="ab-mb-b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0"/></filter>
-        <filter id="ab-mb-g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0"/></filter>
-        <path class="ab-run" fill="none" stroke="#000" stroke-width="44.72" stroke-linecap="round" stroke-linejoin="round" filter="url(#ab-mb-b)" style="display:none"/>
-        <path class="ab-run" fill="none" stroke="#21b685" stroke-width="45.3" stroke-linecap="round" filter="url(#ab-mb-g)" style="display:none"/>
+        <path class="ab-run" fill="none" stroke="#000" stroke-width="44.72" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+        <path class="ab-run" fill="none" stroke="#21b685" stroke-width="45.3" stroke-linecap="round" style="display:none"/>
       </g></svg>`;
     content.append(el);
     const g = el.querySelector('g'), cover = el.querySelector('.ab-cover'), vid = el.querySelector('video');
-    const [runB, runG] = el.querySelectorAll('.ab-run'), [mbB, mbG] = el.querySelectorAll('feGaussianBlur');
+    const [runB, runG] = el.querySelectorAll('.ab-run');
     // distance from p along direction d to the panel's edge, in logo units
     const [l0, l1] = [lu([0, 0]), lu([W, H])];
     const toEdge = (p, d) => Math.min(...[d[0] > 0 ? (l1[0] - p[0]) / d[0] : d[0] < 0 ? (l0[0] - p[0]) / d[0] : BIG, d[1] > 0 ? (l1[1] - p[1]) / d[1] : d[1] < 0 ? (l0[1] - p[1]) / d[1] : BIG]);
@@ -1497,18 +1495,15 @@ class SeasonsScene {
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
-    // 3) the blades: both lines slide along their tracks at a steady speed, each keeping its length, blurred by their speed
+    // 3) the blades: both lines slide along their tracks at a steady speed, each keeping its length
     const run = () => {
       if (done) return;
       g.querySelectorAll('.ab-l').forEach(n => n.style.display = 'none'); runB.style.display = runG.style.display = '';
       const t0 = performance.now();
       const step = now => { if (done) return;
-        const u = Math.min(1, (now - t0) / T.run), e = u, v = u < 1 ? 16.7 / T.run * S : 0;   // px per frame per logo unit
+        const u = Math.min(1, (now - t0) / T.run), e = u;
         const sb = bEnd * e, sg = gEnd * e;
         runB.style.strokeDashoffset = -sb; greenDash(sg, sb);
-        const bb = Math.min(10, bEnd * v * 0.3) / S, gb = Math.min(10, gEnd * v * 0.3) / S;   // blur, along each line's way out
-        mbB.setAttribute('stdDeviation', `${(bb * 0.25).toFixed(2)} ${bb.toFixed(2)}`);
-        mbG.setAttribute('stdDeviation', `${(gb * (0.25 + Math.abs(dH[0]))).toFixed(2)} ${(gb * (0.25 + Math.abs(dH[1]))).toFixed(2)}`);
         if (u < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     };

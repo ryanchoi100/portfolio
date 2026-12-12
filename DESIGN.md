@@ -254,7 +254,7 @@ One gently curved corner (`rounded.glass`, 9px) on every glass surface: label, p
 ### About Me Intro (signature)
 *The logo opens the page.* Every time About Me opens, the panel is covered in white and `assets/about/logo-animation.mp4` plays once, untouched (1.9s, muted). It sits centered at 20% of the panel's width (150–260px). On its last frame the video swaps to an inline copy of `assets/about/logo.svg` at the same size and spot. Then:
 - **0ms:** the smile's eye fades out (300ms, linear).
-- **150ms (halfway through the fade):** the two strokes slide off along their own paths at a steady speed (700ms, linear), each keeping its exact length. The black R runs straight down out of the bottom edge. The green C runs along its circle and out along its upper end's direction. The green is one solid line that opens only where it passes behind the black (an even gap, about 65 logo units from the black's centerline, with round ends). Both carry a motion blur matched to their speed.
+- **150ms (halfway through the fade):** the two strokes slide off along their own paths at a steady speed (700ms, linear), each keeping its exact length. The black R runs straight down out of the bottom edge. The green C runs along its circle and out along its upper end's direction. The green is one solid line that opens only where it passes behind the black (an even gap, about 65 logo units from the black's centerline, with round ends).
 - **535ms (as the lines near the edge):** the white cover fades out (400ms, ease-out) and the About page fades in under the lines. The intro is gone about 0.95s after the video.
 
 A click or tap during the intro skips it with a 180ms fade, and closing resets it. Reduced motion: no intro, just the shell's fade.
