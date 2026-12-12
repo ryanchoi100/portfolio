@@ -259,6 +259,16 @@ One gently curved corner (`rounded.glass`, 9px) on every glass surface: label, p
 
 A click or tap during the intro skips it with a 180ms fade, and closing resets it. Reduced motion: no intro, just the shell's fade.
 
+### Software Bubbles (About Me)
+*The tools, as balls you can play with.* A band at the top of About Me (`.ab-field`, clamp(190px, 30vh, 320px) tall, in the page's flow) holds nine official logos: Adobe Illustrator, Photoshop, After Effects, InDesign, Figma, Framer, Webflow, Wix and Squarespace. They're saved locally in `assets/about/icons` (sources in its NOTES.md). Each sits at 54% size in a round ball (clamp(54px, 6.4vw, 84px)). The ball is frost-lit white with the frost edge and the resting shadow, lamplit on hover and lifted while held. These balls are the one exception to "no circles".
+- **Burst:** when the intro fades the page in (or it's skipped), the balls burst from the bottom center of the panel outward in a ring, growing from 40% to full size. They then float up on a soft spring into a staggered grid across the band (about 2s).
+- **Drift:** after that they drift gently, with a faint pull back to their spots so the band stays evenly filled.
+- **Cursor and finger:** the cursor (or a finger pressed on the band) pushes nearby balls away with a soft, springy motion.
+- **Collisions:** balls bump off each other and off the band's edges.
+- **Grab and toss:** any ball can be grabbed and tossed with a mouse or a finger (no page scroll while dragging a ball). A tossed ball drifts home over a few seconds.
+
+The balls stay inside the band, so they never cover text or photos. Only transforms change. Reduced motion: the balls sit still in their spots. Each logo has alt text, and the band is a list labelled "Software I use".
+
 ### Amealgo Case Study
 *Find your community through food.* The Amealgo card ("Amealgo · Fall 2025", an HCI semester project; the app began as BudgetBite) opens the case-study system, built from `assets/amealgo/content.js`, in Amealgo's green `#307A59` with Inter like every case study. There is no teardown or shift. Context sits beside the deck's phone of scattered social apps. The approach (BudgetBite to Amealgo) shows the paper sketches beside their hi-fi versions, with two stat tiles (10 testing tasks, 7 fixes). The app's four features are a numbered list beside the community join cards, and the design style (Mulish, green and white) sits beside its board. Usability testing is before/after pairs in tabs (Chat, My Recipes). Final designs are three-phone boards in tabs (Communities, Chat & groups, Recipes, Create, Profile), with the outcome as the section's line. The reflection is three numbered points beside the community preview, then the prototype walkthrough in the phone player (the sign-in email is covered in the recording). The card's cover is a grid of phones with dark bezels tilted 14.47° on pale blue (#CBDFE2), like contice's.
 

@@ -249,6 +249,17 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* ABOUT INTRO — the logo animation, then the logo's own lines slide off and the page fades in under them
    (aboutIntro). The cover sits over the whole panel; the × stays above it so the pop-up can close mid-intro. */
 .popup[data-page="about"] .popup__bar { z-index: 6; }
+/* SOFTWARE BUBBLES (abBubbles) — a band at the top of About Me; the balls live inside it, so they never cover text or
+   photos. Round on purpose (the one exception to "no circles"): each logo sits in a frost ball. */
+.ab-field { position: relative; z-index: 1; list-style: none; margin: 0 0 clamp(14px, 2.4vh, 26px); padding: 0;
+  height: clamp(190px, 30vh, 320px); --d: clamp(54px, 6.4vw, 84px); touch-action: pan-y; }
+.ab-ball { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); border-radius: 50%; display: grid; place-items: center;
+  background: var(--frost-lit); border: var(--frost-border); box-shadow: var(--shadow-resting); cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none; will-change: transform; transition: box-shadow var(--dur-hover) var(--ease-hover); }
+.ab-ball img { width: 54%; height: 54%; object-fit: contain; pointer-events: none; }
+.ab-ball:hover { box-shadow: var(--shadow-lamplit); }
+.ab-ball.is-held { cursor: grabbing; z-index: 2; box-shadow: var(--shadow-lifted); }
+.ab-field:not(.is-live) .ab-ball { visibility: hidden; }
 .ab-intro { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; cursor: pointer; contain: strict; }
 .ab-cover { position: absolute; inset: 0; background: #fff; }
 .ab-intro video { position: absolute; display: block; background: #fff; }
@@ -922,6 +933,18 @@ button, input, select, textarea { font-family: inherit; }
       <p><span class="hl">UI/UX and brand designer</span> studying Computer Science and Design at <span class="hl">Northeastern University</span>.</p>
     </header>
     <div class="pop-scroll">
+      <!-- software bubbles: official logos (assets/about/icons, see NOTES there), moved by abBubbles(); they stay in this band -->
+      <ul class="ab-field" data-ab-field aria-label="Software I use">
+        <li class="ab-ball"><img src="assets/about/icons/adobe-illustrator.svg" alt="Adobe Illustrator" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/adobe-photoshop.svg" alt="Adobe Photoshop" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/adobe-after-effects.svg" alt="Adobe After Effects" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/adobe-indesign.svg" alt="Adobe InDesign" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/figma.svg" alt="Figma" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/framer.svg" alt="Framer" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/webflow.svg" alt="Webflow" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/wix.svg" alt="Wix" draggable="false"></li>
+        <li class="ab-ball"><img src="assets/about/icons/squarespace.svg" alt="Squarespace" draggable="false"></li>
+      </ul>
       <div class="pop-about">
         <div class="pop-thumb pop-portrait" data-reveal>Portrait</div>
         <div>
@@ -1396,7 +1419,7 @@ class SeasonsScene {
     if (pop.dataset.variant === 'paper') this.revealPaper(pop);
     if (page === 'experience') this.xpInit(pop);
     if (page === 'playground') this.playInit(pop);
-    if (page === 'about') this.aboutIntro(pop);
+    if (page === 'about') { this.abBubbles(pop); this.aboutIntro(pop); }
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
   }
   // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
@@ -1486,12 +1509,12 @@ class SeasonsScene {
     // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
     const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
     const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
-      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); };
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); this.abBurst?.(); };
     this.abStop = () => { done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
     const reveal = () => {
-      if (done) return; vid?.remove();
+      if (done) return; vid?.remove(); this.abBurst?.();
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
@@ -1521,6 +1544,107 @@ class SeasonsScene {
       vid.play().catch(() => { clearTimeout(timer); swap(); });
     } else timer = setTimeout(swap, 140);
   }
+  // SOFTWARE BUBBLES — the logos burst from the bottom centre of the panel in a ring, float up into the band at the top
+  // of About Me ([data-ab-field]) and keep drifting there. Balls are pushed away by the cursor (or a finger), bump off
+  // each other and the band's edges, and can be grabbed and tossed. Positions are ball centres in band coordinates;
+  // only transforms change (60fps). The burst waits for the intro to reveal the page (abBurst). Reduced motion: still
+  // balls in their places, no motion.
+  abBubbles(pop) {
+    const field = pop.querySelector('[data-ab-field]'); if (!field) return;
+    const els = [...field.querySelectorAll('.ab-ball')], n = els.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = field.clientWidth, H = field.clientHeight, r = els[0].offsetWidth / 2;
+    // resting spots: a staggered, slightly jittered grid across the band
+    const spots = () => {
+      const rows = Math.max(1, Math.min(3, Math.floor(H / (r * 2.5)))), cols = Math.ceil(n / rows), out = [];
+      for (let i = 0; i < n; i++) {
+        const row = i % rows, col = Math.floor(i / rows), cw = W / cols, rh = H / rows;
+        const jx = Math.sin(i * 12.9898) * 0.14, jy = Math.cos(i * 78.233) * 0.14;
+        out.push([Math.min(W - r, Math.max(r, cw * (col + 0.5 + (row % 2) * 0.5 + jx))), Math.min(H - r, Math.max(r, rh * (row + 0.5 + jy)))]);
+      }
+      return out;
+    };
+    const B = els.map((el, i) => ({ el, x: 0, y: 0, vx: 0, vy: 0, held: null, inside: false, ph: [i * 1.7, i * 2.3 + 1, 0.6 + (i % 4) * 0.13, 0.5 + (i % 3) * 0.17] }));
+    const draw = (b, s = 1) => { b.el.style.transform = `translate(${(b.x - r).toFixed(2)}px,${(b.y - r).toFixed(2)}px)${s < 1 ? ` scale(${s.toFixed(3)})` : ''}`; };
+    let T = spots();
+    if (still) { B.forEach((b, i) => { [b.x, b.y] = T[i]; draw(b); }); field.classList.add('is-live'); return; }
+    let raf = 0, t0 = 0, last = 0, ptr = null, stopped = false;
+    const local = e => { const q = field.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; };
+    // the cursor (or a finger pressed on the band) pushes balls away
+    const panel = pop.querySelector('[data-popup-panel]');
+    const onMove = e => { if (e.pointerType === 'mouse' || e.buttons) ptr = local(e); };
+    const onLeave = () => { ptr = null; }, onUp = e => { if (e.pointerType !== 'mouse') ptr = null; };
+    panel.addEventListener('pointermove', onMove); panel.addEventListener('pointerleave', onLeave);
+    panel.addEventListener('pointerup', onUp); panel.addEventListener('pointercancel', onUp);
+    // grab and toss
+    B.forEach(b => {
+      b.el.addEventListener('pointerdown', e => {
+        if (!t0) return; e.preventDefault(); b.el.setPointerCapture(e.pointerId);
+        const [px, py] = local(e); b.held = { id: e.pointerId, dx: b.x - px, dy: b.y - py, hx: [], t: performance.now() };
+        b.inside = true; b.el.classList.add('is-held');
+      });
+      b.el.addEventListener('pointermove', e => {
+        const h = b.held; if (!h || h.id !== e.pointerId) return;
+        const [px, py] = local(e), now = performance.now();
+        h.hx.push([px + h.dx, py + h.dy, now]); while (h.hx.length > 5) h.hx.shift();
+      });
+      const drop = e => {
+        const h = b.held; if (!h || h.id !== e.pointerId) return;
+        const a = h.hx[0], z = h.hx[h.hx.length - 1];
+        if (a && z && z[2] - a[2] > 0 && performance.now() - z[2] < 80) { const k = 16.7 / (z[2] - a[2]); b.vx = (z[0] - a[0]) * k; b.vy = (z[1] - a[1]) * k; }
+        const sp = Math.hypot(b.vx, b.vy); if (sp > 34) { b.vx *= 34 / sp; b.vy *= 34 / sp; }
+        b.held = null; b.el.classList.remove('is-held');
+      };
+      b.el.addEventListener('pointerup', drop); b.el.addEventListener('pointercancel', drop);
+    });
+    const ro = new ResizeObserver(() => { W = field.clientWidth; H = field.clientHeight; r = els[0].offsetWidth / 2; T = spots(); });
+    ro.observe(field);
+    const step = now => {
+      if (stopped) return;
+      const dt = Math.min(2, (now - last) / 16.67); last = now; const t = now - t0;
+      const gather = t < 2200, kSpring = gather ? Math.max(0.0005, 0.012 * Math.min(1, Math.max(0, (t - 260) / 600))) : 0.0005;   // then a faint pull home keeps them spread
+      const damp = Math.pow(gather ? 0.9 : 0.985, dt);
+      for (let i = 0; i < n; i++) {
+        const b = B[i];
+        if (b.held) { const z = b.held.hx[b.held.hx.length - 1]; if (z) { b.vx = (z[0] - b.x) / dt; b.vy = (z[1] - b.y) / dt; b.x = z[0]; b.y = z[1]; } continue; }
+        let ax = 0, ay = 0;
+        if (kSpring) { ax += (T[i][0] - b.x) * kSpring; ay += (T[i][1] - b.y) * kSpring; }
+        if (!gather) { const s = t / 1000, [p1, p2, w1, w2] = b.ph; ax += Math.sin(s * w1 + p1) * 0.01; ay += Math.cos(s * w2 + p2) * 0.01; }
+        if (ptr) { const dx = b.x - ptr[0], dy = b.y - ptr[1], d = Math.hypot(dx, dy) || 1, R = r * 2.6;
+          if (d < R) { const f = (1 - d / R) * 1.1; ax += dx / d * f; ay += dy / d * f; } }
+        b.vx = (b.vx + ax * dt) * damp; b.vy = (b.vy + ay * dt) * damp;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+      }
+      // bump off each other (a held ball doesn't give way)
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = B[i], c = B[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), m = 2 * r;
+        if (d >= m || d === 0) continue;
+        const nx = dx / d, ny = dy / d, o = m - d, wa = a.held ? 0 : c.held ? 1 : 0.5, wc = 1 - wa;
+        a.x -= nx * o * wa; a.y -= ny * o * wa; c.x += nx * o * wc; c.y += ny * o * wc;
+        const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+        if (rv < 0) { const j2 = -1.8 * rv; a.vx -= nx * j2 * wa; a.vy -= ny * j2 * wa; c.vx += nx * j2 * wc; c.vy += ny * j2 * wc; }
+      }
+      // the band's edges (once a ball has risen into it)
+      for (const b of B) {
+        if (!b.inside && b.y + r <= H) b.inside = true;
+        if (!b.inside) continue;
+        if (b.x < r) { b.x = r; b.vx = Math.abs(b.vx) * 0.7; } else if (b.x > W - r) { b.x = W - r; b.vx = -Math.abs(b.vx) * 0.7; }
+        if (b.y < r) { b.y = r; b.vy = Math.abs(b.vy) * 0.7; } else if (b.y > H - r) { b.y = H - r; b.vy = -Math.abs(b.vy) * 0.7; }
+      }
+      const s = Math.min(1, t / 320), sc = 0.4 + 0.6 * (1 - Math.pow(1 - s, 3));
+      B.forEach(b => draw(b, sc));
+      raf = requestAnimationFrame(step);
+    };
+    // the burst: from the bottom centre of the visible panel, outward in a ring, then up into the band
+    this.abBurst = () => {
+      if (t0 || stopped) return;
+      const sc = field.closest('.pop-scroll'), sy = (sc ? sc.getBoundingClientRect().bottom : field.getBoundingClientRect().bottom) - field.getBoundingClientRect().top - r * 1.2;
+      const ring = Math.min(W * 0.28, 170), v0 = ring / 10;
+      B.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; b.x = W / 2; b.y = sy; b.vx = Math.cos(a) * v0; b.vy = Math.sin(a) * v0; draw(b, 0.4); });
+      field.classList.add('is-live'); t0 = last = performance.now(); raf = requestAnimationFrame(step);
+    };
+    this.abBubStop = () => { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); panel.removeEventListener('pointermove', onMove); panel.removeEventListener('pointerleave', onLeave);
+      panel.removeEventListener('pointerup', onUp); panel.removeEventListener('pointercancel', onUp); };
+  }
   // RESUME REVEAL — the whole page fades in while zooming gently from 94% to full size, its shadow a beat behind
   // (transform and opacity only, expo ease-out). Reduced motion: no zoom; the shell's 150ms fade shows it.
   revealPaper(pop) {
@@ -1547,7 +1671,7 @@ class SeasonsScene {
       this.xpProject = null; this.xpBusy = false; pop.setAttribute('aria-labelledby', 'popup-title');
       this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
       this.playStop(pop);
-      this.abStop?.(); this.abStop = null; this.abAnims = null;
+      this.abStop?.(); this.abStop = null; this.abAnims = null; this.abBubStop?.(); this.abBubStop = null; this.abBurst = null;
       delete el.querySelector('[data-scene-nav]')?.dataset.held; // focus is back on the nav, so :focus-within keeps it shown
     };
     const onEnd = e => { if (e.target === pop && e.propertyName === 'opacity') finish(); };
