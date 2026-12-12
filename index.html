@@ -246,6 +246,15 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .popup[data-page="experience"] .popup__bar { transition: opacity 240ms var(--ease-out), visibility 0s linear 0s; }
 .popup[data-page="experience"][data-xhide] .popup__bar { opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease-out), visibility 0s linear 240ms; }
 .popup[data-page="experience"][data-xhide] .popup__bar:has(:focus-visible) { opacity: 1; visibility: visible; transition: none; }
+/* ABOUT INTRO — the logo animation, then the logo's own lines slide off as blades and the cover splits open
+   (aboutIntro). The cover sits over the whole panel; the × stays above it so the pop-up can close mid-intro. */
+.popup[data-page="about"] .popup__bar { z-index: 6; }
+.ab-intro { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; cursor: pointer; contain: strict; }
+.ab-cover { position: absolute; inset: 0; background: #fff; }
+.ab-intro video { position: absolute; display: block; background: #fff; }
+.ab-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ab-piece { position: absolute; inset: 0; will-change: transform; filter: drop-shadow(0 10px 28px rgba(20, 28, 38, 0.16)); }
+.ab-piece > div { position: absolute; inset: 0; background: #fff; }
 /* desktop: two columns of 16:10 cards that run down the page and scroll; the gap between them equals the panel's
    padding, so every image has the same margin to its neighbours. Phones: one column (see the media query). */
 .xp-cards { list-style: none; margin: 0; padding: 0; box-sizing: border-box; display: grid;
@@ -1389,7 +1398,126 @@ class SeasonsScene {
     if (pop.dataset.variant === 'paper') this.revealPaper(pop);
     if (page === 'experience') this.xpInit(pop);
     if (page === 'playground') this.playInit(pop);
+    if (page === 'about') this.aboutIntro(pop);
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
+  }
+  // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
+  // inline SVG of assets/about/logo.svg takes its place at the same size and spot. 2) The smile's eye fades. 3) The
+  // logo's two lines slide off along their own paths like blades, each keeping its length: the black R runs down its
+  // stem and out the bottom; the green C (its two arcs as one line, gap included) runs out of its lower end, up and
+  // out of the panel. Where they pass is a cut. 4) The cover splits along the two cuts into three pieces that slide
+  // apart. First open per visit plays it all; later opens skip the video and run faster. A click skips it; reduced
+  // motion skips it entirely. Geometry is in logo units (viewBox 0 0 576 576).
+  AB = {
+    eye: 'M407.16,212.38c15.95-21.26,37.19-23.18,53.8,0', gtop: 'M544.47,180.71h0c-8.8,0-16.71-5.24-20.29-13.29-29.12-65.47-91.71-112.78-166.04-120.2-11.63-1.16-20.54-10.83-20.54-22.51h0c0-13.46,11.67-23.85,25.06-22.5,90.82,9.12,167.18,67.28,202.17,147.61,6.35,14.59-4.46,30.9-20.37,30.9Z', gbig: 'M545.06,317.53c15.48,0,25.94,15.88,19.76,30.08-38.18,87.6-125.54,148.82-227.22,148.82-130.5,0-237.44-100.9-247.04-228.98-.45-6.19-.7-12.45-.7-18.77,0-20.65,2.53-40.73,7.31-59.92,7.96-32.09,22.19-61.71,41.29-87.49,4.16-5.62,10.81-8.86,17.81-8.86h0c18.28,0,28.94,20.89,17.97,35.51-24.76,33.01-39.75,73.77-40.68,117.98-.03,1.46-.05,2.92-.05,4.39,0,18.44,2.45,36.33,7.04,53.32,23.45,86.86,102.8,150.76,197.05,150.76,84.19,0,156.47-50.97,187.66-123.72,3.41-7.94,11.16-13.14,19.8-13.14h0Z', black: 'M441.76,317.53c18.08,0,27.89,21.18,16.18,34.95-28.95,34.07-72.11,55.67-120.34,55.67-63.27,0-117.84-37.22-143.01-90.97-3.21-6.84-5.94-13.95-8.15-21.28-3.64-12.08,5.49-24.02,18.11-23.99.08,0,.16,0,.25,0,7.86,0,15.53-.83,22.93-2.39,50.61-10.69,88.61-56.09,88.61-110.48,0-6.13-.49-12.14-1.41-18-2.52-15.91-8.33-30.71-16.7-43.67-9.57-14.82-22.5-27.23-37.71-36.12-16.39-9.57-35.42-15.06-55.71-15.06H58.45c-7.54,0-13.65,6.11-13.65,13.65v369.45c0,12.35-10.01,22.36-22.36,22.36h0c-12.35,0-22.36-10.01-22.36-22.36V23.07c0-12.22,9.88-22.14,22.1-22.16,52.35-.1,179.73-.33,182.6-.33,20.83,0,69.82,5.51,111.08,46.78,43.73,43.73,45.54,105.62,45.54,111.7,0,68.91-43.47,127.55-104.18,149.37-6.17,2.22-8.15,10.05-3.85,15,20.44,23.54,50.6,38.42,84.21,38.42,31.82,0,60.51-13.31,80.83-34.67,5.97-6.28,14.39-9.63,23.05-9.63h.28Z',
+    // the R's centerline, stem bottom → corner → top bar → bowl → cusp → tail (traced from logo.svg's outline)
+    r: [22.4,429.3,22.4,22.94,190.5,23.25,192.25,23.5,196.25,23.5,198,23.75,204,24,218.25,25.25,228.75,26.5,233.75,27.39,242,29.36,249.25,31.54,252.75,32.79,261,36.18,271.25,41.43,280,46.82,287,51.93,294.5,58.25,303.75,67.5,307.82,72.25,311.14,76.5,316.75,84.75,318.89,88.25,322.32,94.5,325.39,101,329.18,110.5,330.93,115.75,332.93,123,335.14,134,336.5,145.75,337.75,159.75,337.75,162,336.75,173.5,335.75,182.25,334.89,187.75,333.11,195.75,329.93,206.25,326.71,214.5,323.93,220.5,320.21,227.5,313.93,237.5,307.82,245.5,302.75,251.5,295.75,258.5,290.5,263.07,284.25,268.11,275.5,274,268.5,278.07,262.5,281.07,256.5,283.71,250.64,285.91,206,295,231.86,328.13,232.43,330.25,233.68,334.5,234.54,336.5,235.86,338.5,238,341,246.75,349.75,254,355.86,261.75,361.5,266.75,364.71,274.25,368.89,279.25,371.32,287.75,374.96,295,377.46,301.75,379.36,307.25,380.61,311.75,381.39,320.5,382.5,337,384,344.75,383.5,354.75,382.5,363.5,381.39,368.75,380.39,373.5,379.32,380,377.46,387.25,374.96,392.5,372.82,398.75,369.93,406,366,413.25,361.5,418,358.11,420.75,356.11,426.5,351.25,439.75,338.5],
+    c: [337.6, 249.4], cr: 225.85,          // the C's circle: centre and centerline radius
+    gTop: [-84.26, -23.84], gBig: [216.26, 23.74],   // the two green arcs' centerline end angles (degrees)
+    vid: { size: 720, x: 205, y: 224, s: 0.548 },     // where the logo sits in the video frame (px) and its scale
+  };
+  abSeen = false;
+  aboutIntro(pop) {
+    const panel = pop.querySelector('[data-popup-panel]'), content = pop.querySelector('[data-popup-content]');
+    if (!panel || !content || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let seen = this.abSeen; try { seen = seen || sessionStorage.getItem('abIntro') === '1'; } catch (e) {}
+    const full = !seen; this.abSeen = true; try { sessionStorage.setItem('abIntro', '1'); } catch (e) {}
+    const A = this.AB, NS = 'http://www.w3.org/2000/svg', W = panel.clientWidth, H = panel.clientHeight;
+    const rad = d => d * Math.PI / 180, BIG = 1e5;
+    // logo size: about a fifth of the panel's width, 150–260px; centred in the panel
+    const k = Math.min(260, Math.max(150, W * 0.2)) / 312, vs = A.vid.size * k;
+    const vx = (W - vs) / 2, vy = (H - vs) / 2, ox = vx + A.vid.x * k, oy = vy + A.vid.y * k, S = A.vid.s * k;
+    const px = ([x, y]) => [ox + x * S, oy + y * S], lu = ([x, y]) => [(x - ox) / S, (y - oy) / S];
+    const el = document.createElement('div'); el.className = 'ab-intro'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<div class="ab-cover"></div>${full ? `<video src="assets/about/logo-animation.mp4" muted playsinline preload="auto" width="${vs}" height="${vs}" style="left:${vx}px;top:${vy}px;width:${vs}px;height:${vs}px"></video>` : ''}
+      <svg class="ab-svg" viewBox="0 0 ${W} ${H}"><g transform="translate(${ox} ${oy}) scale(${S})" style="visibility:${full ? 'hidden' : 'visible'}">
+        <path class="ab-l" fill="#21b685" d="${A.gtop}"/><path class="ab-l" fill="#21b685" d="${A.gbig}"/><path class="ab-l" d="${A.black}"/>
+        <path class="ab-eye" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28.09" d="${A.eye}"/>
+        <path class="ab-cut" fill="none" stroke="rgba(30,34,40,0.55)" stroke-width="${1.4 / S}"/><path class="ab-cut" fill="none" stroke="rgba(30,34,40,0.55)" stroke-width="${1.4 / S}"/>
+        <path class="ab-run" fill="none" stroke="#000" stroke-width="44.72" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
+        <path class="ab-run" fill="none" stroke="#21b685" stroke-width="45.3" stroke-linecap="round" style="display:none"/>
+      </g></svg>`;
+    content.append(el);
+    const g = el.querySelector('g'), cover = el.querySelector('.ab-cover'), vid = el.querySelector('video');
+    const [cutB, cutG] = el.querySelectorAll('.ab-cut'), [runB, runG] = el.querySelectorAll('.ab-run');
+    // distance from p along direction d to the panel's edge, in logo units
+    const [l0, l1] = [lu([0, 0]), lu([W, H])];
+    const toEdge = (p, d) => Math.min(...[d[0] > 0 ? (l1[0] - p[0]) / d[0] : d[0] < 0 ? (l0[0] - p[0]) / d[0] : BIG, d[1] > 0 ? (l1[1] - p[1]) / d[1] : d[1] < 0 ? (l0[1] - p[1]) / d[1] : BIG]);
+    // black track: tail → … → stem bottom, then straight down past the bottom edge
+    const rp = []; for (let i = 0; i < A.r.length; i += 2) rp.push([A.r[i], A.r[i + 1]]);
+    const seg = rp.slice(1).map((p, i) => Math.hypot(p[0] - rp[i][0], p[1] - rp[i][1])), LR = seg.reduce((a, b) => a + b, 0);
+    const stem = rp[0], bExit = l1[1] - stem[1] + 30;
+    runB.setAttribute('d', `M${[...rp].reverse().map(p => p.join(',')).join('L')}L${stem[0]},${stem[1] + bExit + 60}`);
+    const bEnd = LR + bExit;
+    // green track: the top arc's free end → round the circle (through the gap behind the R) → the lower end, then out
+    // along that end's tangent; the dash pattern keeps the gap
+    const C = A.c, r = A.cr, at = a => [C[0] + r * Math.cos(rad(a)), C[1] + r * Math.sin(rad(a))];
+    const T0 = at(A.gTop[1]), H1 = at(A.gBig[1]), dH = [Math.sin(rad(A.gBig[1])), -Math.cos(rad(A.gBig[1]))];
+    const Ltop = r * rad(A.gTop[1] - A.gTop[0]), Lgap = r * rad(A.gTop[0] - (A.gBig[0] - 360)), Lbig = r * rad(A.gBig[0] - A.gBig[1]);
+    const gOut = toEdge(H1, dH) + 30, gEnd = Ltop + Lgap + Lbig + gOut;
+    runG.setAttribute('d', `M${T0}A${r},${r} 0 1 0 ${H1}L${H1[0] + dH[0] * (gOut + 2000)},${H1[1] + dH[1] * (gOut + 2000)}`);
+    runG.style.strokeDasharray = `${Ltop} ${Lgap} ${Lbig} ${BIG}`; runB.style.strokeDasharray = `${LR} ${BIG}`;
+    cutB.setAttribute('d', runB.getAttribute('d')); cutG.setAttribute('d', runG.getAttribute('d'));
+    cutB.style.strokeDasharray = cutG.style.strokeDasharray = `0 ${BIG}`;
+    const anims = this.abAnims = []; let raf = 0, done = false, timer = 0;
+    const T = full ? { eye: 220, run: 760, split: 720 } : { eye: 120, run: 460, split: 480 };
+    const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); };
+    this.abStop = () => { done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
+    el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
+    // 4) split: the cover becomes three pieces cut along the two trails, which slide apart
+    const split = () => {
+      if (done) return;
+      const P = p => px(p).map(v => +v.toFixed(2)).join(','), Rp = r * S;
+      // where the tail end's tangent meets the head's exit line, closing the C into one piece
+      const dT = [-Math.sin(rad(A.gTop[1])), Math.cos(rad(A.gTop[1]))], den = dT[0] * -dH[1] + dT[1] * dH[0];
+      const t = ((H1[0] - T0[0]) * -dH[1] + (H1[1] - T0[1]) * dH[0]) / den, X = [T0[0] + dT[0] * t, T0[1] + dT[1] * t];
+      const E = px([H1[0] + dH[0] * (gOut - 30), H1[1] + dH[1] * (gOut - 30)]);
+      // where the R first crosses the circle, coming from the stem
+      let ci = rp.findIndex(p => Math.hypot(p[0] - C[0], p[1] - C[1]) < r); if (ci < 1) ci = 1;
+      const a0 = rp[ci - 1], a1 = rp[ci], f = (Math.hypot(a0[0] - C[0], a0[1] - C[1]) - r) / (Math.hypot(a0[0] - C[0], a0[1] - C[1]) - Math.hypot(a1[0] - C[0], a1[1] - C[1]));
+      const Cx = [a0[0] + (a1[0] - a0[0]) * f, a0[1] + (a1[1] - a0[1]) * f];
+      const disc = `M${P(T0)}A${Rp},${Rp} 0 1 0 ${P(H1)}L${P(X)}Z`;
+      const corner = E[1] <= 0.5 ? '' : `L${W},0`;
+      const left = `M${px([stem[0], 0])[0]},${H}L0,${H}L0,0${corner}L${E.join(',')}L${P(X)}L${P(T0)}A${Rp},${Rp} 0 0 0 ${P(Cx)}` +
+        `${rp.slice(0, ci).reverse().map(p => 'L' + P(p)).join('')}L${px([stem[0], 0])[0]},${H}Z`;
+      const rest = `M0,0H${W}V${H}H0Z${disc}${left}`;
+      const D = Math.hypot(W, H) * 0.85, ease = 'cubic-bezier(0.65, 0, 0.25, 1)';
+      [[left, -0.78, -0.62], [disc, 0.42, -0.9], [rest, 0.62, 0.78]].forEach(([d, x, y]) => {
+        const w = document.createElement('div'); w.className = 'ab-piece'; w.innerHTML = '<div></div>';
+        w.firstChild.style.clipPath = `path(evenodd, "${d}")`; el.insertBefore(w, el.querySelector('.ab-svg'));
+        anims.push(w.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${x * D}px,${y * D}px)` }], { duration: T.split, easing: ease, fill: 'forwards' }));
+      });
+      cover.remove(); vid?.remove();
+      anims.push(el.querySelector('.ab-svg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }));
+      timer = setTimeout(() => { if (!done) { done = true; el.remove(); } }, T.split + 40);
+    };
+    // 3) the blades: both lines slide along their tracks, speeding up, each keeping its length
+    const run = () => {
+      if (done) return;
+      g.querySelectorAll('.ab-l').forEach(n => n.style.display = 'none'); runB.style.display = runG.style.display = '';
+      const t0 = performance.now();
+      const step = now => { if (done) return;
+        const u = Math.min(1, (now - t0) / T.run), e = u * u * (1.6 - 0.6 * u);   // ease-in, still moving at the end
+        const sb = bEnd * e, sg = gEnd * e;
+        runB.style.strokeDashoffset = -sb; runG.style.strokeDashoffset = -sg;
+        cutB.style.strokeDasharray = `${sb} ${BIG}`; cutG.style.strokeDasharray = `${sg} ${BIG}`;
+        if (u < 1) raf = requestAnimationFrame(step); else split(); };
+      raf = requestAnimationFrame(step);
+    };
+    // 2) the eye fades, then the blades go
+    let swapped = false;
+    const swap = () => {
+      if (done || swapped) return; swapped = true; clearTimeout(timer); g.style.visibility = 'visible'; if (vid) vid.style.visibility = 'hidden';
+      const a = el.querySelector('.ab-eye').animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.eye, easing: 'ease-out', fill: 'forwards' });
+      anims.push(a); a.finished.then(run, () => {});
+    };
+    // 1) the video, once; the SVG takes over on its last frame (or after 3s if it never plays)
+    if (vid) {
+      vid.addEventListener('ended', swap, { once: true });
+      timer = setTimeout(swap, 3200);
+      vid.play().catch(() => { clearTimeout(timer); swap(); });
+    } else timer = setTimeout(swap, 140);
   }
   // RESUME REVEAL — the whole page fades in while zooming gently from 94% to full size, its shadow a beat behind
   // (transform and opacity only, expo ease-out). Reduced motion: no zoom; the shell's 150ms fade shows it.
@@ -1417,6 +1545,7 @@ class SeasonsScene {
       this.xpProject = null; this.xpBusy = false; pop.setAttribute('aria-labelledby', 'popup-title');
       this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
       this.playStop(pop);
+      this.abStop?.(); this.abStop = null; this.abAnims = null;
       delete el.querySelector('[data-scene-nav]')?.dataset.held; // focus is back on the nav, so :focus-within keeps it shown
     };
     const onEnd = e => { if (e.target === pop && e.propertyName === 'opacity') finish(); };
