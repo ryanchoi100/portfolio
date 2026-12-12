@@ -9,13 +9,13 @@ window.CASE_STUDIES.recreon = {
   assets: 'assets/recreon/',
   // Recreon's green is 3.7:1 on white, so labels, fact keys and numbers use a darker green (5.4:1)
   theme: { accent: '#009964', accentText: '#007A50' },   // type is Inter, shared by every case study
-  hires: ['cover', 'sketches', 'design-style', 'home-screen'],
+  hires: ['cover', 'sketches', 'design-style', 'logo'],
 
   hero: {
     kicker: 'Brand identity · Case study',
     title: 'Recreon · match, chat, play',
     lede: 'A mobile app that connects people through <b>recreational sports</b>. I researched and presented its name, and designed the <b>final logo and animation</b>.',
-    img: 'cover', imgW: 2400, imgH: 1500, alt: 'The Recreon logo three ways: the wordmark with “Match · Chat · Play” on white, the same in white on green, and the green app icon on light gray.',
+    img: 'cover', imgW: 2400, imgH: 1500, alt: 'The Recreon logo on white and in white on green, beside a phone home screen with the green Recreon app icon next to Messages, Photos and Google Maps.',
   },
   facts: [
     ['Scope', 'Brand identity'],
@@ -31,13 +31,13 @@ window.CASE_STUDIES.recreon = {
     ['cs-note', 'Outcome'], ['cs-demo', 'Motion'],
   ],
 
-  // Situation and Task, beside the home-screen mockup
+  // Situation and Task, beside the mark on its own
   context: {
     label: 'The context',
     head: 'Low-pressure ways to play.',
     body: 'Students new to a city want <b>flexible, low-pressure</b> ways to play and meet people. The brand had to feel <b>energetic and approachable</b>, and still be distinctive enough to license.',
-    img: 'home-screen', w: 1600, h: 1600,
-    alt: 'A mockup of a phone home screen with the green Recreon app icon beside Messages, Photos and Google Maps, and the icon on its own above.',
+    img: 'mark', w: 1200, h: 1200,
+    alt: 'The Recreon mark: a smiling face wearing a headband, inside a green speech bubble.',
   },
 
   process: {
@@ -62,12 +62,12 @@ window.CASE_STUDIES.recreon = {
     alt: 'Recreon’s design style: Havelock in Regular, Medium, Bold and Black, and a palette of green #009964, black #000000, three lighter greens and three grays.',
   },
 
-  note: {   // the result, beside the mark on its own
+  note: {   // the result, beside the full logo
     label: 'Outcome',
     head: 'One recognizable identity.',
     body: 'The name, logo and animation became a <b>cohesive, recognizable</b> identity that reflects the app’s focus on <b>accessibility and community</b>.',
-    img: 'mark', w: 1200, h: 1200,
-    alt: 'The Recreon mark: a smiling face wearing a headband, inside a green speech bubble.',
+    img: 'logo', w: 1600, h: 1000,
+    alt: 'The Recreon logo: RECREON with the headband face as the O, and “Match · Chat · Play” beneath.',
   },
 
   demo: {

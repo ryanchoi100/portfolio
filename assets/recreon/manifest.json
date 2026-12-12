@@ -1,6 +1,6 @@
 {
   "cover": {
-    "source": "cover.png",
+    "source": "cover2.png",
     "crop": null,
     "pad": null,
     "size": [
@@ -78,24 +78,24 @@
       }
     ]
   },
-  "home-screen": {
-    "source": "phone.png",
+  "logo": {
+    "source": "logo.png",
     "crop": null,
     "pad": null,
     "size": [
       1600,
-      1600
+      1000
     ],
     "files": [
       {
-        "file": "home-screen-1200.webp",
+        "file": "logo-1200.webp",
         "w": 1200,
-        "h": 1200
+        "h": 750
       },
       {
-        "file": "home-screen-2400.webp",
+        "file": "logo-2400.webp",
         "w": 1600,
-        "h": 1600
+        "h": 1000
       }
     ]
   }
