@@ -264,11 +264,11 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .ab-asks li { padding-left: 16px; border-left: 2px solid color-mix(in srgb, var(--lake-ink) 22%, transparent); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--lake-ink); text-wrap: pretty; }
 .ab-body { margin: 0; font-size: 17px; line-height: 1.6; max-width: 40ch; color: var(--lake-ink-soft); text-wrap: pretty; }
-/* the Strasbourg cutout stands on a soft card (its own sage and sand), so the cut edges at its sides sit on a ground */
+/* the Strasbourg cutout stands on a dark slate card (lit a little behind the head), so the cut edges at its sides sit on a ground */
 .ab-photo--cut { width: min(100%, 420px); justify-self: center; }
 .ab-cutcard { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-glass); box-shadow: var(--shadow-resting);
-  background: radial-gradient(90% 85% at 62% 28%, #f1e6d6, #d9ddd0 55%, #b9c8c0); }
-.ab-cutcard img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; border-radius: 0; box-shadow: none; background: none; }
+  background: radial-gradient(90% 85% at 62% 28%, #46525d, #2b343d 55%, #1f262d); }
+.ab-photo .ab-cutcard img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; border-radius: 0; box-shadow: none; background: none; }
 .ab-quote { margin: 0; padding: 18px 0 0; border-top: 1px solid var(--hairline); cursor: default; }
 .ab-quote__stack { display: grid; margin: 0; }
 .ab-quote__stack > p { grid-area: 1 / 1; margin: 0; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; color: var(--lake-ink); text-wrap: pretty; }
@@ -1609,31 +1609,21 @@ class SeasonsScene {
     const field = pop.querySelector('[data-ab-field]'); if (!field) return;
     const els = [...field.querySelectorAll('.ab-ball')], n = els.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = field.clientWidth, H = 0, r = 0, wob = [];
-    // size and homes: balls about W / 6.5 (88–180px) in a band 1.6 balls tall (200–300px); each ball flies in to its
-    // home, gets pushed off it by the cursor and eases back (see step).
+    // size and homes: the balls' resting places form one ring of logos in the middle of the band. The band is up to
+    // 440px tall (92% of its width on phones); the ring and the balls are sized together so the ring fills that height
+    // with neighbours 8px apart. Each ball flies in to a home on the ring, gets pushed off it by the cursor, eases
+    // back, and drifts gently around it (see step). The band's full width stays free, so a pushed crowd has room.
     const spots = () => {
-      W = field.clientWidth; let d = Math.max(88, Math.min(180, W / 6.5));
-      H = Math.round(Math.max(200, Math.min(300, d * 1.6)));
-      // the band stays this height, so if nine balls this big can't fit in it (two staggered levels, 4px apart, with 14% spare room),
-      // they shrink just enough to fit
-      const fits = d => { const dy = H - d - 8, p = Math.max((d + 4) / 2, Math.sqrt(Math.max(0, (d + 4) ** 2 - dy * dy))); return (n - 1) * p + d <= W * 0.86; };   // 14% spare room, so a crowd pushed aside still fits
-      while (d > 40 && !fits(d)) d -= 1;
+      W = field.clientWidth;
+      H = Math.round(Math.min(440, W * 0.92));
+      const sn = Math.sin(Math.PI / n), R = (H + 8) / (2 + 2 * sn);   // H = 2R + d, with d = 2R·sin(π/n) − 8
+      const d = Math.min(150, 2 * R * sn - 8);
       r = d / 2;
-      H = Math.round(Math.min(H * 1.4, H + d * 1.2));   // then the band grows 40% taller (ball size unchanged), so they have room to roam
       field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
-      // homes (anchors): two staggered levels across the band, each nudged a seeded random amount so the row looks
-      // loose, never ruled; any nudge that would bring two homes closer than a ball + 6px is scaled back
-      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      const p = (W * 0.9 - d) / (n - 1), x0 = (W - W * 0.9) / 2 + r, jx = [], jy = [];
-      for (let i = 0; i < n; i++) { jx.push(rnd() * 2 - 1); jy.push(rnd()); }
-      let out = [];
-      for (let k = 1; k > 0.01; k *= 0.7) {
-        out = Array.from({ length: n }, (_, i) => { const top = i % 2 === 0, inY = Math.max(0, H / 2 - r - 4) * 0.5 * jy[i] * k;
-          return [x0 + i * p + jx[i] * p * 0.3 * k, top ? r + 4 + inY : H - r - 4 - inY]; });
-        if (out.every((a, i) => out.every((b, j) => j <= i || Math.hypot(a[0] - b[0], a[1] - b[1]) >= d + 6))) break;
-      }
-      // how far each ball roams around its home while left alone: far enough that neighbours meet and nudge each other
-      wob = [d * 0.32, Math.max(0, H - d - 8) * 0.22];
+      const out = Array.from({ length: n }, (_, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [W / 2 + Math.cos(t) * R, H / 2 + Math.sin(t) * R]; });
+      // how far each ball drifts around its home while left alone: enough that neighbours brush and nudge each other,
+      // small enough that the ring always reads as a ring
+      wob = [d * 0.14, d * 0.14];
       return out;
     };
     const B = els.map((el, i) => ({ el, x: 0, y: 0, vx: 0, vy: 0, held: null, inside: false, ph: [i * 1.7, i * 2.3 + 1, 0.6 + (i % 4) * 0.13, 0.5 + (i % 3) * 0.17], dens: 6 + ((i * 7) % 9) * 1.5 }));   // dens: how hard the cursor shoves this one (6–18px a frame)
