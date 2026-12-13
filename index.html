@@ -1553,12 +1553,17 @@ class SeasonsScene {
     const field = pop.querySelector('[data-ab-field]'); if (!field) return;
     const els = [...field.querySelectorAll('.ab-ball')], n = els.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = field.clientWidth, H = 0, r = 0;
-    // size and starting spots: balls about W / 6.5 (88–180px), scattered loosely across a band about three balls tall
-    // (400–600px) by best-candidate sampling (seeded, so the scatter is the same each open). The spots only guide the
+    // size and starting spots: balls about W / 6.5 (88–180px), scattered loosely across a band 1.6 balls tall
+    // (200–300px) by best-candidate sampling (seeded, so the scatter is the same each open). The spots only guide the
     // fly-in; after that the balls float freely (see step).
     const spots = () => {
-      W = field.clientWidth; const d = Math.max(88, Math.min(180, W / 6.5)); r = d / 2;
-      H = Math.round(Math.max(400, Math.min(600, d * 3.2)));
+      W = field.clientWidth; let d = Math.max(88, Math.min(180, W / 6.5));
+      H = Math.round(Math.max(200, Math.min(300, d * 1.6)));
+      // the band stays this height, so if nine balls this big can't fit in it (two staggered levels, 4px apart, 3% slack),
+      // they shrink just enough to fit
+      const fits = d => { const dy = H - d - 8, p = Math.max((d + 4) / 2, Math.sqrt(Math.max(0, (d + 4) ** 2 - dy * dy))); return (n - 1) * p + d <= W * 0.97; };
+      while (d > 40 && !fits(d)) d -= 1;
+      r = d / 2;
       field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const out = [];
@@ -1633,7 +1638,7 @@ class SeasonsScene {
           if (b.x < m) ax += (m - b.x) / m * 0.08; else if (b.x > W - m) ax -= (b.x - (W - m)) / m * 0.08;
           if (b.y < m) ay += (m - b.y) / m * 0.08; else if (b.y > H - m) ay -= (b.y - (H - m)) / m * 0.08;
           for (let j = 0; j < n; j++) { const o = B[j]; if (o === b || !o.solid) continue;
-            const dx = b.x - o.x, dy = b.y - o.y, d = Math.hypot(dx, dy) || 1, R = r * 4;
+            const dx = b.x - o.x, dy = b.y - o.y, d = Math.hypot(dx, dy) || 1, R = r * 3;
             if (d < R) { const f = (1 - d / R) ** 2 * 0.12; ax += dx / d * f; ay += dy / d * f; } } }
         b.vx = (b.vx + ax * dt) * damp; b.vy = (b.vy + ay * dt) * damp;
         b.x += b.vx * dt; b.y += b.vy * dt;
