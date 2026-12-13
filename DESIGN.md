@@ -265,7 +265,7 @@ A click or tap during the intro skips it with a 180ms fade, and closing resets i
 - **Look:** each logo fills 39.6% of its ball. The ball is frost-lit white with the frost edge and the resting shadow, lamplit on hover and lifted while held. These balls are the one exception to "no circles".
 - **Burst:** when the intro fades the page in (or it's skipped), the balls launch one after another, 70ms apart, from the bottom center of the panel. Each flies outward on its own spoke of a ring, growing from 40% to full size, then floats up on a soft spring to a scattered spot (about 2s each). While flying in, balls pass through each other.
 - **Drift:** after that each ball floats freely on its own slow, meandering current (two layered waves per axis). A soft cushion around every ball and near the band's edges keeps the spacing loose and even, so neighbors nudge each other along organically.
-- **Cursor and finger:** the cursor (or a finger pressed on the band) pushes nearby balls away with a soft, springy motion, which ripples on to their neighbors.
+- **Cursor and finger:** the cursor (or a finger pressed on the band) pushes balls within 1.3 ball-widths away with a soft, springy motion (the push fades linearly with distance).
 - **Collisions:** balls bump off each other and off the band's edges.
 - **Grab and toss:** any ball can be grabbed and tossed with a mouse or a finger (no page scroll while dragging a ball). A tossed ball slows and joins the drift.
 
