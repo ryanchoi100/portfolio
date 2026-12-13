@@ -1582,12 +1582,16 @@ class SeasonsScene {
     const draw = (b, s = 1) => { b.el.style.transform = `translate(${(b.x - r).toFixed(2)}px,${(b.y - r).toFixed(2)}px)${s < 1 ? ` scale(${s.toFixed(3)})` : ''}`; };
     let T = spots();
     if (still) { B.forEach((b, i) => { [b.x, b.y] = T[i]; draw(b); }); field.classList.add('is-live'); return; }
-    let raf = 0, t0 = 0, last = 0, ptr = null, stopped = false; const STAG = 70;   // ms between launches
+    let raf = 0, t0 = 0, last = 0, ptr = null, pv = [0, 0], pt = 0, stopped = false; const STAG = 70;   // ms between launches
     const local = e => { const q = field.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; };
     // the cursor (or a finger pressed on the band) pushes balls away
     const panel = pop.querySelector('[data-popup-panel]');
-    const onMove = e => { if (e.pointerType === 'mouse' || e.buttons) ptr = local(e); };
-    const onLeave = () => { ptr = null; }, onUp = e => { if (e.pointerType !== 'mouse') ptr = null; };
+    // the cursor's speed (px per frame, smoothed) lets it stir the balls along the way it moves
+    const onMove = e => { if (!(e.pointerType === 'mouse' || e.buttons)) return;
+      const p = local(e), now = e.timeStamp || performance.now();
+      if (ptr && pt && now > pt) { const k = 16.7 / Math.max(8, now - pt); pv = [pv[0] * 0.5 + (p[0] - ptr[0]) * k * 0.5, pv[1] * 0.5 + (p[1] - ptr[1]) * k * 0.5]; }
+      ptr = p; pt = now; };
+    const onLeave = () => { ptr = null; pv = [0, 0]; }, onUp = e => { if (e.pointerType !== 'mouse') { ptr = null; pv = [0, 0]; } };
     panel.addEventListener('pointermove', onMove); panel.addEventListener('pointerleave', onLeave);
     panel.addEventListener('pointerup', onUp); panel.addEventListener('pointercancel', onUp);
     // grab and toss
@@ -1616,6 +1620,7 @@ class SeasonsScene {
     const step = now => {
       if (stopped) return;
       const dt = Math.min(2, (now - last) / 16.67); last = now; const t = now - t0;
+      pv = [pv[0] * Math.pow(0.86, dt), pv[1] * Math.pow(0.86, dt)];   // a still cursor stops stirring
       for (let i = 0; i < n; i++) {
         const b = B[i], tb = t - i * STAG;   // each ball launches STAG ms after the one before
         if (tb < 0) continue;
@@ -1632,7 +1637,9 @@ class SeasonsScene {
           ax += (Math.sin(s * w1 + p1) + 0.6 * Math.sin(s * w2 * 1.9 + p2 * 1.3)) * 0.016 * ease;
           ay += (Math.cos(s * w2 + p2) + 0.6 * Math.cos(s * w1 * 1.7 + p1 * 0.7)) * 0.016 * ease; }
         if (ptr) { const dx = b.x - ptr[0], dy = b.y - ptr[1], d = Math.hypot(dx, dy) || 1, R = r * 2.6;
-          if (d < R) { const f = (1 - d / R) * 1.1; ax += dx / d * f; ay += dy / d * f; } }
+          if (d < R) { const f = (1 - d / R) * 1.1; ax += dx / d * f; ay += dy / d * f; }
+          // stirring: balls near a moving cursor are carried along with it (a wider reach, fading with distance)
+          const R2 = r * 4; if (d < R2) { const g = (1 - d / R2) * 0.07; ax += Math.max(-30, Math.min(30, pv[0])) * g; ay += Math.max(-30, Math.min(30, pv[1])) * g; } }
         // a soft cushion near the band's edges, and around every other ball, so they keep a loose, even spacing
         if (ease) { const m = r * 1.4;
           if (b.x < m) ax += (m - b.x) / m * 0.08; else if (b.x > W - m) ax -= (b.x - (W - m)) / m * 0.08;
