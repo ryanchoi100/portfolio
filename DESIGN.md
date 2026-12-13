@@ -210,7 +210,7 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 
 The scene is authored on a 1456 × 813 canvas and scaled to cover the viewport (`width: max(100vw, 179.09vh)`, `height: max(55.84vw, 100vh)`, centred). Everything placed in the scene is positioned in percentages of that stage. Narrow screens never shrink the painting: on touch screens where it is wider than the viewport, a sideways swipe pans across it at full size (clamped to its edges), and up/down swipes change the season.
 
-Pop-ups are centred on the scene. The panel is about 80vw wide (capped at 1600px) and 90vh tall, sitting 5vh from the top and bottom of the screen, and fills the screen less 12px gutters on phones. It has fluid padding (`spacing.panel`) and is laid out as a fixed header plus one scrolling body: long pages scroll inside the panel, and the panel never touches the screen's edges. Rhythm inside is 8px within the header, 22px between header and body, 14px gutters in grids and 30px between sections. The Playground is an auto-fill grid of cards at least 200px wide. Text pages use a single column, and About pairs a 180–280px portrait with prose. At 640px and below, two-column blocks stack and fact lists drop to one column.
+Pop-ups are centred on the scene. The panel is about 80vw wide (capped at 1600px) and 90vh tall, sitting 5vh from the top and bottom of the screen, and fills the screen less 12px gutters on phones. It has fluid padding (`spacing.panel`) and is laid out as a fixed header plus one scrolling body: long pages scroll inside the panel, and the panel never touches the screen's edges. Rhythm inside is 8px within the header, 22px between header and body, 14px gutters in grids and 30px between sections. The Playground is an auto-fill grid of cards at least 200px wide. Text pages use a single column. About is its intro line, the software bubbles and two photos (see About Me Photos). At 640px and below, two-column blocks stack.
 
 ## Elevation & Depth
 
@@ -258,6 +258,12 @@ One gently curved corner (`rounded.glass`, 9px) on every glass surface: label, p
 - **535ms (as the lines near the edge):** the white cover fades out (400ms, ease-out) and the About page fades in under the lines. The intro is gone about 0.95s after the video.
 
 A click or tap during the intro skips it with a 180ms fade, and closing resets it. Reduced motion: no intro, just the shell's fade.
+
+### About Me Page
+*One line, the tools, two places.* Under the "About Me" headline sits only the intro line (Body, muted, with the name in ink): "I'm Ryan Choi, a UX and brand designer studying at Northeastern. I make brands move and design the websites they live on." Below it come the software bubbles, then the photos. There is no bio, fact list or email on this page.
+
+### About Me Photos
+Two photos in `assets/about/photos`, compressed to WebP with their metadata (including location) stripped: Mount Olympus, Seattle (`seattle-1600.webp`, with a 900px copy for phones via `srcset`) and Strasbourg, France (`strasbourg-623.webp`, its original size). They're always shown whole, never cropped, so no face is cut. On wider screens they sit side by side, with columns sized to each photo's shape (4:3 and 3:4) so both stand the same height. Below 560px they stack, the portrait at 72% width. Each has the site's 9px corners, the resting shadow and a caption naming the place (Label, muted). Each has alt text describing the scene. They enter with the shared reveal stagger and load lazily.
 
 ### Software Bubbles (About Me)
 *The tools, as balls you can play with.* A band at the top of About Me (`.ab-field`, in the page's flow) holds nine official logos: Adobe Illustrator, Photoshop, After Effects, InDesign, Figma, Framer, Webflow, Wix and Squarespace. They're saved locally in `assets/about/icons` (sources in its NOTES.md).

@@ -122,18 +122,7 @@
   scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--lake-ink) 22%, transparent) transparent;
 }
 
-/* Image placeholder (About portrait) */
-.pop-thumb {
-  aspect-ratio: 16/10; border-radius: var(--radius-thumb); display: grid; place-items: center;
-  background: radial-gradient(120% 90% at 30% 25%, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%), var(--tint);
-  font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-}
-
 /* Shared content parts for the text pages (About, Resume, Experience) */
-.pop-section + .pop-section { margin-top: 30px; }
-.pop-section h3 { margin: 0 0 10px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
-.pop-prose p { margin: 0; font-size: 15px; line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
-.pop-prose p + p { margin-top: 12px; }
 .pop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 
 .pop-list > li + li { border-top: 1px solid var(--hairline); }   /* hairline between rows */
@@ -150,11 +139,6 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .pop-row__meta { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--lake-ink-muted); }
 .pop-row__body { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; max-width: 70ch; text-wrap: pretty; }
 .pop-row__go { display: inline-block; margin-left: 6px; transition: transform var(--dur-hover) var(--ease-out); }
-.pop-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; margin: 0; font-size: 13px; line-height: 1.5; }
-.pop-facts dt { font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
-.pop-facts dd { margin: 0; }
-.pop-about { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
-.pop-portrait { aspect-ratio: 4/5; --tint: rgba(158,182,160,0.42); }
 .pop-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .pop-button {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 16px;
@@ -163,12 +147,6 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
   transition: box-shadow var(--dur-hover) var(--ease-hover), background-color var(--dur-hover) var(--ease-hover), transform var(--dur-press) var(--ease-out);
 }
 .pop-button:active { transform: scale(0.97); }
-@media (max-width: 640px) {
-  .pop-about { grid-template-columns: 1fr; }
-  .pop-portrait { max-width: 220px; }
-  .pop-facts { grid-template-columns: 1fr; gap: 2px; }
-  .pop-facts dd + dt { margin-top: 10px; }
-}
 
 /* Resume bullet points inside a row */
 .pop-points { grid-column: 1 / -1; margin: 4px 0 0; padding: 0 0 0 14px; font-size: 13px; line-height: 1.5; max-width: 76ch; }
@@ -260,6 +238,13 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-ball:hover { box-shadow: var(--shadow-lamplit); }
 .ab-ball.is-held { cursor: grabbing; z-index: 2; box-shadow: var(--shadow-lifted); }
 .ab-field:not(.is-live) .ab-ball { visibility: hidden; }
+/* ABOUT PHOTOS — whole photos (never cropped), side by side; the columns follow each photo's shape (4:3 and 3:4) so
+   both stand the same height. Site corners (9px) and the resting shadow, like the project cards. Phones: stacked. */
+.ab-photos { display: grid; grid-template-columns: minmax(0, 1.3333fr) minmax(0, 0.75fr); gap: clamp(14px, 2.4vw, 28px); align-items: start; padding-bottom: 8px; }
+.ab-photo { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ab-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-glass); box-shadow: var(--shadow-resting); background: var(--frost); }
+.ab-photo figcaption { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lake-ink-muted); }
+@media (max-width: 560px) { .ab-photos { grid-template-columns: 1fr; } .ab-photo--tall { width: 72%; } }
 .ab-intro { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; cursor: pointer; contain: strict; }
 .ab-cover { position: absolute; inset: 0; background: #fff; }
 .ab-intro video { position: absolute; display: block; background: #fff; }
@@ -397,7 +382,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
    reading paragraphs and facts use the softer ink */
 .pop-head p, .proj-lede { color: var(--lake-ink-muted); }
 .hl { color: var(--lake-ink); }
-.pop-prose p, .proj-sec > p:not(.proj-kicker), .pop-row__body, .pop-points, .pop-facts dd, .proj-meta dd { color: var(--lake-ink-soft); }
+.proj-sec > p:not(.proj-kicker), .pop-row__body, .pop-points, .proj-meta dd { color: var(--lake-ink-soft); }
 /* Titles and headlines: Myriad semibold */
 .xp-name__title, .proj-title, .proj-h { font-weight: 600; }
 /* Buttons don't inherit the page font by default: make every control use Myriad too */
@@ -930,7 +915,7 @@ button, input, select, textarea { font-family: inherit; }
   <template data-popup-page="about">
     <header class="pop-head" data-reveal>
       <h2 id="popup-title">About Me</h2>
-      <p><span class="hl">UI/UX and brand designer</span> studying Computer Science and Design at <span class="hl">Northeastern University</span>.</p>
+      <p>I’m <span class="hl">Ryan Choi</span>, a UX and brand designer studying at Northeastern. I make brands move and design the websites they live on.</p>
     </header>
     <div class="pop-scroll">
       <!-- software bubbles: official logos (assets/about/icons, see NOTES there), moved by abBubbles(); they stay in this band -->
@@ -945,24 +930,16 @@ button, input, select, textarea { font-family: inherit; }
         <li class="ab-ball"><img src="assets/about/icons/wix.svg" alt="Wix" draggable="false"></li>
         <li class="ab-ball"><img src="assets/about/icons/squarespace.svg" alt="Squarespace" draggable="false"></li>
       </ul>
-      <div class="pop-about">
-        <div class="pop-thumb pop-portrait" data-reveal>Portrait</div>
-        <div>
-          <section class="pop-section pop-prose" data-reveal>
-            <p>I’m <span class="hl">Ryan Choi</span>, a UI/UX and brand designer studying Computer Science and Design at Northeastern University in Boston. My work runs from naming, logos and ADA-compliant color palettes to logo animation, Figma prototypes, usability testing and design systems.</p>
-            <p>Right now I’m leading design for <span class="hl">Blue Hill Observatory</span>’s weather-records website through Code4Community, after working at <span class="hl">Sagetopia</span> as a UI and motion design associate, animating logos and building client web pages. Before that I led UI/UX design for a grant-tracking platform with the <span class="hl">Boston Climate Action Network</span>, and I studied typography and graphic design at the <span class="hl">Basel School of Design</span>.</p>
-          </section>
-          <section class="pop-section" data-reveal>
-            <h3>Quick facts</h3>
-            <dl class="pop-facts">
-              <dt>Based in</dt><dd>Boston, MA</dd>
-              <dt>Studying</dt><dd>BS Computer Science and Design, Northeastern University · expected 2028</dd>
-              <dt>Focus</dt><dd>UI/UX design, product design, brand identity, motion design</dd>
-              <dt>Outside work</dt><dd>Code4Community, CTFs, Scout, game jams, intramural badminton and tennis</dd>
-              <dt>Email</dt><dd><a href="mailto:choi.rya@northeastern.edu">choi.rya@northeastern.edu</a></dd>
-            </dl>
-          </section>
-        </div>
+      <!-- two photos, shown whole (never cropped, so no face is cut); side by side at equal height, stacked on phones -->
+      <div class="ab-photos">
+        <figure class="ab-photo ab-photo--wide" data-reveal>
+          <img src="assets/about/photos/seattle-1600.webp" srcset="assets/about/photos/seattle-900.webp 900w, assets/about/photos/seattle-1600.webp 1600w" sizes="(max-width: 560px) 92vw, 50vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Ryan with his arms spread wide on a grassy hillside, snow-capped mountains and a clear blue sky behind him">
+          <figcaption>Mount Olympus, Seattle</figcaption>
+        </figure>
+        <figure class="ab-photo ab-photo--tall" data-reveal>
+          <img src="assets/about/photos/strasbourg-623.webp" width="623" height="831" loading="lazy" decoding="async" alt="Ryan in a green sweater looking off to the side in bright sunlight, in front of a black iron gate">
+          <figcaption>Strasbourg, France</figcaption>
+        </figure>
       </div>
     </div>
   </template>
