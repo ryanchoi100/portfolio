@@ -256,7 +256,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-ball { position: absolute; left: 0; top: 0; box-sizing: border-box; width: var(--d); height: var(--d); border-radius: 50%; display: grid; place-items: center;
   background: var(--frost-lit); border: var(--frost-border); box-shadow: var(--shadow-resting); cursor: grab; touch-action: none;
   user-select: none; -webkit-user-select: none; will-change: transform; transition: box-shadow var(--dur-hover) var(--ease-hover); }
-.ab-ball img { width: 66%; height: 66%; object-fit: contain; pointer-events: none; }
+.ab-ball img { width: 39.6%; height: 39.6%; object-fit: contain; pointer-events: none; }
 .ab-ball:hover { box-shadow: var(--shadow-lamplit); }
 .ab-ball.is-held { cursor: grabbing; z-index: 2; box-shadow: var(--shadow-lifted); }
 .ab-field:not(.is-live) .ab-ball { visibility: hidden; }
@@ -1553,12 +1553,12 @@ class SeasonsScene {
     const field = pop.querySelector('[data-ab-field]'); if (!field) return;
     const els = [...field.querySelectorAll('.ab-ball')], n = els.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = field.clientWidth, H = 0, r = 0;
-    // size and starting spots: balls about W / 13 (44–90px), scattered loosely across a band about three balls tall
-    // (200–300px) by best-candidate sampling (seeded, so the scatter is the same each open). The spots only guide the
+    // size and starting spots: balls about W / 6.5 (88–180px), scattered loosely across a band about three balls tall
+    // (400–600px) by best-candidate sampling (seeded, so the scatter is the same each open). The spots only guide the
     // fly-in; after that the balls float freely (see step).
     const spots = () => {
-      W = field.clientWidth; const d = Math.max(44, Math.min(90, W / 13)); r = d / 2;
-      H = Math.round(Math.max(200, Math.min(300, d * 3.2)));
+      W = field.clientWidth; const d = Math.max(88, Math.min(180, W / 6.5)); r = d / 2;
+      H = Math.round(Math.max(400, Math.min(600, d * 3.2)));
       field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const out = [];

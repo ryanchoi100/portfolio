@@ -261,8 +261,8 @@ A click or tap during the intro skips it with a 180ms fade, and closing resets i
 
 ### Software Bubbles (About Me)
 *The tools, as balls you can play with.* A band at the top of About Me (`.ab-field`, in the page's flow) holds nine official logos: Adobe Illustrator, Photoshop, After Effects, InDesign, Figma, Framer, Webflow, Wix and Squarespace. They're saved locally in `assets/about/icons` (sources in its NOTES.md).
-- **Size and layout:** balls are about the band's width ÷ 13, from 44 to 90px: about 72px on a laptop, 90px on a wide screen and 44px on a phone. They're scattered loosely (no rows) across a band about three balls tall (200–300px).
-- **Look:** each logo fills 66% of its ball. The ball is frost-lit white with the frost edge and the resting shadow, lamplit on hover and lifted while held. These balls are the one exception to "no circles".
+- **Size and layout:** balls are about the band's width ÷ 6.5, from 88 to 180px: about 145px on a laptop, 180px on a wide screen and 88px on a phone. They're scattered loosely (no rows) across a band about three balls tall (400–600px).
+- **Look:** each logo fills 39.6% of its ball. The ball is frost-lit white with the frost edge and the resting shadow, lamplit on hover and lifted while held. These balls are the one exception to "no circles".
 - **Burst:** when the intro fades the page in (or it's skipped), the balls launch one after another, 70ms apart, from the bottom center of the panel. Each flies outward on its own spoke of a ring, growing from 40% to full size, then floats up on a soft spring to a scattered spot (about 2s each). While flying in, balls pass through each other.
 - **Drift:** after that each ball floats freely on its own slow, meandering current (two layered waves per axis). A soft cushion around every ball and near the band's edges keeps the spacing loose and even, so neighbors nudge each other along organically.
 - **Cursor and finger:** the cursor (or a finger pressed on the band) pushes nearby balls away with a soft, springy motion, which ripples on to their neighbors.
