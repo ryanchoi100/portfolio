@@ -229,7 +229,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .popup[data-page="about"] .popup__bar { z-index: 6; }
 /* SOFTWARE BUBBLES (abBubbles) — a band at the top of About Me; the balls live inside it, so they never cover text or
    photos. Round on purpose (the one exception to "no circles"): each logo sits in a frost ball. */
-.ab-field { position: relative; z-index: 1; list-style: none; margin: 0 0 clamp(14px, 2.4vh, 26px); padding: 0;
+.ab-field { position: relative; z-index: 1; list-style: none; margin: 0 0 8px; padding: 0;
   height: clamp(190px, 30vh, 320px); --d: clamp(54px, 6.4vw, 84px); touch-action: pan-y; }
 .ab-ball { position: absolute; left: 0; top: 0; box-sizing: border-box; width: var(--d); height: var(--d); border-radius: 50%; display: grid; place-items: center;
   background: #fff; border: 1px solid rgba(20, 28, 38, 0.06); box-shadow: var(--shadow-resting); cursor: grab; touch-action: none;
@@ -240,11 +240,36 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-field:not(.is-live) .ab-ball { visibility: hidden; }
 /* ABOUT PHOTOS — whole photos (never cropped), side by side; the columns follow each photo's shape (4:3 and 3:4) so
    both stand the same height. Site corners (9px) and the resting shadow, like the project cards. Phones: stacked. */
-.ab-photos { display: grid; grid-template-columns: minmax(0, 1.3333fr) minmax(0, 0.75fr); gap: clamp(14px, 2.4vw, 28px); align-items: start; padding-bottom: 8px; }
+.ab-top { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.ab-photos { display: flex; flex-direction: column; gap: clamp(14px, 2.4vw, 24px); padding-bottom: 8px; }
+.ab-photo--tall { width: 64%; align-self: flex-end; }
+.ab-text { position: sticky; top: 0; display: flex; flex-direction: column; gap: clamp(28px, 4vh, 44px); padding-top: 2px; }
+.ab-bio p { margin: 0; font-size: 17px; line-height: 1.65; max-width: 48ch; text-wrap: pretty; color: var(--lake-ink-soft); }
+.ab-bio p + p { margin-top: 1.1em; }
+/* the typed quote: every quote is laid in the same grid cell, invisible, so the box is always as tall as the
+   longest one and nothing below it jumps while a quote types */
+.ab-quote { margin: 0; padding: 18px 0 0; border-top: 1px solid var(--hairline); cursor: default; }
+.ab-quote__stack { display: grid; margin: 0; }
+.ab-quote__stack > p { grid-area: 1 / 1; margin: 0; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; color: var(--lake-ink); text-wrap: pretty; }
+.ab-quote__ghost { visibility: hidden; }
+.ab-quote__caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentColor; animation: ab-caret 1s steps(1) infinite; }
+.ab-quote.is-typing .ab-quote__caret { animation: none; }
+@keyframes ab-caret { 50% { opacity: 0; } }
+.ab-quote__by { min-height: 1.5em; margin-top: 10px; font-size: 13px; color: var(--lake-ink-muted); opacity: 0; transition: opacity 400ms var(--ease-out); }
+.ab-quote__by.is-on { opacity: 1; }
+.ab-quote__hint { display: block; margin: 14px 0 0; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lake-ink-muted); }
+.ab-hint-tap { display: none; }
+@media (hover: none) { .ab-hint-hover { display: none; } .ab-hint-tap { display: inline; } }
+.ab-tools-title { margin: clamp(48px, 8vh, 88px) 0 clamp(12px, 2vh, 20px); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lake-ink); }
 .ab-photo { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .ab-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-glass); box-shadow: var(--shadow-resting); background: var(--frost); }
 .ab-photo figcaption { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lake-ink-muted); }
-@media (max-width: 560px) { .ab-photos { grid-template-columns: 1fr; } .ab-photo--tall { width: 72%; } }
+@media (max-width: 720px) {
+  .ab-top { grid-template-columns: 1fr; }
+  .ab-photos { display: grid; grid-template-columns: minmax(0, 1.3333fr) minmax(0, 0.75fr); }
+  .ab-photo--tall { width: auto; }
+  .ab-text { position: static; }
+}
 .ab-intro { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; cursor: pointer; contain: strict; }
 .ab-cover { position: absolute; inset: 0; background: #fff; }
 .ab-intro video { position: absolute; display: block; background: #fff; }
@@ -915,9 +940,36 @@ button, input, select, textarea { font-family: inherit; }
   <template data-popup-page="about">
     <header class="pop-head" data-reveal>
       <h2 id="popup-title">About Me</h2>
-      <p>I’m <span class="hl">Ryan Choi</span>, a UX and brand designer studying at Northeastern. I make brands move and design the websites they live on.</p>
     </header>
     <div class="pop-scroll">
+      <!-- photos first (shown whole, never cropped), the description beside them; the software bubbles wait at the bottom -->
+      <div class="ab-top">
+        <div class="ab-photos">
+          <figure class="ab-photo ab-photo--wide" data-reveal>
+            <img src="assets/about/photos/seattle-1600.webp" srcset="assets/about/photos/seattle-900.webp 900w, assets/about/photos/seattle-1600.webp 1600w" sizes="(max-width: 720px) 60vw, 50vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Ryan with his arms spread wide on a grassy hillside, snow-capped mountains and a clear blue sky behind him">
+            <figcaption>Mount Olympus, Seattle</figcaption>
+          </figure>
+          <figure class="ab-photo ab-photo--tall" data-reveal>
+            <img src="assets/about/photos/strasbourg-623.webp" width="623" height="831" loading="lazy" decoding="async" alt="Ryan in a green sweater looking off to the side in bright sunlight, in front of a black iron gate">
+            <figcaption>Strasbourg, France</figcaption>
+          </figure>
+        </div>
+        <div class="ab-text">
+          <div class="ab-bio" data-reveal>
+            <p>Hi, I’m <span class="hl">Ryan Choi</span> and I’m a third-year student at Northeastern, exploring the intersection of computer science and design.</p>
+            <p>I’ve always been curious about how people interact with technology. Why does one app feel effortless while another frustrates? What makes a logo or interface stick in someone’s memory?</p>
+            <p>As such, I’ve interned as a UI/UX designer and design intern, while also leading team projects in branding and interface design. And now I’d like to put that experience to good use, creating user-centered digital experiences that are both intuitive and impactful.</p>
+          </div>
+          <!-- a quote that types itself out; hovering (or tapping) it types the next one (abQuote) -->
+          <figure class="ab-quote" data-ab-quote data-reveal>
+            <blockquote class="ab-quote__stack"><p class="ab-quote__text" aria-hidden="true"><span data-ab-typed></span><span class="ab-quote__caret"></span></p></blockquote>
+            <figcaption class="ab-quote__by" data-ab-by></figcaption>
+            <p class="sr-only" aria-live="polite" data-ab-live></p>
+            <button type="button" class="ab-quote__hint" data-ab-next aria-label="Show another quote"><span class="ab-hint-hover">Hover for another quote</span><span class="ab-hint-tap">Tap for another quote</span></button>
+          </figure>
+        </div>
+      </div>
+      <h3 class="ab-tools-title">Software I use</h3>
       <!-- software bubbles: official logos (assets/about/icons, see NOTES there), moved by abBubbles(); they stay in this band -->
       <ul class="ab-field" data-ab-field aria-label="Software I use">
         <li class="ab-ball"><img src="assets/about/icons/adobe-illustrator.svg" alt="Adobe Illustrator" draggable="false"></li>
@@ -930,17 +982,6 @@ button, input, select, textarea { font-family: inherit; }
         <li class="ab-ball"><img src="assets/about/icons/wix.svg" alt="Wix" draggable="false"></li>
         <li class="ab-ball"><img src="assets/about/icons/squarespace.svg" alt="Squarespace" draggable="false"></li>
       </ul>
-      <!-- two photos, shown whole (never cropped, so no face is cut); side by side at equal height, stacked on phones -->
-      <div class="ab-photos">
-        <figure class="ab-photo ab-photo--wide" data-reveal>
-          <img src="assets/about/photos/seattle-1600.webp" srcset="assets/about/photos/seattle-900.webp 900w, assets/about/photos/seattle-1600.webp 1600w" sizes="(max-width: 560px) 92vw, 50vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Ryan with his arms spread wide on a grassy hillside, snow-capped mountains and a clear blue sky behind him">
-          <figcaption>Mount Olympus, Seattle</figcaption>
-        </figure>
-        <figure class="ab-photo ab-photo--tall" data-reveal>
-          <img src="assets/about/photos/strasbourg-623.webp" width="623" height="831" loading="lazy" decoding="async" alt="Ryan in a green sweater looking off to the side in bright sunlight, in front of a black iron gate">
-          <figcaption>Strasbourg, France</figcaption>
-        </figure>
-      </div>
     </div>
   </template>
 
@@ -1396,7 +1437,7 @@ class SeasonsScene {
     if (pop.dataset.variant === 'paper') this.revealPaper(pop);
     if (page === 'experience') this.xpInit(pop);
     if (page === 'playground') this.playInit(pop);
-    if (page === 'about') { this.abBubbles(pop); this.aboutIntro(pop); }
+    if (page === 'about') { this.abBubbles(pop); this.abQuote(pop); this.aboutIntro(pop); }
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
   }
   // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
@@ -1486,12 +1527,12 @@ class SeasonsScene {
     // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
     const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
     const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
-      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); this.abBurst?.(); };
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); this.abArm?.(); this.abQuoteGo?.(); };
     this.abStop = () => { done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
     const reveal = () => {
-      if (done) return; vid?.remove(); this.abBurst?.();
+      if (done) return; vid?.remove(); this.abArm?.(); this.abQuoteGo?.();
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
@@ -1590,7 +1631,13 @@ class SeasonsScene {
       };
       b.el.addEventListener('pointerup', drop); b.el.addEventListener('pointercancel', drop);
     });
-    let lastW = W; const ro = new ResizeObserver(() => { if (field.clientWidth !== lastW) { lastW = field.clientWidth; T = spots(); } });
+    // the burst waits for two things: the intro has shown the page (abArm), and the reader has scrolled to the bottom
+    // (or the page is short enough that the bubbles are already in view)
+    const sc = field.closest('.pop-scroll'); let armed = false;
+    const onScroll = () => { if (armed && !t0 && sc && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 24) this.abBurst?.(); };
+    sc?.addEventListener('scroll', onScroll, { passive: true });
+    this.abArm = () => { armed = true; onScroll(); };
+    let lastW = W; const ro = new ResizeObserver(() => { if (field.clientWidth !== lastW) { lastW = field.clientWidth; T = spots(); } onScroll(); });
     ro.observe(field);
     const step = now => {
       if (stopped) return;
@@ -1663,15 +1710,67 @@ class SeasonsScene {
     // the burst: from the bottom centre of the visible panel, outward in a ring, then up into the band
     this.abBurst = () => {
       if (t0 || stopped) return;
-      const sc = field.closest('.pop-scroll'), sy = (sc ? sc.getBoundingClientRect().bottom : field.getBoundingClientRect().bottom) - field.getBoundingClientRect().top - r * 1.2;
+      const sy = (sc ? sc.getBoundingClientRect().bottom : field.getBoundingClientRect().bottom) - field.getBoundingClientRect().top - r * 1.2;
       const ring = Math.min(W * 0.22, 130), v0 = ring / 10;
       // each starts on its own spoke of a small circle (at 40% size they just clear each other), so none overlap
       const R0 = n * 0.4 * r * 2 / (2 * Math.PI) * 1.15;
       B.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; b.x = W / 2 + Math.cos(a) * R0; b.y = sy + Math.sin(a) * R0; b.vx = b.vy = 0; b.go = false; b.solid = false; b.sc = 0.4; b.lx = Math.cos(a) * v0; b.ly = Math.sin(a) * v0; b.el.style.opacity = '0'; draw(b, 0.4); });
       field.classList.add('is-live'); t0 = last = performance.now(); raf = requestAnimationFrame(step);
     };
-    this.abBubStop = () => { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); panel.removeEventListener('pointermove', onMove); panel.removeEventListener('pointerleave', onLeave);
+    this.abBubStop = () => { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); sc?.removeEventListener('scroll', onScroll); panel.removeEventListener('pointermove', onMove); panel.removeEventListener('pointerleave', onLeave);
       panel.removeEventListener('pointerup', onUp); panel.removeEventListener('pointercancel', onUp); };
+  }
+  // TYPED QUOTE — the About page's quote types itself out (about 32ms a letter, a little uneven like a hand); hovering it
+  // (or tapping it, or its button) erases it quickly and types the next one, cycling through all of them. Every quote
+  // sits invisibly in the same grid cell so the box keeps the longest one's height. Screen readers hear each quote
+  // once, whole (aria-live), not letter by letter. Reduced motion: quotes swap whole, no typing.
+  abQuote(pop) {
+    const q = pop.querySelector('[data-ab-quote]'); if (!q) return;
+    const Q = [
+      ['“Design is not just what it looks like and feels like. Design is how it works.”', 'Steve Jobs'],
+      ['Small neglects you treat as nothing often become the greatest problems.'],
+      ['People give you what they are, not what you deserve; what you deserve is what you give to yourself.'],
+      ['You can aim forever but the arrow only flies when you let go.'],
+      ['For a cat to become a lion it must lose its appetite for mice.'],
+      ['Familiarity is the architect of stagnation.'],
+      ['A pawn can be whatever it wants as long as it keeps moving forward.'],
+      ['The lust for comfort murders the passion of the soul.'],
+      ['You can’t control the wind, but you can adjust your sails.'],
+      ['The compass was invented before the clock because it’s not about the timing at which you are moving in but it’s about the direction.'],
+      ['The cheapest thing in the world is the opinion of others about you.'],
+      ['Everyone wants happiness, no one wants pain, but you can’t have a rainbow without a little rain.'],
+    ];
+    const stack = q.querySelector('.ab-quote__stack'), typed = q.querySelector('[data-ab-typed]'), by = q.querySelector('[data-ab-by]'), live = q.querySelector('[data-ab-live]');
+    Q.forEach(([t]) => { const g = document.createElement('p'); g.className = 'ab-quote__ghost'; g.setAttribute('aria-hidden', 'true'); g.textContent = t; stack.appendChild(g); });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = 0, busy = false, started = false, lastGo = 0;
+    const show = k => { by.textContent = Q[k][1] ? `— ${Q[k][1]}` : ''; by.classList.toggle('is-on', !!Q[k][1]); live.textContent = Q[k][1] ? `${Q[k][0]} ${Q[k][1]}` : Q[k][0]; };
+    const type = (k, done) => {
+      const text = Q[k][0]; let n = 0; q.classList.add('is-typing');
+      const tick = () => { n++; typed.textContent = text.slice(0, n);
+        if (n < text.length) { const ch = text[n - 1]; timer = setTimeout(tick, /[.,;?!]/.test(ch) ? 160 : 22 + Math.random() * 22); }
+        else { q.classList.remove('is-typing'); show(k); done?.(); } };
+      tick();
+    };
+    const erase = done => {
+      by.classList.remove('is-on'); q.classList.add('is-typing');
+      const tick = () => { const t = typed.textContent; if (!t) { done(); return; }
+        typed.textContent = t.slice(0, Math.max(0, t.length - Math.ceil(t.length / 22))); timer = setTimeout(tick, 14); };
+      tick();
+    };
+    const next = () => {
+      const now = performance.now(); if (busy || !started || now - lastGo < 400) return; lastGo = now; i = (i + 1) % Q.length;   // a hover then a click counts once
+      if (still) { typed.textContent = Q[i][0]; show(i); return; }
+      busy = true; erase(() => type(i, () => { busy = false; }));
+    };
+    this.abQuoteGo = () => { if (started) return; started = true;
+      if (still) { typed.textContent = Q[0][0]; show(0); return; }
+      busy = true; timer = setTimeout(() => type(0, () => { busy = false; }), 500); };
+    if (still) this.abQuoteGo();   // no intro under reduced motion
+    q.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') next(); });
+    q.addEventListener('click', e => { if (!e.target.closest('[data-ab-next]')) next(); });
+    q.querySelector('[data-ab-next]').addEventListener('click', next);
+    this.abQuoteStop = () => clearTimeout(timer);
   }
   // RESUME REVEAL — the whole page fades in while zooming gently from 94% to full size, its shadow a beat behind
   // (transform and opacity only, expo ease-out). Reduced motion: no zoom; the shell's 150ms fade shows it.
@@ -1699,7 +1798,7 @@ class SeasonsScene {
       this.xpProject = null; this.xpBusy = false; pop.setAttribute('aria-labelledby', 'popup-title');
       this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
       this.playStop(pop);
-      this.abStop?.(); this.abStop = null; this.abAnims = null; this.abBubStop?.(); this.abBubStop = null; this.abBurst = null;
+      this.abStop?.(); this.abStop = null; this.abAnims = null; this.abBubStop?.(); this.abBubStop = null; this.abBurst = null; this.abArm = null; this.abQuoteStop?.(); this.abQuoteStop = null; this.abQuoteGo = null;
       delete el.querySelector('[data-scene-nav]')?.dataset.held; // focus is back on the nav, so :focus-within keeps it shown
     };
     const onEnd = e => { if (e.target === pop && e.propertyName === 'opacity') finish(); };
