@@ -1552,10 +1552,9 @@ class SeasonsScene {
   abBubbles(pop) {
     const field = pop.querySelector('[data-ab-field]'); if (!field) return;
     const els = [...field.querySelectorAll('.ab-ball')], n = els.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W = field.clientWidth, H = 0, r = 0;
-    // size and starting spots: balls about W / 6.5 (88–180px), scattered loosely across a band 1.6 balls tall
-    // (200–300px) by best-candidate sampling (seeded, so the scatter is the same each open). The spots only guide the
-    // fly-in; after that the balls float freely (see step).
+    let W = field.clientWidth, H = 0, r = 0, wob = [];
+    // size and homes: balls about W / 6.5 (88–180px) in a band 1.6 balls tall (200–300px); each ball flies in to its
+    // home, gets pushed off it by the cursor and eases back (see step).
     const spots = () => {
       W = field.clientWidth; let d = Math.max(88, Math.min(180, W / 6.5));
       H = Math.round(Math.max(200, Math.min(300, d * 1.6)));
@@ -1565,20 +1564,22 @@ class SeasonsScene {
       while (d > 40 && !fits(d)) d -= 1;
       r = d / 2;
       field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
+      // homes (anchors): two staggered levels across the band, each nudged a seeded random amount so the row looks
+      // loose, never ruled; any nudge that would bring two homes closer than a ball + 6px is scaled back
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      const out = [];
-      for (let i = 0; i < n; i++) {
-        let best = null, bd = -1;
-        for (let k = 0; k < 24; k++) {
-          const p = [r * 1.2 + rnd() * (W - r * 2.4), r * 1.2 + rnd() * (H - r * 2.4)];
-          const m = Math.min(Math.min(p[0], W - p[0]) * 1.4, ...out.map(q => Math.hypot(q[0] - p[0], q[1] - p[1])));
-          if (m > bd) { bd = m; best = p; }
-        }
-        out.push(best);
+      const p = (W * 0.9 - d) / (n - 1), x0 = (W - W * 0.9) / 2 + r, jx = [], jy = [];
+      for (let i = 0; i < n; i++) { jx.push(rnd() * 2 - 1); jy.push(rnd()); }
+      let out = [];
+      for (let k = 1; k > 0.01; k *= 0.7) {
+        out = Array.from({ length: n }, (_, i) => { const top = i % 2 === 0, inY = Math.min(H / 2 - r - 4, 18) * jy[i] * k;
+          return [x0 + i * p + jx[i] * p * 0.3 * k, top ? r + 4 + inY : H - r - 4 - inY]; });
+        if (out.every((a, i) => out.every((b, j) => j <= i || Math.hypot(a[0] - b[0], a[1] - b[1]) >= d + 6))) break;
       }
+      // how far each home can wobble without nearing another (a little life while left alone)
+      wob = out.map((a, i) => Math.max(0, Math.min(8, ...out.map((b, j) => j === i ? 99 : (Math.hypot(a[0] - b[0], a[1] - b[1]) - d - 6) / 2 * 0.8))));
       return out;
     };
-    const B = els.map((el, i) => ({ el, x: 0, y: 0, vx: 0, vy: 0, held: null, inside: false, ph: [i * 1.7, i * 2.3 + 1, 0.6 + (i % 4) * 0.13, 0.5 + (i % 3) * 0.17] }));
+    const B = els.map((el, i) => ({ el, x: 0, y: 0, vx: 0, vy: 0, held: null, inside: false, ph: [i * 1.7, i * 2.3 + 1, 0.6 + (i % 4) * 0.13, 0.5 + (i % 3) * 0.17], dens: 6 + ((i * 7) % 9) * 1.5 }));   // dens: how hard the cursor shoves this one (6–18px a frame)
     const draw = (b, s = 1) => { b.el.style.transform = `translate(${(b.x - r).toFixed(2)}px,${(b.y - r).toFixed(2)}px)${s < 1 ? ` scale(${s.toFixed(3)})` : ''}`; };
     let T = spots();
     if (still) { B.forEach((b, i) => { [b.x, b.y] = T[i]; draw(b); }); field.classList.add('is-live'); return; }
@@ -1616,35 +1617,36 @@ class SeasonsScene {
     const step = now => {
       if (stopped) return;
       const dt = Math.min(2, (now - last) / 16.67); last = now; const t = now - t0;
+      // homes aren't fixed to a ball: each frame the closest ball–home pairs are matched first, so a ball never has to
+      // squeeze past others to reach "its" spot (in a band this tight they'd jam)
+      { const P = []; for (let a = 0; a < n; a++) if (B[a].go) for (let h = 0; h < n; h++) P.push([(B[a].x - T[h][0]) ** 2 + (B[a].y - T[h][1]) ** 2, a, h]);
+        P.sort((u, v) => u[0] - v[0]); const ua = new Set(), uh = new Set();
+        for (const [, a, h] of P) { if (ua.has(a) || uh.has(h)) continue; ua.add(a); uh.add(h); B[a].home = h; } }
       for (let i = 0; i < n; i++) {
         const b = B[i], tb = t - i * STAG;   // each ball launches STAG ms after the one before
         if (tb < 0) continue;
         if (!b.go) { b.go = true; b.vx = b.lx; b.vy = b.ly; b.el.style.opacity = ''; }
         { const s = Math.min(1, tb / 320); b.sc = 0.4 + 0.6 * (1 - Math.pow(1 - s, 3)); }   // grows from 40% to full size
         b.solid = true;
-        // flying in: a spring to its spot; then free: it wanders on its own slow current and only the others, the edges and
-        // the cursor move it
+        // flying in: a spring to its home. After that, the cursor repels: within reach it shoves the ball straight away,
+        // harder the closer it is (each ball has its own heft, dens); out of reach the ball eases back home, 8% a frame
         const gather = tb < 2000, kSpring = gather ? 0.012 * Math.min(1, Math.max(0, (tb - 260) / 600)) : 0;
-        const damp = Math.pow(gather ? 0.9 : 0.97, dt), ease = gather ? 0 : Math.min(1, (tb - 2000) / 1500);
         if (b.held) { const z = b.held.hx[b.held.hx.length - 1]; if (z) { b.vx = (z[0] - b.x) / dt; b.vy = (z[1] - b.y) / dt; b.x = z[0]; b.y = z[1]; } continue; }
-        let ax = 0, ay = 0;
-        if (!b.inside && tb > 1400) ay -= 0.4;   // a straggler still below the band floats up into it (no snapping)
-        if (kSpring) { ax += (T[i][0] - b.x) * kSpring; ay += (T[i][1] - b.y) * kSpring; }
-        if (ease) { const s = t / 1000, [p1, p2, w1, w2] = b.ph;   // two layered slow waves per axis: a meandering current
-          ax += (Math.sin(s * w1 + p1) + 0.6 * Math.sin(s * w2 * 1.9 + p2 * 1.3)) * 0.016 * ease;
-          ay += (Math.cos(s * w2 + p2) + 0.6 * Math.cos(s * w1 * 1.7 + p1 * 0.7)) * 0.016 * ease; }
-        // like bubbles, they slip away from the cursor: a soft push that grows as it gets closer
-        if (ptr) { const dx = b.x - ptr[0], dy = b.y - ptr[1], d = Math.hypot(dx, dy) || 1, R = r * 3;
-          if (d < R) { const f = (1 - d / R) ** 1.5 * 1.6; ax += dx / d * f; ay += dy / d * f; } }
-        // a soft cushion near the band's edges, and around every other ball, so they keep a loose, even spacing
-        if (ease) { const m = r * 1.4;
-          if (b.x < m) ax += (m - b.x) / m * 0.08; else if (b.x > W - m) ax -= (b.x - (W - m)) / m * 0.08;
-          if (b.y < m) ay += (m - b.y) / m * 0.08; else if (b.y > H - m) ay -= (b.y - (H - m)) / m * 0.08;
-          for (let j = 0; j < n; j++) { const o = B[j]; if (o === b || !o.solid) continue;
-            const dx = b.x - o.x, dy = b.y - o.y, d = Math.hypot(dx, dy) || 1, R = r * 3;
-            if (d < R) { const f = (1 - d / R) ** 2 * 0.12; ax += dx / d * f; ay += dy / d * f; } } }
-        b.vx = (b.vx + ax * dt) * damp; b.vy = (b.vy + ay * dt) * damp;
-        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (gather) {
+          let ax = 0, ay = 0;
+          if (!b.inside && tb > 1400) ay -= 0.4;   // a straggler still below the band floats up into it (no snapping)
+          const hm = T[b.home ?? i]; ax += (hm[0] - b.x) * kSpring; ay += (hm[1] - b.y) * kSpring;
+          const damp = Math.pow(0.9, dt); b.vx = (b.vx + ax * dt) * damp; b.vy = (b.vy + ay * dt) * damp;
+          b.x += b.vx * dt; b.y += b.vy * dt; continue;
+        }
+        const s = t / 1000, [p1, p2, w1, w2] = b.ph, h = b.home ?? i, w = wob[h] || 0;   // home, with a slow wobble inside its free room
+        const hx = T[h][0] + Math.sin(s * w1 + p1) * w, hy = T[h][1] + Math.cos(s * w2 + p2) * w * 0.6;
+        let pushed = false;
+        if (ptr && b.inside) { const dx = b.x - ptr[0], dy = b.y - ptr[1], d = Math.hypot(dx, dy) || 1, R = r + 110;   // only once it's fully in the band
+          if (d < R) { const f = (R - d) / R; b.x += dx / d * f * b.dens * dt; b.y += dy / d * f * b.dens * dt; pushed = true; } }
+        if (!pushed) { const k = 1 - Math.pow(0.92, dt); b.x += (hx - b.x) * k; b.y += (hy - b.y) * k; }
+        // a toss (or a knock) carries on and dies away
+        const damp = Math.pow(0.9, dt); b.vx *= damp; b.vy *= damp; b.x += b.vx * dt; b.y += b.vy * dt;
       }
       // bubbles never overlap: they bump off each other (a held one doesn't give way) and the band's edges, solved eight
       // times per frame so a crowd settles without any two sinking into each other
