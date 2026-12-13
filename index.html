@@ -1563,6 +1563,7 @@ class SeasonsScene {
       const fits = d => { const dy = H - d - 8, p = Math.max((d + 4) / 2, Math.sqrt(Math.max(0, (d + 4) ** 2 - dy * dy))); return (n - 1) * p + d <= W * 0.86; };   // 14% spare room, so a crowd pushed aside still fits
       while (d > 40 && !fits(d)) d -= 1;
       r = d / 2;
+      H = Math.round(Math.min(H * 1.4, H + d * 1.2));   // then the band grows 40% taller (ball size unchanged), so they have room to roam
       field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
       // homes (anchors): two staggered levels across the band, each nudged a seeded random amount so the row looks
       // loose, never ruled; any nudge that would bring two homes closer than a ball + 6px is scaled back
@@ -1571,12 +1572,12 @@ class SeasonsScene {
       for (let i = 0; i < n; i++) { jx.push(rnd() * 2 - 1); jy.push(rnd()); }
       let out = [];
       for (let k = 1; k > 0.01; k *= 0.7) {
-        out = Array.from({ length: n }, (_, i) => { const top = i % 2 === 0, inY = Math.min(H / 2 - r - 4, 18) * jy[i] * k;
+        out = Array.from({ length: n }, (_, i) => { const top = i % 2 === 0, inY = Math.max(0, H / 2 - r - 4) * 0.5 * jy[i] * k;
           return [x0 + i * p + jx[i] * p * 0.3 * k, top ? r + 4 + inY : H - r - 4 - inY]; });
         if (out.every((a, i) => out.every((b, j) => j <= i || Math.hypot(a[0] - b[0], a[1] - b[1]) >= d + 6))) break;
       }
-      // how far each home can wobble without nearing another (a little life while left alone)
-      wob = out.map((a, i) => Math.max(0, Math.min(8, ...out.map((b, j) => j === i ? 99 : (Math.hypot(a[0] - b[0], a[1] - b[1]) - d - 6) / 2 * 0.8))));
+      // how far each ball roams around its home while left alone: far enough that neighbours meet and nudge each other
+      wob = [d * 0.32, Math.max(0, H - d - 8) * 0.22];
       return out;
     };
     const B = els.map((el, i) => ({ el, x: 0, y: 0, vx: 0, vy: 0, held: null, inside: false, ph: [i * 1.7, i * 2.3 + 1, 0.6 + (i % 4) * 0.13, 0.5 + (i % 3) * 0.17], dens: 6 + ((i * 7) % 9) * 1.5 }));   // dens: how hard the cursor shoves this one (6–18px a frame)
@@ -1639,8 +1640,9 @@ class SeasonsScene {
           const damp = Math.pow(0.9, dt); b.vx = (b.vx + ax * dt) * damp; b.vy = (b.vy + ay * dt) * damp;
           b.x += b.vx * dt; b.y += b.vy * dt; continue;
         }
-        const s = t / 1000, [p1, p2, w1, w2] = b.ph, h = b.home ?? i, w = wob[h] || 0;   // home, with a slow wobble inside its free room
-        const hx = T[h][0] + Math.sin(s * w1 + p1) * w, hy = T[h][1] + Math.cos(s * w2 + p2) * w * 0.6;
+        const s = t / 1000, [p1, p2, w1, w2] = b.ph, h = b.home ?? i;   // home, plus a slow roam (two layered waves per axis)
+        const hx = Math.min(W - r, Math.max(r, T[h][0] + (Math.sin(s * w1 + p1) + 0.4 * Math.sin(s * w2 * 1.7 + p2)) / 1.4 * wob[0])),
+          hy = Math.min(H - r, Math.max(r, T[h][1] + (Math.cos(s * w2 + p2) + 0.4 * Math.cos(s * w1 * 1.6 + p1)) / 1.4 * wob[1]));
         let pushed = false;
         if (ptr && b.inside) { const dx = b.x - ptr[0], dy = b.y - ptr[1], d = Math.hypot(dx, dy) || 1, R = r + 110;   // only once it's fully in the band
           if (d < R) { const f = (R - d) / R; b.x += dx / d * f * b.dens * dt; b.y += dy / d * f * b.dens * dt; pushed = true; } }
