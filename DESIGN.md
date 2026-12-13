@@ -260,8 +260,10 @@ One gently curved corner (`rounded.glass`, 9px) on every glass surface: label, p
 A click or tap during the intro skips it with a 180ms fade, and closing resets it. Reduced motion: no intro, just the shell's fade.
 
 ### Software Bubbles (About Me)
-*The tools, as balls you can play with.* A band at the top of About Me (`.ab-field`, clamp(190px, 30vh, 320px) tall, in the page's flow) holds nine official logos: Adobe Illustrator, Photoshop, After Effects, InDesign, Figma, Framer, Webflow, Wix and Squarespace. They're saved locally in `assets/about/icons` (sources in its NOTES.md). Each sits at 54% size in a round ball (clamp(54px, 6.4vw, 84px)). The ball is frost-lit white with the frost edge and the resting shadow, lamplit on hover and lifted while held. These balls are the one exception to "no circles".
-- **Burst:** when the intro fades the page in (or it's skipped), the balls burst from the bottom center of the panel outward in a ring, growing from 40% to full size. They then float up on a soft spring into a staggered grid across the band (about 2s).
+*The tools, as balls you can play with.* A band at the top of About Me (`.ab-field`, in the page's flow) holds nine official logos: Adobe Illustrator, Photoshop, After Effects, InDesign, Figma, Framer, Webflow, Wix and Squarespace. They're saved locally in `assets/about/icons` (sources in its NOTES.md).
+- **Size:** the balls fill the band's width edge to edge, 4px apart with 3% slack. That's one row of nine where each ball can be at least 56px. Otherwise it's two rows (5 + 4, nested like a honeycomb) and, if needed, three. Balls are capped at 180px: about 98px on a laptop, 153px on a wide screen and 59px on a phone. The band's height follows the rows plus a little room to drift.
+- **Look:** each logo fills 66% of its ball. The ball is frost-lit white with the frost edge and the resting shadow, lamplit on hover and lifted while held. These balls are the one exception to "no circles".
+- **Burst:** when the intro fades the page in (or it's skipped), the balls launch one after another, 70ms apart, from the bottom center of the panel. Each flies outward on its own spoke of a ring, growing from 40% to full size, then floats up on a soft spring to its spot (about 2s each).
 - **Drift:** after that they drift gently, with a faint pull back to their spots so the band stays evenly filled.
 - **Cursor and finger:** the cursor (or a finger pressed on the band) pushes nearby balls away with a soft, springy motion.
 - **Collisions:** balls bump off each other and off the band's edges.
