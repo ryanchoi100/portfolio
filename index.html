@@ -254,7 +254,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-field { position: relative; z-index: 1; list-style: none; margin: 0 0 clamp(14px, 2.4vh, 26px); padding: 0;
   height: clamp(190px, 30vh, 320px); --d: clamp(54px, 6.4vw, 84px); touch-action: pan-y; }
 .ab-ball { position: absolute; left: 0; top: 0; box-sizing: border-box; width: var(--d); height: var(--d); border-radius: 50%; display: grid; place-items: center;
-  background: var(--frost-lit); border: var(--frost-border); box-shadow: var(--shadow-resting); cursor: grab; touch-action: none;
+  background: #fff; border: 1px solid rgba(20, 28, 38, 0.06); box-shadow: var(--shadow-resting); cursor: grab; touch-action: none;
   user-select: none; -webkit-user-select: none; will-change: transform; transition: box-shadow var(--dur-hover) var(--ease-hover); }
 .ab-ball img { width: 39.6%; height: 39.6%; object-fit: contain; pointer-events: none; }
 .ab-ball:hover { box-shadow: var(--shadow-lamplit); }
@@ -1559,9 +1559,9 @@ class SeasonsScene {
     const spots = () => {
       W = field.clientWidth; let d = Math.max(88, Math.min(180, W / 6.5));
       H = Math.round(Math.max(200, Math.min(300, d * 1.6)));
-      // the band stays this height, so if nine balls this big can't fit in it (two staggered levels, 4px apart, 3% slack),
+      // the band stays this height, so if nine balls this big can't fit in it (two staggered levels, 4px apart, with 14% spare room),
       // they shrink just enough to fit
-      const fits = d => { const dy = H - d - 8, p = Math.max((d + 4) / 2, Math.sqrt(Math.max(0, (d + 4) ** 2 - dy * dy))); return (n - 1) * p + d <= W * 0.97; };
+      const fits = d => { const dy = H - d - 8, p = Math.max((d + 4) / 2, Math.sqrt(Math.max(0, (d + 4) ** 2 - dy * dy))); return (n - 1) * p + d <= W * 0.86; };   // 14% spare room, so a crowd pushed aside still fits
       while (d > 40 && !fits(d)) d -= 1;
       r = d / 2;
       field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
@@ -1582,16 +1582,12 @@ class SeasonsScene {
     const draw = (b, s = 1) => { b.el.style.transform = `translate(${(b.x - r).toFixed(2)}px,${(b.y - r).toFixed(2)}px)${s < 1 ? ` scale(${s.toFixed(3)})` : ''}`; };
     let T = spots();
     if (still) { B.forEach((b, i) => { [b.x, b.y] = T[i]; draw(b); }); field.classList.add('is-live'); return; }
-    let raf = 0, t0 = 0, last = 0, ptr = null, pv = [0, 0], pt = 0, stopped = false; const STAG = 70;   // ms between launches
+    let raf = 0, t0 = 0, last = 0, ptr = null, stopped = false; const STAG = 70;   // ms between launches
     const local = e => { const q = field.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; };
     // the cursor (or a finger pressed on the band) pushes balls away
     const panel = pop.querySelector('[data-popup-panel]');
-    // the cursor's speed (px per frame, smoothed) lets it stir the balls along the way it moves
-    const onMove = e => { if (!(e.pointerType === 'mouse' || e.buttons)) return;
-      const p = local(e), now = e.timeStamp || performance.now();
-      if (ptr && pt && now > pt) { const k = 16.7 / Math.max(8, now - pt); pv = [pv[0] * 0.5 + (p[0] - ptr[0]) * k * 0.5, pv[1] * 0.5 + (p[1] - ptr[1]) * k * 0.5]; }
-      ptr = p; pt = now; };
-    const onLeave = () => { ptr = null; pv = [0, 0]; }, onUp = e => { if (e.pointerType !== 'mouse') { ptr = null; pv = [0, 0]; } };
+    const onMove = e => { if (e.pointerType === 'mouse' || e.buttons) ptr = local(e); };
+    const onLeave = () => { ptr = null; }, onUp = e => { if (e.pointerType !== 'mouse') ptr = null; };
     panel.addEventListener('pointermove', onMove); panel.addEventListener('pointerleave', onLeave);
     panel.addEventListener('pointerup', onUp); panel.addEventListener('pointercancel', onUp);
     // grab and toss
@@ -1620,26 +1616,26 @@ class SeasonsScene {
     const step = now => {
       if (stopped) return;
       const dt = Math.min(2, (now - last) / 16.67); last = now; const t = now - t0;
-      pv = [pv[0] * Math.pow(0.86, dt), pv[1] * Math.pow(0.86, dt)];   // a still cursor stops stirring
       for (let i = 0; i < n; i++) {
         const b = B[i], tb = t - i * STAG;   // each ball launches STAG ms after the one before
         if (tb < 0) continue;
-        if (!b.go) { b.go = true; b.vx = b.lx; b.vy = b.ly; }
-        if (!b.solid && (tb > 1400 || b.held)) b.solid = true;
+        if (!b.go) { b.go = true; b.vx = b.lx; b.vy = b.ly; b.el.style.opacity = ''; }
+        { const s = Math.min(1, tb / 320); b.sc = 0.4 + 0.6 * (1 - Math.pow(1 - s, 3)); }   // grows from 40% to full size
+        b.solid = true;
         // flying in: a spring to its spot; then free: it wanders on its own slow current and only the others, the edges and
         // the cursor move it
         const gather = tb < 2000, kSpring = gather ? 0.012 * Math.min(1, Math.max(0, (tb - 260) / 600)) : 0;
         const damp = Math.pow(gather ? 0.9 : 0.97, dt), ease = gather ? 0 : Math.min(1, (tb - 2000) / 1500);
         if (b.held) { const z = b.held.hx[b.held.hx.length - 1]; if (z) { b.vx = (z[0] - b.x) / dt; b.vy = (z[1] - b.y) / dt; b.x = z[0]; b.y = z[1]; } continue; }
         let ax = 0, ay = 0;
+        if (!b.inside && tb > 1400) ay -= 0.4;   // a straggler still below the band floats up into it (no snapping)
         if (kSpring) { ax += (T[i][0] - b.x) * kSpring; ay += (T[i][1] - b.y) * kSpring; }
         if (ease) { const s = t / 1000, [p1, p2, w1, w2] = b.ph;   // two layered slow waves per axis: a meandering current
           ax += (Math.sin(s * w1 + p1) + 0.6 * Math.sin(s * w2 * 1.9 + p2 * 1.3)) * 0.016 * ease;
           ay += (Math.cos(s * w2 + p2) + 0.6 * Math.cos(s * w1 * 1.7 + p1 * 0.7)) * 0.016 * ease; }
-        if (ptr) { const dx = b.x - ptr[0], dy = b.y - ptr[1], d = Math.hypot(dx, dy) || 1, R = r * 2.6;
-          if (d < R) { const f = (1 - d / R) * 1.1; ax += dx / d * f; ay += dy / d * f; }
-          // stirring: balls near a moving cursor are carried along with it (a wider reach, fading with distance)
-          const R2 = r * 4; if (d < R2) { const g = (1 - d / R2) * 0.07; ax += Math.max(-30, Math.min(30, pv[0])) * g; ay += Math.max(-30, Math.min(30, pv[1])) * g; } }
+        // like bubbles, they slip away from the cursor: a soft push that grows as it gets closer
+        if (ptr) { const dx = b.x - ptr[0], dy = b.y - ptr[1], d = Math.hypot(dx, dy) || 1, R = r * 3;
+          if (d < R) { const f = (1 - d / R) ** 1.5 * 1.6; ax += dx / d * f; ay += dy / d * f; } }
         // a soft cushion near the band's edges, and around every other ball, so they keep a loose, even spacing
         if (ease) { const m = r * 1.4;
           if (b.x < m) ax += (m - b.x) / m * 0.08; else if (b.x > W - m) ax -= (b.x - (W - m)) / m * 0.08;
@@ -1650,24 +1646,37 @@ class SeasonsScene {
         b.vx = (b.vx + ax * dt) * damp; b.vy = (b.vy + ay * dt) * damp;
         b.x += b.vx * dt; b.y += b.vy * dt;
       }
-      // bump off each other (a held ball doesn't give way)
-      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        if (!B[i].solid || !B[j].solid) continue;   // balls pass through each other while flying in, so each reaches its own spot
-        const a = B[i], c = B[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), m = 2 * r;
-        if (d >= m || d === 0) continue;
-        const nx = dx / d, ny = dy / d, o = m - d, wa = a.held ? 0 : c.held ? 1 : 0.5, wc = 1 - wa;
-        a.x -= nx * o * wa; a.y -= ny * o * wa; c.x += nx * o * wc; c.y += ny * o * wc;
-        const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
-        if (rv < 0) { const j2 = -1.8 * rv; a.vx -= nx * j2 * wa; a.vy -= ny * j2 * wa; c.vx += nx * j2 * wc; c.vy += ny * j2 * wc; }
+      // bubbles never overlap: they bump off each other (a held one doesn't give way) and the band's edges, solved eight
+      // times per frame so a crowd settles without any two sinking into each other
+      for (const b of B) if (!b.inside && b.y + r <= H) b.inside = true;   // the edges hold a ball once it's fully in the band
+      for (let it = 0; it < 8; it++) {
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          if (!B[i].solid || !B[j].solid) continue;
+          const a = B[i], c = B[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), m = r * (a.sc + c.sc) + 6;   // sizes as drawn (they grow at launch)
+          if (d >= m || d === 0) continue;
+          const nx = dx / d, ny = dy / d, o = m - d, wa = a.held ? 0 : c.held ? 1 : 0.5, wc = 1 - wa;
+          a.x -= nx * o * wa; a.y -= ny * o * wa; c.x += nx * o * wc; c.y += ny * o * wc;
+          const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+          if (it === 0 && rv < 0) { const j2 = -1.6 * rv; a.vx -= nx * j2 * wa; a.vy -= ny * j2 * wa; c.vx += nx * j2 * wc; c.vy += ny * j2 * wc; }
+        }
+        for (const b of B) {
+          if (!b.inside) continue;
+          if (b.x < r) { b.x = r; b.vx = Math.abs(b.vx) * 0.6; } else if (b.x > W - r) { b.x = W - r; b.vx = -Math.abs(b.vx) * 0.6; }
+          if (b.y < r) { b.y = r; b.vy = Math.abs(b.vy) * 0.6; } else if (b.y > H - r) { b.y = H - r; b.vy = -Math.abs(b.vy) * 0.6; }
+        }
       }
-      // the band's edges (once a ball has risen into it)
-      for (const b of B) {
-        if (!b.inside && (b.y + r <= H || (b.go && t - B.indexOf(b) * STAG > 1400))) b.inside = true;   // in the band, or settled
-        if (!b.inside) continue;
-        if (b.x < r) { b.x = r; b.vx = Math.abs(b.vx) * 0.7; } else if (b.x > W - r) { b.x = W - r; b.vx = -Math.abs(b.vx) * 0.7; }
-        if (b.y < r) { b.y = r; b.vy = Math.abs(b.vy) * 0.7; } else if (b.y > H - r) { b.y = H - r; b.vy = -Math.abs(b.vy) * 0.7; }
+      // the band is shorter than two bubbles stacked, so a pair pinned against the top and bottom edges can only part
+      // sideways: slide any pair still touching apart horizontally until they clear
+      for (let it = 0; it < 10; it++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = B[i], c = B[j]; if (!a.solid || !c.solid) continue;
+        const m = r * (a.sc + c.sc) + 6, dy = Math.abs(c.y - a.y), dx = c.x - a.x;
+        if (Math.hypot(dx, dy) >= m) continue;
+        const need = Math.sqrt(Math.max(0, m * m - dy * dy)) - Math.abs(dx), sx = dx >= 0 ? 1 : -1;
+        const wa = a.held ? 0 : c.held ? 1 : 0.5;
+        a.x -= sx * need * wa; c.x += sx * need * (1 - wa);
+        for (const b of [a, c]) if (b.inside) b.x = Math.min(W - r, Math.max(r, b.x));
       }
-      B.forEach((b, i) => { const s = Math.min(1, Math.max(0, (t - i * STAG) / 320)); b.el.style.opacity = s > 0 ? '' : '0'; draw(b, 0.4 + 0.6 * (1 - Math.pow(1 - s, 3))); });
+      B.forEach(b => draw(b, b.sc));
       raf = requestAnimationFrame(step);
     };
     // the burst: from the bottom centre of the visible panel, outward in a ring, then up into the band
@@ -1675,7 +1684,9 @@ class SeasonsScene {
       if (t0 || stopped) return;
       const sc = field.closest('.pop-scroll'), sy = (sc ? sc.getBoundingClientRect().bottom : field.getBoundingClientRect().bottom) - field.getBoundingClientRect().top - r * 1.2;
       const ring = Math.min(W * 0.22, 130), v0 = ring / 10;
-      B.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; b.x = W / 2; b.y = sy; b.vx = b.vy = 0; b.go = false; b.solid = false; b.lx = Math.cos(a) * v0; b.ly = Math.sin(a) * v0; b.el.style.opacity = '0'; draw(b, 0.4); });
+      // each starts on its own spoke of a small circle (at 40% size they just clear each other), so none overlap
+      const R0 = n * 0.4 * r * 2 / (2 * Math.PI) * 1.15;
+      B.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; b.x = W / 2 + Math.cos(a) * R0; b.y = sy + Math.sin(a) * R0; b.vx = b.vy = 0; b.go = false; b.solid = false; b.sc = 0.4; b.lx = Math.cos(a) * v0; b.ly = Math.sin(a) * v0; b.el.style.opacity = '0'; draw(b, 0.4); });
       field.classList.add('is-live'); t0 = last = performance.now(); raf = requestAnimationFrame(step);
     };
     this.abBubStop = () => { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); panel.removeEventListener('pointermove', onMove); panel.removeEventListener('pointerleave', onLeave);
