@@ -226,7 +226,8 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .popup[data-page="experience"][data-xhide] .popup__bar:has(:focus-visible) { opacity: 1; visibility: visible; transition: none; }
 /* ABOUT INTRO — the logo animation, then the logo's own lines slide off and the page fades in under them
    (aboutIntro). The cover sits over the whole panel; the × stays above it so the pop-up can close mid-intro. */
-.popup[data-page="about"] .popup__bar { z-index: 6; }
+.popup[data-page="about"] .popup__bar { z-index: 6; transition: opacity 400ms var(--ease-out); }
+.popup[data-ab-intro] .popup__bar { opacity: 0; pointer-events: none; }   /* no × while the logo intro plays; it fades in with the page */
 /* SOFTWARE BUBBLES (abBubbles) — a band at the top of About Me; the balls live inside it, so they never cover text or
    photos. Round on purpose (the one exception to "no circles"): each logo sits in a frost ball. */
 .ab-field { position: relative; z-index: 1; list-style: none; margin: 0 0 8px; padding: 0;
@@ -251,6 +252,18 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
     0 18px 36px rgba(20, 28, 38, 0.2), 0 0 18px rgba(255, 255, 255, 0.55); }
 .ab-field:not(.is-live) .ab-ball { visibility: hidden; }
 /* ABOUT PHOTOS — whole photos (never cropped) with the site corners (9px), the resting shadow and a place caption */
+/* glass tilt: under the pointer a photo tips toward it (up to 7°), lifts 2%, and a sheet of glass catches the light:
+   a soft glare follows the pointer and a bright rim shows at the edge. Set by abTilt; eased back on leave. */
+.ab-tilt { position: relative; display: block; border-radius: var(--radius-glass); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1));
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms var(--ease-out); will-change: transform; }
+.ab-photo .ab-tilt.is-tilting { transition: transform 120ms linear, box-shadow 400ms var(--ease-out); box-shadow: 0 22px 44px rgba(20, 28, 38, 0.22), 0 4px 12px rgba(20, 28, 38, 0.12); }
+.ab-tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms var(--ease-out);
+  background: radial-gradient(60% 60% at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 40%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7); mix-blend-mode: soft-light; }
+.ab-tilt.is-tilting::after { opacity: 1; }
+.ab-tilt > img { display: block; border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) { .ab-tilt { transform: none !important; transition: none; } }
 .ab-head { flex-direction: row; align-items: center; gap: 12px; }
 .ab-logo { display: block; width: 40px; height: 40px; flex: none; }
 /* rows alternate sides so the page balances: photo | text, text | photo, text | quote */
@@ -283,7 +296,8 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 @media (hover: none) { .ab-hint-hover { display: none; } .ab-hint-tap { display: inline; } }
 .ab-tools-title { margin: clamp(48px, 8vh, 88px) 0 clamp(12px, 2vh, 20px); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lake-ink); }
 .ab-photo { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.ab-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-glass); box-shadow: var(--shadow-resting); background: var(--frost); }
+.ab-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-glass); background: var(--frost); }
+.ab-photo .ab-tilt { box-shadow: var(--shadow-resting); }
 .ab-photo figcaption { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lake-ink-muted); }
 @media (max-width: 720px) {
   .ab-row { grid-template-columns: 1fr; gap: 18px; }
@@ -973,7 +987,7 @@ button, input, select, textarea { font-family: inherit; }
            (the Strasbourg photo is a cutout of head and shoulders on a soft card); the software bubbles wait at the bottom -->
       <section class="ab-row">
         <figure class="ab-photo" data-reveal>
-          <img src="assets/about/photos/seattle-1600.webp" srcset="assets/about/photos/seattle-900.webp 900w, assets/about/photos/seattle-1600.webp 1600w" sizes="(max-width: 720px) 92vw, 46vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Ryan with his arms spread wide on a grassy hillside, snow-capped mountains and a clear blue sky behind him">
+          <span class="ab-tilt" data-ab-tilt><img src="assets/about/photos/seattle-1600.webp" srcset="assets/about/photos/seattle-900.webp 900w, assets/about/photos/seattle-1600.webp 1600w" sizes="(max-width: 720px) 92vw, 46vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Ryan with his arms spread wide on a grassy hillside, snow-capped mountains and a clear blue sky behind him"></span>
           <figcaption>Mount Olympus, Seattle</figcaption>
         </figure>
         <div class="ab-copy" data-reveal>
@@ -990,7 +1004,7 @@ button, input, select, textarea { font-family: inherit; }
           </ul>
         </div>
         <figure class="ab-photo ab-photo--cut" data-reveal>
-          <span class="ab-cutcard"><img src="assets/about/photos/strasbourg-cutout.webp" width="560" height="560" loading="lazy" decoding="async" alt="Ryan in a green sweater and white collar, looking off to the side in soft sunlight"></span>
+          <span class="ab-tilt ab-cutcard" data-ab-tilt><img src="assets/about/photos/strasbourg-cutout.webp" width="560" height="560" loading="lazy" decoding="async" alt="Ryan in a green sweater and white collar, looking off to the side in soft sunlight"></span>
           <figcaption>Strasbourg, France</figcaption>
         </figure>
       </section>
@@ -1475,7 +1489,7 @@ class SeasonsScene {
     if (pop.dataset.variant === 'paper') this.revealPaper(pop);
     if (page === 'experience') this.xpInit(pop);
     if (page === 'playground') this.playInit(pop);
-    if (page === 'about') { this.abBubbles(pop); this.abQuote(pop); this.aboutIntro(pop); }
+    if (page === 'about') { this.abBubbles(pop); this.abQuote(pop); this.abTilt(pop); this.aboutIntro(pop); }
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
   }
   // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
@@ -1505,6 +1519,7 @@ class SeasonsScene {
     const vx = (W - vs) / 2, vy = (H - vs) / 2, ox = vx + A.vid.x * k, oy = vy + A.vid.y * k, S = A.vid.s * k;
     const px = ([x, y]) => [ox + x * S, oy + y * S], lu = ([x, y]) => [(x - ox) / S, (y - oy) / S];
     const el = document.createElement('div'); el.className = 'ab-intro'; el.setAttribute('aria-hidden', 'true');
+    pop.dataset.abIntro = '';   // the × stays hidden until the page fades in
     el.innerHTML = `<div class="ab-cover"></div>${full ? `<video src="assets/about/logo-animation.mp4" muted playsinline preload="auto" width="${vs}" height="${vs}" style="left:${vx}px;top:${vy}px;width:${vs}px;height:${vs}px"></video>` : ''}
       <svg class="ab-svg" viewBox="0 0 ${W} ${H}"><g transform="translate(${ox} ${oy}) scale(${S})" style="visibility:${full ? 'hidden' : 'visible'}">
         <path class="ab-l" fill="#21b685" d="${A.gtop}"/><path class="ab-l" fill="#21b685" d="${A.gbig}"/><path class="ab-l" d="${A.black}"/>
@@ -1564,13 +1579,13 @@ class SeasonsScene {
     // after the video: the eye fades; halfway through, the lines run off at a steady speed (linear, like the logo
     // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
     const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
-    const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
+    const finish = () => { if (done) return; done = true; delete pop.dataset.abIntro; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
       el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); this.abArm?.(); this.abQuoteGo?.(); };
-    this.abStop = () => { done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
+    this.abStop = () => { done = true; delete pop.dataset.abIntro; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
     const reveal = () => {
-      if (done) return; vid?.remove(); this.abArm?.(); this.abQuoteGo?.();
+      if (done) return; vid?.remove(); delete pop.dataset.abIntro; this.abArm?.(); this.abQuoteGo?.();
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
@@ -1608,7 +1623,7 @@ class SeasonsScene {
   abBubbles(pop) {
     const field = pop.querySelector('[data-ab-field]'); if (!field) return;
     const els = [...field.querySelectorAll('.ab-ball')], n = els.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W = field.clientWidth, H = 0, r = 0, wob = [];
+    let W = field.clientWidth, H = 0, r = 0, wob = [], ringR = 0;
     // size and homes: the balls' resting places form one ring of logos in the middle of the band. The band is up to
     // 440px tall (92% of its width on phones); the ring and the balls are sized together so the ring fills that height
     // with neighbours 8px apart. Each ball flies in to a home on the ring, gets pushed off it by the cursor, eases
@@ -1620,6 +1635,7 @@ class SeasonsScene {
       const d = Math.min(150, 2 * R * sn - 8);
       r = d / 2;
       field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
+      ringR = R;
       const out = Array.from({ length: n }, (_, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [W / 2 + Math.cos(t) * R, H / 2 + Math.sin(t) * R]; });
       // how far each ball drifts around its home while left alone: enough that neighbours brush and nudge each other,
       // small enough that the ring always reads as a ring
@@ -1670,6 +1686,9 @@ class SeasonsScene {
     const step = now => {
       if (stopped) return;
       const dt = Math.min(2, (now - last) / 16.67); last = now; const t = now - t0;
+      // the ring turns slowly (one full turn every 40s), so every home moves along it and the balls follow
+      { const rot = t / 1000 * (2 * Math.PI / 40);
+        for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / n + rot; T[i] = [W / 2 + Math.cos(a) * ringR, H / 2 + Math.sin(a) * ringR]; } }
       // homes aren't fixed to a ball: each frame the closest ball–home pairs are matched first, so a ball never has to
       // squeeze past others to reach "its" spot (in a band this tight they'd jam)
       { const P = []; for (let a = 0; a < n; a++) if (B[a].go) for (let h = 0; h < n; h++) P.push([(B[a].x - T[h][0]) ** 2 + (B[a].y - T[h][1]) ** 2, a, h]);
@@ -1747,6 +1766,21 @@ class SeasonsScene {
     };
     this.abBubStop = () => { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); sc?.removeEventListener('scroll', onScroll); panel.removeEventListener('pointermove', onMove); panel.removeEventListener('pointerleave', onLeave);
       panel.removeEventListener('pointerup', onUp); panel.removeEventListener('pointercancel', onUp); };
+  }
+  // GLASS TILT — About photos tip toward a mouse (up to 7°, lifted 2%) with a glare that follows it; eased back on
+  // leave. Mouse only (touch scrolls), and off under reduced motion.
+  abTilt(pop) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    pop.querySelectorAll('[data-ab-tilt]').forEach(el => {
+      let raf = 0, e0 = null;
+      const set = () => { raf = 0; const q = el.getBoundingClientRect(), x = (e0.clientX - q.left) / q.width, y = (e0.clientY - q.top) / q.height;
+        el.style.setProperty('--ry', `${((x - 0.5) * 14).toFixed(2)}deg`); el.style.setProperty('--rx', `${((0.5 - y) * 14).toFixed(2)}deg`);
+        el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`); el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`); };
+      el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; el.classList.add('is-tilting'); el.style.setProperty('--ts', '1.02'); });
+      el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; e0 = e; if (!raf) raf = requestAnimationFrame(set); });
+      el.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); raf = 0; el.classList.remove('is-tilting');
+        ['--rx', '--ry', '--ts'].forEach(v => el.style.removeProperty(v)); });
+    });
   }
   // TYPED QUOTE — the About page's quote types itself out (about 32ms a letter, a little uneven like a hand); hovering it
   // (or tapping it, or its button) erases it quickly and types the next one, cycling through all of them. Every quote
