@@ -1553,23 +1553,21 @@ class SeasonsScene {
     const field = pop.querySelector('[data-ab-field]'); if (!field) return;
     const els = [...field.querySelectorAll('.ab-ball')], n = els.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = field.clientWidth, H = 0, r = 0;
-    // size and resting spots: the balls fill the band's width edge to edge, almost touching (GAP apart): one row of
-    // nine where they can be at least 56px, else two rows (5 + 4, nested like a honeycomb), else three, up to
-    // 180px each. The band's height follows: the rows plus a little room to drift.
+    // size and resting spots: big balls in a zigzag that fills the band's width. Each ball is too big to sit beside the
+    // next, so every other one drops down until they just touch (GAP apart), nested like a honeycomb. One zigzag row of
+    // nine where the band is wide enough for balls of at least 100px (W / 6.6, up to 180px), else two rows of 5 + 4
+    // (W / 4). 3% slack so a nudged ball has room. The band's height follows.
     const GAP = 4, spots = () => {
-      W = field.clientWidth; let rows = 1, cols = n, d = 0;
-      for (rows = 1; rows <= 3; rows++) {   // rows alternate cols and cols - 1 balls (honeycomb), so cols covers all n
-        cols = Math.ceil((n + Math.floor(rows / 2)) / rows); d = (W - (cols - 1) * GAP) / cols * 0.97;   // 3% slack so a nudged ball has room
-        if (d >= 56 || rows === 3) break; }
-      d = Math.min(180, d); r = d / 2;
-      const pitch = (d + GAP) * 0.88, top = d * 0.18;
-      H = Math.round(top * 2 + d + (rows - 1) * pitch);
-      field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
-      const out = []; let i = 0;
+      W = field.clientWidth; const rows = W / 6.6 >= 100 ? 1 : 2, d = Math.min(180, rows === 1 ? W / 6.6 : W / 4); r = d / 2;
+      const inner = W * 0.97, top = d * 0.12, out = []; let y = top, i = 0;
       for (let row = 0; row < rows; row++) {
-        const k = Math.min(cols - (row % 2), n - i), x0 = (W - (k * d + (k - 1) * GAP)) / 2 + r;
-        for (let c = 0; c < k && i < n; c++, i++) out.push([x0 + c * (d + GAP), top + r + row * pitch]);
+        const k = Math.min(Math.ceil(n / rows), n - i), p = k > 1 ? (inner - d) / (k - 1) : 0;
+        const dy = Math.sqrt(Math.max(0, (d + GAP) ** 2 - p * p)), x0 = (W - inner) / 2 + r;
+        for (let c = 0; c < k; c++, i++) out.push([x0 + c * p, y + r + (c % 2) * dy]);
+        y += d + dy + GAP;
       }
+      H = Math.round(y - GAP + top);
+      field.style.setProperty('--d', `${d}px`); field.style.height = `${H}px`;
       return out;
     };
     const B = els.map((el, i) => ({ el, x: 0, y: 0, vx: 0, vy: 0, held: null, inside: false, ph: [i * 1.7, i * 2.3 + 1, 0.6 + (i % 4) * 0.13, 0.5 + (i % 3) * 0.17] }));
@@ -1614,7 +1612,8 @@ class SeasonsScene {
         const b = B[i], tb = t - i * STAG;   // each ball launches STAG ms after the one before
         if (tb < 0) continue;
         if (!b.go) { b.go = true; b.vx = b.lx; b.vy = b.ly; }
-        const gather = tb < 2200, kSpring = gather ? Math.max(0.0005, 0.012 * Math.min(1, Math.max(0, (tb - 260) / 600))) : 0.0005;   // then a faint pull home keeps them spread
+        if (!b.solid && (tb > 1500 || b.held)) b.solid = true;
+        const gather = tb < 2200, kSpring = gather ? Math.max(0.0012, 0.012 * Math.min(1, Math.max(0, (tb - 260) / 600))) : 0.0012;   // then a gentle pull home keeps the zigzag
         const damp = Math.pow(gather ? 0.9 : 0.985, dt);
         if (b.held) { const z = b.held.hx[b.held.hx.length - 1]; if (z) { b.vx = (z[0] - b.x) / dt; b.vy = (z[1] - b.y) / dt; b.x = z[0]; b.y = z[1]; } continue; }
         let ax = 0, ay = 0;
@@ -1627,7 +1626,7 @@ class SeasonsScene {
       }
       // bump off each other (a held ball doesn't give way)
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        if (!B[i].go || !B[j].go) continue;
+        if (!B[i].solid || !B[j].solid) continue;   // balls pass through each other while flying in, so each reaches its own spot
         const a = B[i], c = B[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), m = 2 * r;
         if (d >= m || d === 0) continue;
         const nx = dx / d, ny = dy / d, o = m - d, wa = a.held ? 0 : c.held ? 1 : 0.5, wc = 1 - wa;
@@ -1650,7 +1649,7 @@ class SeasonsScene {
       if (t0 || stopped) return;
       const sc = field.closest('.pop-scroll'), sy = (sc ? sc.getBoundingClientRect().bottom : field.getBoundingClientRect().bottom) - field.getBoundingClientRect().top - r * 1.2;
       const ring = Math.min(W * 0.28, 170), v0 = ring / 10;
-      B.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; b.x = W / 2; b.y = sy; b.vx = b.vy = 0; b.go = false; b.lx = Math.cos(a) * v0; b.ly = Math.sin(a) * v0; b.el.style.opacity = '0'; draw(b, 0.4); });
+      B.forEach((b, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; b.x = W / 2; b.y = sy; b.vx = b.vy = 0; b.go = false; b.solid = false; b.lx = Math.cos(a) * v0; b.ly = Math.sin(a) * v0; b.el.style.opacity = '0'; draw(b, 0.4); });
       field.classList.add('is-live'); t0 = last = performance.now(); raf = requestAnimationFrame(step);
     };
     this.abBubStop = () => { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); panel.removeEventListener('pointermove', onMove); panel.removeEventListener('pointerleave', onLeave);

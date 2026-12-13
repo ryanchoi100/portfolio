@@ -261,10 +261,13 @@ A click or tap during the intro skips it with a 180ms fade, and closing resets i
 
 ### Software Bubbles (About Me)
 *The tools, as balls you can play with.* A band at the top of About Me (`.ab-field`, in the page's flow) holds nine official logos: Adobe Illustrator, Photoshop, After Effects, InDesign, Figma, Framer, Webflow, Wix and Squarespace. They're saved locally in `assets/about/icons` (sources in its NOTES.md).
-- **Size:** the balls fill the band's width edge to edge, 4px apart with 3% slack. That's one row of nine where each ball can be at least 56px. Otherwise it's two rows (5 + 4, nested like a honeycomb) and, if needed, three. Balls are capped at 180px: about 98px on a laptop, 153px on a wide screen and 59px on a phone. The band's height follows the rows plus a little room to drift.
+- **Size and layout:** big balls in a zigzag that fills the band's width. Each ball is too big to sit beside the next, so every other one drops down until they just touch (4px apart), nested like a honeycomb.
+  - **Laptop and wide screens:** one zigzag row of nine where the band is wide enough for balls of at least 100px. Each ball is the band's width ÷ 6.6, capped at 180px: about 143px on a laptop and 180px on a wide screen.
+  - **Phones:** two zigzag rows (5 + 4), each ball the band's width ÷ 4 (about 80px).
+  - **Band height:** the zigzag leaves 3% slack so a nudged ball has room, and the band's height follows the rows.
 - **Look:** each logo fills 66% of its ball. The ball is frost-lit white with the frost edge and the resting shadow, lamplit on hover and lifted while held. These balls are the one exception to "no circles".
-- **Burst:** when the intro fades the page in (or it's skipped), the balls launch one after another, 70ms apart, from the bottom center of the panel. Each flies outward on its own spoke of a ring, growing from 40% to full size, then floats up on a soft spring to its spot (about 2s each).
-- **Drift:** after that they drift gently, with a faint pull back to their spots so the band stays evenly filled.
+- **Burst:** when the intro fades the page in (or it's skipped), the balls launch one after another, 70ms apart, from the bottom center of the panel. Each flies outward on its own spoke of a ring, growing from 40% to full size, then floats up on a soft spring to its spot (about 2s each). While flying in, balls pass through each other, so each reaches its own spot; they start bumping once settled.
+- **Drift:** after that they drift gently, with a gentle pull back to their spots so the zigzag holds.
 - **Cursor and finger:** the cursor (or a finger pressed on the band) pushes nearby balls away with a soft, springy motion.
 - **Collisions:** balls bump off each other and off the band's edges.
 - **Grab and toss:** any ball can be grabbed and tossed with a mouse or a finger (no page scroll while dragging a ball). A tossed ball drifts home over a few seconds.
