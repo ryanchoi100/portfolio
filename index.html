@@ -229,7 +229,6 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* About: the scroller reaches almost to the panel's edge (content stays put), so a hovered photo's soft shadow has
    room to fade out instead of being cut off by the scroller's edge */
 .popup[data-page="about"] .pop-scroll { margin-top: 0; padding-inline: calc(var(--panel-pad) - 2px); margin-inline: calc(6px - var(--panel-pad)); }
-.popup[data-page="about"] .ab-head { margin-bottom: clamp(22px, 4vh, 36px); }
 .popup[data-page="about"] .popup__bar { z-index: 6; }
 .popup[data-ab-intro] .popup__bar { opacity: 0; pointer-events: none; }   /* no × while the logo intro plays; it fades in with the page */
 /* SOFTWARE BUBBLES (abBubbles) — a band at the top of About Me; the balls live inside it, so they never cover text or
@@ -275,8 +274,6 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-a:has(> .ab-br) { opacity: 1; transform: none; transition: none; }
 .ab-br { background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
 .is-in .ab-br { animation: cs-br 1000ms calc(var(--i, 0) * 110ms) both; }
-.ab-head { flex-direction: row; align-items: center; gap: 12px; }
-.ab-logo { display: block; width: 40px; height: 40px; flex: none; }
 /* rows alternate sides so the page balances: photo | text, text | photo, text | quote */
 .ab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4.5vw, 64px); align-items: center; }
 .ab-row + .ab-row { margin-top: clamp(40px, 7vh, 80px); }
@@ -324,6 +321,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 @media (max-width: 720px) {
   .ab-row { grid-template-columns: 1fr; gap: 18px; }
   .ab-row--flip .ab-photo { order: -1; }   /* phones: the photo leads each pair */
+  .ab-row:first-of-type { padding-top: 40px; }   /* phones: no header, so the first photo starts below the × */
   .ab-photo--cut { width: 78%; }
 }
 .ab-intro { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; cursor: pointer; contain: strict; }
@@ -1001,10 +999,7 @@ button, input, select, textarea { font-family: inherit; }
   <!-- About Me — opened from the house (facts from resume/RyanChoi_DesignResume.pdf) -->
   <template data-popup-page="about">
     <div class="pop-scroll">
-      <header class="pop-head ab-head" data-reveal>
-        <img class="ab-logo" src="assets/about/logo.svg" alt="" width="40" height="40">
-        <h2 id="popup-title">About Me</h2>
-      </header>
+      <h2 id="popup-title" class="sr-only">About Me</h2>   <!-- no visible header; the title still names the dialog for screen readers -->
       <!-- balanced rows: photo left / text right, then text left / photo right, then text / quote; photos are never cropped
            (the Strasbourg photo is a cutout of head and shoulders on a soft card); the software bubbles wait at the bottom -->
       <section class="ab-row">
@@ -1943,9 +1938,9 @@ class SeasonsScene {
   abText(pop) {
     const sc = pop.querySelector('.pop-scroll'); if (!sc) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.abTextGo = null; return; }
-    sc.querySelectorAll('#popup-title, .ab-lead, .ab-asks li').forEach(h => { h.innerHTML = `<span class="ab-br">${h.innerHTML}</span>`; });
-    const ATOM = '.ab-logo, #popup-title, .ab-lead, .ab-meta li, .ab-sub, .ab-asks li, .ab-body';
-    const blocks = [...sc.querySelectorAll('.ab-head, .ab-copy, .ab-quote, .ab-tools-title')];
+    sc.querySelectorAll('.ab-lead, .ab-asks li').forEach(h => { h.innerHTML = `<span class="ab-br">${h.innerHTML}</span>`; });
+    const ATOM = '.ab-lead, .ab-meta li, .ab-sub, .ab-asks li, .ab-body';
+    const blocks = [...sc.querySelectorAll('.ab-copy, .ab-quote, .ab-tools-title')];
     blocks.forEach(b => { const atoms = b.matches('.ab-quote, .ab-tools-title') ? [b] : [...b.querySelectorAll(ATOM)];
       atoms.forEach((n, i) => { n.classList.add('ab-a'); n.style.setProperty('--i', Math.min(i, 8)); }); });
     const show = n => { n.classList.add('is-in'); io.unobserve(n); if (n.matches('.ab-quote')) this.abQuoteGo?.(); };
