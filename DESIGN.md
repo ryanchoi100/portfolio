@@ -196,7 +196,7 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 - **Body** (400, 15px, 1.5–1.6): the pop-up intro line and prose paragraphs, capped at 56–62ch.
 - **Body small** (400, 13px, 1.45–1.5): list-row descriptions, fact lists and the case-study meta, capped at 70ch. Dates use tabular numerals.
 - **Label** (500, 11px, 0.08em, uppercase): glass buttons, section chips, kickers and meta lines.
-- **Label small** (600, 11px, 0.08em, uppercase): the cursor-following hover label.
+- **Label small** (600, 12px, 0.07em, uppercase): the cursor-following hover label.
 - **Display** (EB Garamond 500, 26–44px fluid; a case-study hero title 26–50px on one line, 1.1, −0.01em, sentence case): a project title on a case-study page. One per page.
 - **Heading** (EB Garamond 500, 20–28px fluid, 1.2–1.25, −0.01em, sentence case): the names in the Projects list, each case-study section's headline, and Playground titles. Capped at 22ch.
 - **Body long** (400, 17px, 1.6–1.7): case-study paragraphs and the lede, capped at 44ch, short paragraphs with 1.3em between them.
@@ -233,7 +233,7 @@ One gently curved corner (`rounded.glass`, 9px) on every glass surface: label, p
 ## Components
 
 ### Hover Label
-*The scene's whisper.* A small frost tag that follows the cursor 22px below it (flipping above near the bottom edge). It names the object under the pointer in uppercase label-small type with a → arrow. It fades in over 0.25s while scaling from 0.94 to 1.
+*The scene's whisper.* A small frost tag that follows the cursor 22px below it (flipping above near the bottom edge). It names the object under the pointer in uppercase label type (Inter 600, 12px, 0.07em) with a → arrow. For legibility over busy artwork like the blossoming tree it uses a near-solid white fill (92%) and lake-ink text with a soft shadow, instead of the standard frost. It fades in over 0.25s while scaling from 0.94 to 1.
 
 ### Pop-up Shell (signature)
 *One pane of glass for every page.* Dusk Scrim over the scene, a centred frost panel whose body scrolls inside it, and a 44px frost close button (×) pinned 12px from the panel's top-right. Pages differ only in their content, which is a header (headline plus an intro line) and a body.
@@ -264,7 +264,7 @@ A click or tap during the intro skips it with a 180ms fade, and closing resets i
 The logo (`assets/about/logo.svg`, 28px; 24px on phones) and "ryan choi" (600, 15px) sit in a frost-glass pill in the scene's top-left corner, 16px in (12px on phones). It ignores the pointer, so the scene stays clickable around it. The keyboard section chips now appear below it (64px from the top).
 
 ### Season Hint
-A small frost-glass note, bottom center of the scene (18px up; 14px on phones): "Scroll to change the season" ("Swipe to change the season" on touch screens), Inter 500, 12px, in muted ink. Like the brand badge it ignores the pointer, so the season scroll, the scene and the fireflies behave exactly as before.
+A small frost-glass note, bottom center of the scene (18px up; 14px on phones): "scroll to change the season" ("swipe to change the season" on touch screens), all lowercase, Inter 500, 12px, in muted ink. Like the brand badge it ignores the pointer, so the season scroll, the scene and the fireflies behave exactly as before.
 
 ### About Me Page
 *Balanced rows: photo, words, photo.* There is no visible header (no logo or "About Me" title, at the owner's request); the page opens straight onto the first row, and a screen-reader-only "About Me" heading still names the dialog. On phones the first row starts 40px lower so the Seattle print clears the ×. As on Projects, the × fades out while you scroll down and back in when you scroll up or reach the top (it stays if keyboard focus is on it). The body alternates sides so neither column carries all the weight:

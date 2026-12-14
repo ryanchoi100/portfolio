@@ -991,7 +991,7 @@ button, input, select, textarea { font-family: inherit; }
   
   <!-- Hover label: follows cursor (moveTip), text/visibility set in updateHover. Glass from the shared .glass tokens. -->
   <div data-tip="" style="position:absolute;left:0;top:0;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .25s ease;will-change:transform,opacity;z-index:10">
-    <div data-tip-inner="" class="glass" style="display:flex;align-items:center;gap:6px;padding:5px 10px;font-family:var(--font-sans);font-size:11px;line-height:1;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;transform:scale(0.94);transform-origin:50% 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">
+    <div data-tip-inner="" class="glass" style="display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(255,255,255,0.92);color:var(--lake-ink);box-shadow:0 2px 10px rgba(20,28,38,0.16);font-family:var(--font-sans);font-size:12px;line-height:1;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap;transform:scale(0.94);transform-origin:50% 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">
       <span data-tip-label="">Resume</span>
       <span style="display:block;line-height:1;letter-spacing:0;transform:translateY(-0.5px)">→</span>
     </div>
@@ -999,7 +999,7 @@ button, input, select, textarea { font-family: inherit; }
 
   <!-- Brand: the logo and name, top-left of the scene (a glass badge; decorative to the pointer, so the scene stays clickable) -->
   <div class="scene-brand glass"><img src="assets/about/logo.svg" alt="" width="28" height="28"><span>ryan choi</span></div>
-  <p class="scene-hint glass"><span class="scene-hint__mouse">Scroll to change the season</span><span class="scene-hint__touch">Swipe to change the season</span></p>
+  <p class="scene-hint glass"><span class="scene-hint__mouse">scroll to change the season</span><span class="scene-hint__touch">swipe to change the season</span></p>
 
   <!-- Keyboard / screen-reader access to the pop-ups (the scene objects themselves are pointer-only). Hidden until focused. -->
   <nav class="scene-nav" aria-label="Portfolio sections" data-scene-nav="">
