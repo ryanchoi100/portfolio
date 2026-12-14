@@ -39,6 +39,12 @@ typography:
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.45
+  type:
+    fontFamily: "Source Code Pro, ui-monospace, monospace"
+    fontSize: "12–18px (one step under the sans it replaces)"
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: "-0.01em"
   label:
     fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
     fontSize: "11px"
