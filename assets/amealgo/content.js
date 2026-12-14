@@ -25,7 +25,7 @@ window.CASE_STUDIES.amealgo = {
     ['Role', 'Design Lead'],
     ['Team', 'Oluwadamilare Akinsola, Thomas Aoun, Kadijah Keita, Ashley Yoon'],
   ],
-  about: 'Affordable recipes, simple cooking tools and <b>food-based communities</b>, in one app designed in Figma.',
+  about: 'Affordable recipes, simple cooking tools and <b>food-based communities</b>, in one app designed in <b>Figma</b>.',
 
   nav: [
     ['cs-overview', 'Overview'], ['cs-context', 'Context'], ['cs-process', 'Approach'], ['cs-checklist', 'The app'],

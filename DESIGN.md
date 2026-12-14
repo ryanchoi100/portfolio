@@ -5,6 +5,8 @@ colors:
   lake-ink: "#2f353c"
   lake-ink-soft: "#42484e"
   lake-ink-muted: "#555b61"
+  read-grey: "#6b7076"
+  read-key: "#16191c"
   hairline: "rgba(20, 28, 38, 0.10)"
   frost: "rgba(255, 255, 255, 0.62)"
   frost-dense: "rgba(255, 255, 255, 0.74)"
@@ -165,8 +167,9 @@ A near-monochrome system of cool ink on white frost, lit only by a white lamplig
 - **Lake Ink** (`lake-ink`): a soft charcoal, never pure black. Used for titles, headlines, labels, highlighted words, icons and focus outlines. Shadows keep their own deeper tint, `rgba(20, 28, 38, …)`.
 - **Lake Ink, soft** (`lake-ink-soft`): reading paragraphs, list descriptions and fact values. A step lighter than ink so long text sits calmly.
 - **Lake Ink, muted** (`lake-ink-muted`): the grey. It carries intros, ledes, kickers, meta lines and dates.
+- **Reading grey** (`read-grey`, #6b7076) and **Key black** (`read-key`, #16191c): the owner's resume style. Body text on About Me and in the case studies is a light grey that sits back, and the key words are near black at the same weight. The resume's own grey (#929292) is darkened here so it stays readable on the glass (about 4.6:1 on the case-study panel, about 3.4:1 on the About Me glass).
 
-**The Grey Highlight Rule.** Grey (4.5:1 or better on the lightest panel) sets the tone, and ink picks out what matters. In an intro or lede, the sentence is grey and its key words (a role, a client, a project) are lifted back to ink with `.hl`. Use one to three highlights per line, never a whole sentence, and never pure black.
+**The Grey Highlight Rule (resume style).** Light grey sets the tone, and near black picks out what matters, as in the owner's resume. The sentence is grey and its key words are lifted to near black with `.hl` (About Me) or `<b>` (case studies), at the same weight: tools (Figma, Claude Design), numbers (141 years, five pages), names (Northeastern) and the key phrase of the sentence. Use one to three per line, never a whole sentence, and never pure #000.
 - **Hairline** (`hairline`): 1px dividers between list rows.
 - **Frost** (`frost`): the standard glass fill for the hover label, pop-up panel, close button, glass buttons and section chips.
 - **Frost, dense** (`frost-dense`): glass sitting on glass. List rows on hover use it so they separate from the panel beneath.
@@ -268,9 +271,9 @@ A small frost-glass note, bottom center of the scene (18px up; 14px on phones): 
 
 ### About Me Page
 *Balanced rows: photo, words, photo.* There is no visible header (no logo or "About Me" title, at the owner's request); the page opens straight onto the first row, and a screen-reader-only "About Me" heading still names the dialog. On phones the first row starts 40px lower so the Seattle print clears the ×. As on Projects, the × fades out while you scroll down and back in when you scroll up or reach the top (it stays if keyboard focus is on it). The body alternates sides so neither column carries all the weight:
-- **Row 1:** the Seattle photo on the left; on the right, the lead "Hi, I'm Ryan Choi!" (600, 30–46px fluid, −0.02em) over a meta row and a muted subline (17–20px). The meta row (15px, soft ink, 8px apart) pairs a muted 18px line icon with each fact: a map pin for "Boston, MA" and a graduation cap for "BS Computer Science and Design, Northeastern" (Northeastern in ink). The email and LinkedIn were removed from this row at the owner's request; they live in the site footer.
+- **Row 1:** the Seattle photo on the left; on the right, the lead "Hi, I'm Ryan Choi!" (600, 30–46px fluid, −0.02em) over a meta row and a muted subline (17–20px). The meta row (15px, reading grey, 8px apart) pairs a muted 18px line icon with each fact: a map pin for "Boston, MA" and a graduation cap for "BS Computer Science and Design, Northeastern" (Northeastern in ink). The email and LinkedIn were removed from this row at the owner's request; they live in the site footer.
 - **Row 2:** on the left, the two questions, set large (500, 20–26px) with a thin ink rule at their left; on the right, the Strasbourg cutout.
-- **Row 3:** on the left, the closing lines (Body long 17px, soft ink; "user-centered digital experiences" in ink); on the right, the typed quote.
+- **Row 3:** on the left, the closing lines (Body long 17px, reading grey; "UI/UX designer", "branding", "interface design" and "user-centered digital experiences" in key black; the subline lifts "how people interact with technology"); on the right, the typed quote.
 - **End:** the "Software I use" title and the bubble band.
 Rows are vertically centered against each other, with 40–80px between them. At 720px and below each row stacks with the photo first. The owner approved a light trim of the copy: the first sentence split into the lead and subline, "UI/UX designer and design intern, while also leading" became "UI/UX designer and led", and "As such," "And" and "both" were dropped. Later, to cut repetition once the meta row named the school and degree, the subline became "A third-year student who's always been curious about how people interact with technology." (folding in Row 2's lead-in line, which was removed).
 

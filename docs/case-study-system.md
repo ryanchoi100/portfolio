@@ -128,7 +128,7 @@ this order, and every one except the hero is optional.
 | `--cs-red` | `#d7263d` | **Problems only:** the Before dots, outlines and numbers, and the section dot before the shift. It never marks anything good. |
 | `--cs-pink` | `rgba(255,196,204,.75)` | The Before card's right-hand fade. |
 | `--cs-bg` | before `rgba(246,244,243,.94)` → after `#fff` | The page background. It cross-fades over 700ms at the shift. |
-| `--cs-ink` / `--cs-muted` | before: the site's lake ink / muted → after `#212529` / `#5f6870` | Heads and body copy. |
+| `--cs-ink` / `--cs-muted` | ink: the site's lake ink → after `#212529`; muted: `--read-grey` (#6b7076) in both phases | Heads and body copy. |
 | `--cs-line` | the site's hairline → after `rgba(33,37,41,.1)` | Rules. |
 
 - Labels in the accent on white must be checked for contrast. BCAN orange is about 3.2:1, below the 4.5:1 guideline for 15px text, and that is flagged in `assets/bcan/NOTES.md`.
@@ -152,7 +152,7 @@ this order, and every one except the hero is optional.
 | Small copy | steps, screens, cards | 15px, line-height 1.55–1.6 |
 | Fine print | points, captions, hint, stat line | 13px |
 
-- **Emphasis:** `<b>` is weight 600 in ink. Use it on two or three key words in a paragraph.
+- **Emphasis (resume style):** body text is light grey (`--read-grey`, #6b7076) and `<b>` lifts key words to near black (`--read-key`, #16191c) at the same weight, as in the owner's resume: tools (Figma, Claude Design…), numbers, names and the key phrase. Use it on two or three key words in a paragraph.
 - **No orphans:** the engine joins the last two words of every line of copy, and `text-wrap: pretty` (body) and `balance` (heads) help further.
 
 ### Shape and depth

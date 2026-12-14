@@ -50,7 +50,7 @@ window.CASE_STUDIES.bluehill = {
   process: {
     label: 'Claude Design',
     head: 'Using AI to turn requirements into structure.',
-    body: 'I rewrote BHO’s long, technical requirements as briefs, and Claude Design turned them into <b>grey-box wireframes</b> in one session.',
+    body: 'I rewrote BHO’s long, technical requirements as briefs, and <b>Claude Design</b> turned them into <b>grey-box wireframes</b> in one session.',
     lofisHead: 'Claude Design’s lo‑fi, page by page.',
     lofis: [
       ['Dashboard', 'bho-lofi-01-dashboard', 1379, 1024, 'Lo‑fi wireframe of the Dashboard page.'],
