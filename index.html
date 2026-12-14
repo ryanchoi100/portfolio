@@ -851,22 +851,22 @@ button, input, select, textarea { font-family: inherit; }
 /* Small caps stand at about 46% of the font size, capitals at 66%, so each piece is set 1.43x the size its capitals
    had (--sc), which keeps the letters as tall as the all-caps labels they replaced. */
 .ab-meta, .ab-print figcaption, .ab-quote__by, .ab-quote__hint, .ab-tools-title,
-.xp-card__chip small, .proj-crumb, .proj-kicker, .proj-meta dt, .pop-row__title, .pop-row__meta,
-.pop-button, .scene-nav__item, .pg-cap__sub, .pg-cap__kicker, .pg-kicker, .pg-now__meta, [data-tip-inner],
+.proj-crumb, .proj-kicker, .proj-meta dt, .pop-row__title, .pop-row__meta,
+.pop-button, .scene-nav__item, .pg-cap__sub, .pg-cap__kicker, .pg-kicker, .pg-now__meta,
 .cs .proj-kicker, .cs .cs-facts .cs-label, .cs .cs-cap, .cs .cs-hint, .cs figcaption:not(.cs-pillar__text), .cs .cs-pillar__text > span,
 .cs .cs-stat span, .cs .cs-vs__tag {
   font-family: var(--font-type) !important; text-transform: none !important; font-variant-caps: all-small-caps;
   font-feature-settings: "smcp" 1, "c2sc" 1; letter-spacing: 0.06em !important; font-weight: 600;
   font-size: calc(var(--sc, 12px) * 1.43) !important;
 }
-.pop-button, .scene-nav__item, .pg-cap__kicker, .pg-kicker, .pg-now__meta, [data-tip-inner], .proj-crumb, .proj-kicker, .cs .proj-kicker,
+.pop-button, .scene-nav__item, .pg-cap__kicker, .pg-kicker, .pg-now__meta, .proj-crumb, .proj-kicker, .cs .proj-kicker,
 .proj-meta dt, .ab-quote__hint { --sc: 11px; }
-.xp-card__chip small, .cs .cs-vs__tag, .cs .cs-facts .cs-label { --sc: 12px; }
+.cs .cs-vs__tag, .cs .cs-facts .cs-label { --sc: 12px; }
 .ab-print figcaption, .ab-quote__by, .ab-tools-title, .cs .cs-pillar__text > span, .cs figcaption:not(.cs-pillar__text), .cs .cs-cap { --sc: 12.5px; }
 .ab-meta, .pop-row__title, .pop-row__meta, .cs .cs-hint, .cs .cs-stat span, .pg-cap__sub { --sc: 13px; }
 /* sans: the badge name, the projects title, project names on the cards and their hover descriptions (the case studies'
    section labels, section list, Back and the filters keep their own Inter styles) */
-.scene-brand span, .xp-title, .xp-card__chip [data-xp-title], .xp-card__desc, .xp-filter, .proj-back { font-family: var(--font-sans); }
+.scene-brand span, .xp-title, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
 .xp-card__chip [data-xp-title] { font-weight: 600; }
 .cs-hero .proj-title { font-size: clamp(28px, 4vw, 54px); }   /* one line; sized so the longest title clears the × */
 </style>
@@ -1153,27 +1153,27 @@ button, input, select, textarea { font-family: inherit; }
           <ul class="xp-cards">
             <li data-tags="web"><button class="xp-card" type="button" data-open-project="bluehill">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(124,146,150,0.42)"><img src="assets/bho/thumbnail-1200.webp" srcset="assets/bho/thumbnail-1200.webp 1200w, assets/bho/thumbnail-2400.webp 1440w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BHO</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
-              <span class="xp-card__desc">A staff tool for entering, reviewing and monitoring Blue Hill Observatory’s weather data.</span>
+              <span class="xp-card__desc">A staff tool for logging and reviewing Blue Hill Observatory’s weather data.</span>
             </button></li>
             <li data-tags="web"><button class="xp-card" type="button" data-open-project="bcan">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>Spring 2026</small></span></span>
-              <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for an elderly audience.</span>
+              <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for older users.</span>
             </button></li>
             <li data-tags="mobile branding"><button class="xp-card" type="button" data-open-project="contice">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(236,196,128,0.42)"><img src="assets/contice/cover-1200.webp" srcset="assets/contice/cover-1200.webp 1200w, assets/contice/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>contice</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
-              <span class="xp-card__desc">A 311 noise-complaint app where every complaint becomes a musical note.</span>
+              <span class="xp-card__desc">A 311 noise-complaint app that turns complaints into music.</span>
             </button></li>
             <li data-tags="mobile"><button class="xp-card" type="button" data-open-project="amealgo">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(48,122,89,0.42)"><img src="assets/amealgo/cover-1200.webp" srcset="assets/amealgo/cover-1200.webp 1200w, assets/amealgo/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Amealgo</span><small aria-hidden="true">·</small><small>Fall 2025</small></span></span>
-              <span class="xp-card__desc">A mobile app that helps college students feel less lonely, connecting them through food.</span>
+              <span class="xp-card__desc">An app connecting lonely college students through food.</span>
             </button></li>
             <li data-tags="branding"><button class="xp-card" type="button" data-open-project="rainfall">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(40,53,142,0.42)"><img src="assets/rainfall/cover-1200.webp" srcset="assets/rainfall/cover-1200.webp 1200w, assets/rainfall/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Rainfall</span><small aria-hidden="true">·</small><small>Summer 2025</small></span></span>
-              <span class="xp-card__desc">The brand identity for a student-led Python tutoring platform.</span>
+              <span class="xp-card__desc">Brand identity for a student-led Python tutoring platform.</span>
             </button></li>
             <li data-tags="branding"><button class="xp-card" type="button" data-open-project="recreon">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(0,153,100,0.42)"><img src="assets/recreon/cover-phone-1200.webp" srcset="assets/recreon/cover-phone-1200.webp 1200w, assets/recreon/cover-phone-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Recreon</span><small aria-hidden="true">·</small><small>Summer 2025</small></span></span>
-              <span class="xp-card__desc">The brand identity for an app that connects people through recreational sports.</span>
+              <span class="xp-card__desc">Brand identity for an app that connects people through sports.</span>
             </button></li>
           </ul>
         </div>
@@ -2007,6 +2007,13 @@ class SeasonsScene {
     set('--proj-h', ph); set('--shot-w', sw); set('--shot-h', sh);
     set('--fig-top', narrow ? 0 : Math.max(0, (ph - sh) / 2));
     set('--fig-h', Math.min(ph * 0.36, w / 1.6 + 12));
+    // desktop: each card's description stays on one line; where a card is too narrow it steps down from 13px, never
+    // below 11px (the ellipsis only remains as a last resort on very narrow windows)
+    xp.querySelectorAll('.xp-card__desc').forEach(d => {
+      d.style.fontSize = ''; if (narrow) return;
+      const over = d.scrollWidth / Math.max(1, d.clientWidth); if (over <= 1) return;
+      d.style.fontSize = Math.max(11, Math.floor(parseFloat(getComputedStyle(d).fontSize) / (over * 1.01) * 10) / 10) + 'px';
+    });
   }
   projSync(pv) {
     const sc = pv.querySelector('[data-proj-scroll]'); if (!sc) return;
