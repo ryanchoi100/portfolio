@@ -264,7 +264,7 @@ A click or tap during the intro skips it with a 180ms fade, and closing resets i
 The logo without the smile's eye (`assets/about/logo-noeye.svg`, at the owner's request; the footer and About intro keep the full logo; 28px, 24px on phones) and "ryan choi" (600, 15px) sit in a frost-glass pill in the scene's top-left corner, 16px in (12px on phones). It ignores the pointer, so the scene stays clickable around it. The keyboard section chips now appear below it (64px from the top).
 
 ### Season Hint
-A small frost-glass note, bottom center of the scene (18px up; 14px on phones): "Scroll to change the season" ("Swipe to change the season" on touch screens), Inter 500, 12px (11.5px on phones), in muted ink. Like the brand badge it ignores the pointer, so the season scroll, the scene and the fireflies behave exactly as before.
+A small frost-glass note, bottom center of the scene (18px up; 14px on phones): "Scroll to change the season" ("Swipe to change the season" on touch screens), Inter 500, 12px, in muted ink. Like the brand badge it ignores the pointer, so the season scroll, the scene and the fireflies behave exactly as before.
 
 ### About Me Page
 *Balanced rows: photo, words, photo.* There is no visible header (no logo or "About Me" title, at the owner's request); the page opens straight onto the first row, and a screen-reader-only "About Me" heading still names the dialog. On phones the first row starts 40px lower so the Seattle print clears the ×. As on Projects, the × fades out while you scroll down and back in when you scroll up or reach the top (it stays if keyboard focus is on it). The body alternates sides so neither column carries all the weight:
