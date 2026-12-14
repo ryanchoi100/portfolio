@@ -108,6 +108,24 @@
         "value": "pinyon script",
         "createdAt": "2026-12-14T08:05:46.347Z",
         "reason": "Owner-chosen Garamond type system (EB Garamond headings + caps small text, Hanken Grotesk body, Pinyon Script accents); declared in DESIGN.md"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T08:06:11.286Z",
+        "reason": "Owner asked for all small text in all-caps Garamond, including the one-line project card descriptions and case-study captions"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "origami/index.html"
+        ],
+        "createdAt": "2026-12-14T08:06:11.294Z",
+        "reason": "origami/ is a separate standalone demo page, not linked from the site and outside the site type system"
       }
     ]
   }
