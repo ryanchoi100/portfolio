@@ -876,8 +876,7 @@ button, input, select, textarea { font-family: inherit; }
   font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.005em;
 }
 .ab-asks li { font-weight: 400; }
-.xp-title { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; }   /* the Projects title: Garamond, lowercase "projects" */
-.scene-brand span, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
+.scene-brand span, .xp-title, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
 .xp-card__chip [data-xp-title] { font-weight: 600; }
 .cs-hero .proj-title { font-size: clamp(28px, 4vw, 54px); }   /* one line; sized so the longest title clears the × */
 </style>
@@ -999,7 +998,7 @@ button, input, select, textarea { font-family: inherit; }
   </div>
 
   <!-- Brand: the logo and name, top-left of the scene (a glass badge; decorative to the pointer, so the scene stays clickable) -->
-  <div class="scene-brand glass"><img src="assets/about/logo-noeye.svg" alt="" width="28" height="28"><span>ryan choi</span></div>
+  <div class="scene-brand glass"><img src="assets/about/logo.svg" alt="" width="28" height="28"><span>ryan choi</span></div>
   <p class="scene-hint glass"><span class="scene-hint__mouse">Scroll to change the season</span><span class="scene-hint__touch">Swipe to change the season</span></p>
 
   <!-- Keyboard / screen-reader access to the pop-ups (the scene objects themselves are pointer-only). Hidden until focused. -->
@@ -1136,7 +1135,7 @@ button, input, select, textarea { font-family: inherit; }
 
   <!-- When the resume changes, re-render the page image under a new dated name (resume/resume-page-YYYY-MM.webp)
        and update the two url()s in the PAPER styles, so browsers can't keep showing a cached old page. -->
-  <!-- Resume — opened from the tree. The PDF page (resume/resume-page-2026-11.webp, rendered from the PDF) fades
+  <!-- Resume — opened from the boat (the snowman in winter). The PDF page (resume/resume-page-2026-11.webp, rendered from the PDF) fades
        and zooms in (revealPaper). Text alternative for screen readers below. -->
   <template data-popup-page="resume" data-variant="paper">
     <div class="paper-stage" data-backdrop="">
@@ -1174,7 +1173,7 @@ button, input, select, textarea { font-family: inherit; }
     </div>
   </template>
 
-  <!-- Projects (internally the "experience" page) — opened from the boat (the snowman in winter); content from resume/RyanChoi_DesignResume.pdf.
+  <!-- Projects (internally the "experience" page) — opened from the tree; content from resume/RyanChoi_DesignResume.pdf.
        Two stacked views share the panel: a grid of four project cards and one project page at a time, cloned from
        <template data-project="id">. openProject() / closeProject() morph between them (the card's image becomes
        the page's figure and its name the page title). Each card's description appears on hover.
@@ -1320,10 +1319,10 @@ class SeasonsScene {
   // wins) and arranged so none overlap: house and tree meet at x=785 / the 785–828 notch, garden sits
   // between boat and house. 'boat' is only active outside winter, 'snowman' only in winter (same spot).
   // Hover key format: "<slideIndex>:<key>", stored in this.hlKey and read by every overlay.
-  // Labels: boat/snowman → Projects · house → About Me · tree → Resume · garden → Playground (click opens pop-up).
+  // Labels: boat/snowman → Resume · house → About Me · tree → Projects · garden → Playground (click opens pop-up).
   // ======================================================================
   hits = [['house', 662, 362, 785, 502], ['house', 785, 380, 828, 502], ['tree', 785, 285, 1010, 505], ['boat', 360, 508, 495, 550], ['snowman', 398, 468, 460, 548], ['garden', 590, 474, 634, 506]];
-  labels = { boat: 'Projects', snowman: 'Projects', house: 'About Me', tree: 'Resume', garden: 'Playground' };
+  labels = { boat: 'Resume', snowman: 'Resume', house: 'About Me', tree: 'Projects', garden: 'Playground' };
   mouse = null; hlKey = '';
   // ======================================================================
   // TREE — falling leaves (sprites sampled from the tree PNG) or snow while the tree is hovered.
@@ -1560,7 +1559,7 @@ class SeasonsScene {
   // --dur-close, --ease-out). While open, the shell stops wheel / pointer / click propagation and
   // onKey ignores arrows, so the season scroll behind never moves.
   // ======================================================================
-  popupPages = { house: 'about', tree: 'resume', boat: 'experience', snowman: 'experience', garden: 'playground' };
+  popupPages = { house: 'about', tree: 'experience', boat: 'resume', snowman: 'resume', garden: 'playground' };
   pgOpen = false;
   openPopup(page, origin) {
     const el = this.rootRef.current, pop = el?.querySelector('[data-popup]');
