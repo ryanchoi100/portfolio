@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- Adobe Fonts: to use Myriad Pro itself, add the web project's kit link here, e.g.
      <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css">. --font-sans already names myriad-pro first. -->
 <style>html,body{margin:0;height:100%;overflow:hidden;background:var(--night-water);color:var(--lake-ink);overscroll-behavior:none}a{color:var(--lake-ink)}a:hover{color:var(--lake-ink)}</style>
@@ -846,18 +846,22 @@ button, input, select, textarea { font-family: inherit; }
 }
 .ab-asks li { font-weight: 500; }
 .xp-card__chip [data-xp-title] { letter-spacing: 0; }
-.ab-sub, .ab-meta, .ab-print figcaption, .ab-quote__by, .xp-card__desc, .xp-card__chip small, .proj-lede, .pop-head p, .pg-cap__sub,
-.cs .proj-lede, .cs .cs-cap, .cs .cs-hint, .cs figcaption:not(.cs-pillar__text), .cs .cs-pillar__text > span {
+/* the type font: small text only (meta lines, captions, credits, kickers, labels, section labels like "The context",
+   fact-sheet keys like Scope and Client, the section list, filters, crumbs). Paragraphs, ledes and the fact-sheet
+   values stay in the sans. Uppercase labels keep their case with lighter tracking, since mono letters are already spaced. */
+.ab-meta, .ab-print figcaption, .ab-quote__by, .ab-quote__hint, .ab-tools-title,
+.xp-card__desc, .xp-card__chip small, .xp-filter, .proj-crumb, .proj-back, .proj-kicker, .pg-cap__sub,
+.cs .proj-kicker, .cs .cs-label, .cs .cs-cap, .cs .cs-hint, .cs figcaption:not(.cs-pillar__text), .cs .cs-pillar__text > span,
+.cs .cs-nav button, .cs .cs-stat span {
   font-family: var(--font-type); letter-spacing: -0.01em;
 }
-.ab-sub { font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; max-width: 40ch; }
+:is(.ab-quote__hint, .ab-tools-title, .proj-crumb, .proj-back, .proj-kicker, .cs .proj-kicker, .cs .cs-label, .cs .cs-nav .cs-back) { letter-spacing: 0.04em; }
 .ab-meta { font-size: 14px; }
 .ab-print figcaption, .ab-quote__by { font-size: 12.5px; }
-.xp-card__desc, .xp-card__chip small { font-size: 12px; }
-.proj-lede { font-size: 15px; }
-.cs-hero .proj-lede { font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; }
-.cs-hero .proj-title { font-size: clamp(26px, 3.7vw, 50px); }   /* the serif runs wider than the sans, so one-line titles come down a step */
-.pop-head p { font-size: 14px; }
+.xp-card__desc, .xp-card__chip small, .cs .cs-nav button:not(.cs-back) { font-size: 12px; }
+.xp-filter { font-size: 14px; }
+.cs .cs-label { font-size: 14px; }
+.cs .cs-facts .cs-label { font-size: 11px; }
 </style>
 </head>
 <body>
@@ -977,7 +981,7 @@ button, input, select, textarea { font-family: inherit; }
   </div>
 
   <!-- Brand: the logo and name, top-left of the scene (a glass badge; decorative to the pointer, so the scene stays clickable) -->
-  <div class="scene-brand glass"><img src="assets/about/logo.svg" alt="" width="28" height="28"><span>Ryan Choi</span></div>
+  <div class="scene-brand glass"><img src="assets/about/logo.svg" alt="" width="28" height="28"><span>ryan choi</span></div>
 
   <!-- Keyboard / screen-reader access to the pop-ups (the scene objects themselves are pointer-only). Hidden until focused. -->
   <nav class="scene-nav" aria-label="Portfolio sections" data-scene-nav="">
@@ -1131,7 +1135,7 @@ button, input, select, textarea { font-family: inherit; }
       <div class="xp-view" data-xp-view="list">
         <div class="pop-scroll xp-scroll" data-xp-scroll data-reveal>
           <header class="xp-head">
-            <h2 id="popup-title" class="xp-title">Projects</h2>
+            <h2 id="popup-title" class="xp-title">projects</h2>
             <div class="xp-filters" role="group" aria-label="Filter projects" data-xp-filters>
               <button class="xp-filter" type="button" data-filter="all" aria-pressed="true">All</button>
               <button class="xp-filter" type="button" data-filter="web" aria-pressed="false">Web</button>
@@ -1177,35 +1181,35 @@ button, input, select, textarea { font-family: inherit; }
        Elements marked data-proj-in fade up after the morph. -->
   <!-- BHO — the full case study. Its copy lives in assets/bho/content.js; csRender() builds it into the mount below. -->
   <template data-project="bluehill">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <!-- BCAN — the full case study. Its copy lives in assets/bcan/content.js; csRender() builds it into the mount below. -->
   <template data-project="bcan">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <!-- Contice — the full case study. Its copy lives in assets/contice/content.js; csRender() builds it into the mount below. -->
   <template data-project="contice">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
   <!-- Amealgo — the full case study. Its copy lives in assets/amealgo/content.js; csRender() builds it into the mount below. -->
   <template data-project="amealgo">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
   <!-- Rainfall — the full case study. Its copy lives in assets/rainfall/content.js; csRender() builds it into the mount below. -->
   <template data-project="rainfall">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
   <!-- Recreon — the full case study. Its copy lives in assets/recreon/content.js; csRender() builds it into the mount below. -->
   <template data-project="recreon">
-    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">Projects</span></div>
+    <div class="proj-bar" data-proj-in><button class="proj-back glass" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button><span class="proj-crumb">projects</span></div>
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
