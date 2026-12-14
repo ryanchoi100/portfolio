@@ -18,64 +18,68 @@ colors:
   paper-back-shade: "#ebe6de"
 typography:
   headline:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "EB Garamond, Garamond, serif"
     fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: 1.45
     letterSpacing: "0.06em"
   body:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
   body-small:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.45
   type:
-    fontFamily: "Source Code Pro, ui-monospace, monospace"
-    fontSize: "12–18px (one step under the sans it replaces)"
-    fontWeight: 400
+    fontFamily: "EB Garamond, Garamond, serif (always uppercase)"
+    fontSize: "12–14px"
+    fontWeight: 500
     lineHeight: 1.45
-    letterSpacing: "-0.01em"
+    letterSpacing: "0.09em"
+  script:
+    fontFamily: "Pinyon Script, cursive"
+    fontSize: "21px badge; 38–58px projects title"
+    fontWeight: 400
   label:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "0.08em"
   label-small:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.08em"
   display:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "EB Garamond, Garamond, serif"
     fontSize: "clamp(26px, 3vw, 44px)"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.01em"
   heading:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "EB Garamond, Garamond, serif"
     fontSize: "clamp(20px, 2.2vw, 28px)"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   body-long:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.7
   case-study:
-    fontFamily: "Inter, myriad-pro, Source Sans 3, sans-serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
@@ -155,7 +159,7 @@ Density is low. Glass panels float above the scene on soft ambient shadows, and 
 
 **Key Characteristics:**
 - Translucent frosted glass for every surface; the season always shows through.
-- One typeface: Myriad (Source Sans 3 until the Adobe kit is linked), regular for body text.
+- Type built around Garamond: EB Garamond headings and small caps labels, Hanken Grotesk for reading, Pinyon Script on two accents.
 - Ink-on-frost colour; the white lamplight glow is the only accent, and it only answers interaction.
 - Floating depth: soft ambient shadow at rest, lift and glow on hover.
 - Calm, exact motion: expo ease-out arrivals, short in-out exits, no bounce.
@@ -191,25 +195,24 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 
 ## Typography
 
-**Fonts (three, at the owner's request):** headings are **Fraunces** (`--font-serif`, a soft display serif with optical sizes on, 600; the About questions 500); short sub-descriptions, captions and meta lines are **Source Code Pro** (`--font-type`, 400, a monospaced "type" face, set a step smaller than the sans it replaced because it runs wider, with −0.01em tracking); everything else stays the sans below. Serif: pop-up titles, the Projects title and card names, case-study titles, section heads and h3/h4 card titles, "Hi, I'm Ryan Choi.", the About questions, and Playground titles. Type font (small text only): the About meta row, photo caption, quote credit, "Hover for another quote" and "Software I use"; the Projects filter pills, card descriptions and years, the "projects" crumb and Back; the case studies' kicker, section labels ("The context"), fact-sheet keys (Scope, Client…), section list, captions, hints and stat and pillar descriptions; and the Playground subline. Uppercase labels keep their case with 0.04em tracking. Paragraphs, ledes (the About subline and the project ledes) and the fact-sheet values stay in the sans (Inter in the case studies). The corner badge reads "ryan choi" and the Projects title and crumb read "projects", lowercase at the owner's request. Both load from Google Fonts with the sans.
-**Body and label font:** Myriad, the resume's face: Myriad Pro when an Adobe Fonts kit is linked, otherwise Source Sans 3 (Adobe's open-source humanist sans in the same spirit), then system-ui. Every control (buttons included) uses it too. The one exception is the case studies, which all use Inter (`--cs-type`).
+**Fonts (built around Garamond, at the owner's request):** headings are **EB Garamond** (`--font-serif`, 500; the About questions 400; project card names 600). Every piece of small text is **EB Garamond in all caps** (`--font-type`, 500, 0.09em tracking, 12–14px): the About meta row, photo caption, quote credit, "Hover for another quote" and "Software I use"; the Projects filter pills, card descriptions and years, crumb and Back; the case studies' kicker, section labels ("The context"), fact-sheet keys (Scope, Client…), section list, captions, hints and stat and pillar descriptions; list-row titles and dates, glass buttons, the hover label and the Playground kickers and sublines. Paragraphs, ledes, fact-sheet values and controls are **Hanken Grotesk** (`--font-sans`, a calm, slightly warm sans that sits well beside Garamond), in the case studies too (`--cs-type` now points at it). **Pinyon Script** (`--font-script`, a copperplate script with Garamond's old-style formality) is an accent used in exactly two places: "ryan choi" in the corner badge (21px) and the "projects" title (38–58px, padded 0.16em on the left for the p's entry stroke). All four load from Google Fonts. Serif headings: pop-up titles, card names, case-study titles, section heads and h3/h4 card titles, "Hi, I'm Ryan Choi.", the About questions and Playground titles; case-study hero titles stay on one line at 28–54px.
 **Weights:** Regular (400) for body text, Medium (500) for labels and small titles, Semibold (600) for headlines and titles, and Bold (700) only where the content itself is bold. There is no italic display.
 
-**Character:** One clean humanist sans that reads like the resume, with hierarchy from size, weight, case and the ink / grey tones. **Adobe Fonts:** add the web project's kit link in `<head>` (a comment marks the spot). `--font-sans` already lists `myriad-pro` first, so nothing else changes.
+**Character:** Old-style Garamond for voice (headings and small caps labels), a quiet sans for reading, and one script flourish; hierarchy comes from size, weight, case and the ink / grey tones.
 
 ### Hierarchy
-- **Headline** (Fraunces 600, 30px, 1.1, −0.01em, sentence case): the pop-up title. One per pop-up.
+- **Headline** (EB Garamond 500, 30px, 1.1, −0.01em, sentence case): the pop-up title. One per pop-up.
 - **Title** (500, 13px, 1.45, 0.06em, uppercase): section headings inside a pop-up and list-row titles.
 - **Body** (400, 15px, 1.5–1.6): the pop-up intro line and prose paragraphs, capped at 56–62ch.
 - **Body small** (400, 13px, 1.45–1.5): list-row descriptions, fact lists and the case-study meta, capped at 70ch. Dates use tabular numerals.
 - **Label** (500, 11px, 0.08em, uppercase): glass buttons, section chips, kickers and meta lines.
 - **Label small** (600, 11px, 0.08em, uppercase): the cursor-following hover label.
-- **Display** (Fraunces 600, 26–44px fluid; a case-study hero title 26–50px on one line, 1.1, −0.01em, sentence case): a project title on a case-study page. One per page.
-- **Heading** (Fraunces 600, 20–28px fluid, 1.2–1.25, −0.01em, sentence case): the names in the Projects list, each case-study section's headline, and Playground titles. Capped at 22ch.
+- **Display** (EB Garamond 500, 26–44px fluid; a case-study hero title 26–50px on one line, 1.1, −0.01em, sentence case): a project title on a case-study page. One per page.
+- **Heading** (EB Garamond 500, 20–28px fluid, 1.2–1.25, −0.01em, sentence case): the names in the Projects list, each case-study section's headline, and Playground titles. Capped at 22ch.
 - **Body long** (400, 17px, 1.6–1.7): case-study paragraphs and the lede, capped at 44ch, short paragraphs with 1.3em between them.
 
 ### Named Rules
-**The Three Faces Rule.** Headings in Fraunces, short sub-descriptions in Source Code Pro, everything else in Myriad (Myriad Pro, or Source Sans 3 until the Adobe kit is linked; Inter in the case studies). Regular for body text; heavier weights only where the design or the content calls for them. No fourth family and no italic display.
+**The Garamond Rule.** Headings in EB Garamond; all small text in EB Garamond capitals; everything you read at length in Hanken Grotesk; Pinyon Script only on the badge name and the projects title, never on text that has to be read quickly. No fifth role and no italic display.
 
 **The Annotation Rule.** Sans titles and labels are uppercase with 0.06–0.08em tracking. Body copy is sentence case with no tracking. The exception is reading type: Display and Heading (the Projects list and case studies) are sentence case with slight negative tracking, because they are read, not scanned. Their kickers and meta labels stay uppercase.
 

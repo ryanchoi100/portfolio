@@ -90,6 +90,24 @@
         "value": "source code pro",
         "createdAt": "2026-12-14T07:26:37.382Z",
         "reason": "Same as above (case variant in the Google Fonts URL)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "eb garamond",
+        "createdAt": "2026-12-14T08:05:46.331Z",
+        "reason": "Owner-chosen Garamond type system (EB Garamond headings + caps small text, Hanken Grotesk body, Pinyon Script accents); declared in DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-14T08:05:46.339Z",
+        "reason": "Owner-chosen Garamond type system (EB Garamond headings + caps small text, Hanken Grotesk body, Pinyon Script accents); declared in DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "pinyon script",
+        "createdAt": "2026-12-14T08:05:46.347Z",
+        "reason": "Owner-chosen Garamond type system (EB Garamond headings + caps small text, Hanken Grotesk body, Pinyon Script accents); declared in DESIGN.md"
       }
     ]
   }
