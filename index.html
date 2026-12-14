@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <!-- EB Garamond is self-hosted (OFL, assets/fonts/EBGaramond-OFL.txt): the Google Fonts copy drops the small-caps
      glyphs, and the small text is set in Garamond's true small caps (smcp / c2sc). Latin subset, weights 400–800. -->
 <link rel="preload" href="assets/fonts/EBGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,10 +39,10 @@
   --paper-back: #f7f4ef;                      /* back of the folded sheet */
   --paper-back-shade: #ebe6de;
   /* type */
-  /* Two families: EB Garamond (the only serif) for headings and, in true small caps, for small text; Hanken Grotesk
-     (a calm, slightly warm sans that sits well beside Garamond) for paragraphs, controls, the badge name, the projects
-     title, project names and hover descriptions. */
-  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Two families: EB Garamond (the only serif) for headings and, in true small caps, for small text; Inter for
+     paragraphs, controls (Back, filters), case-study section labels and the section list, the badge name, the projects
+     title, project names and hover descriptions, so a label and its serif heading never stack serif on serif. */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'EB Garamond', Garamond, 'Times New Roman', serif;            /* headings */
   --font-type: 'EB Garamond', Garamond, 'Times New Roman', serif;             /* small text, set in Garamond's own small caps */
   /* shape */
@@ -839,36 +839,34 @@ button, input, select, textarea { font-family: inherit; }
   .proj-back:hover > span, .proj-back:active { transform: none; }
   .proj-figure > .shot { transform: none; transition: opacity 150ms ease; }
 }
-/* TYPE PAIRING — headings in EB Garamond; every piece of small text (meta lines, captions, credits, kickers, labels,
-   section labels like "The context", fact-sheet keys like Scope and Client, the section list, filters, crumbs,
-   buttons, dates) in EB Garamond's true small caps (all-small-caps, semibold, lightly tracked); paragraphs, the badge
-   name, the projects title, project names and hover descriptions in Hanken Grotesk. Last in the sheet so it wins over
-   the case studies' own type rule. */
+/* TYPE PAIRING — headings in EB Garamond; small text (meta lines, captions, credits, kickers, fact-sheet keys like Scope
+   and Client, crumbs, dates, buttons) in EB Garamond's true small caps (all-small-caps, semibold, lightly tracked).
+   Inter for paragraphs, controls (Back, filters), the case studies' section labels ("The context") and section list,
+   the badge name, the projects title, project names and hover descriptions. Last in the sheet so it wins. */
 .pop-head h2, .proj-title, .ab-lead, .ab-asks li, .pg-cap__title, .pg-now__title,
 .cs .cs-head, .cs :is(h3, h4), .cs .proj-title {
   font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.005em;
 }
 .ab-asks li { font-weight: 400; }
+/* Small caps stand at about 46% of the font size, capitals at 66%, so each piece is set 1.43x the size its capitals
+   had (--sc), which keeps the letters as tall as the all-caps labels they replaced. */
 .ab-meta, .ab-print figcaption, .ab-quote__by, .ab-quote__hint, .ab-tools-title,
-.xp-card__chip small, .xp-filter, .proj-crumb, .proj-back, .proj-kicker, .proj-meta dt, .pop-row__title, .pop-row__meta,
+.xp-card__chip small, .proj-crumb, .proj-kicker, .proj-meta dt, .pop-row__title, .pop-row__meta,
 .pop-button, .scene-nav__item, .pg-cap__sub, .pg-cap__kicker, .pg-kicker, .pg-now__meta, [data-tip-inner],
-.cs .proj-kicker, .cs .cs-label, .cs .cs-cap, .cs .cs-hint, .cs figcaption:not(.cs-pillar__text), .cs .cs-pillar__text > span,
-.cs .cs-nav button, .cs .cs-stat span, .cs .cs-vs__tag {
+.cs .proj-kicker, .cs .cs-facts .cs-label, .cs .cs-cap, .cs .cs-hint, .cs figcaption:not(.cs-pillar__text), .cs .cs-pillar__text > span,
+.cs .cs-stat span, .cs .cs-vs__tag {
   font-family: var(--font-type) !important; text-transform: none !important; font-variant-caps: all-small-caps;
   font-feature-settings: "smcp" 1, "c2sc" 1; letter-spacing: 0.06em !important; font-weight: 600;
+  font-size: calc(var(--sc, 12px) * 1.43) !important;
 }
-/* small caps sit at Garamond's x-height, so the sizes run a few px above the caps they replaced */
-.ab-meta { font-size: 16px; }
-.ab-print figcaption, .ab-quote__by, .ab-quote__hint, .ab-tools-title, .xp-card__chip small { font-size: 15px; }
-.cs .cs-nav button:not(.cs-back) { font-size: 15px; }
-.cs .cs-nav button[aria-current="true"] { font-weight: 700; }
-.xp-filter { font-size: 16px; }
-@media (max-width: 720px) { .xp-filter { padding: 0 9px; font-size: 14px; letter-spacing: 0.04em !important; } }   /* phones: the four pills stay on one row */
-.cs .cs-label { font-size: 18px; font-weight: 700; }
-.cs .cs-facts .cs-label { font-size: 15px; }
-.cs .cs-pillar__text > span, .cs figcaption:not(.cs-pillar__text), .cs .cs-cap { font-size: 15px; }
-/* sans: the badge name, the projects title, project names on the cards and their hover descriptions */
-.scene-brand span, .xp-title, .xp-card__chip [data-xp-title], .xp-card__desc { font-family: var(--font-sans); }
+.pop-button, .scene-nav__item, .pg-cap__kicker, .pg-kicker, .pg-now__meta, [data-tip-inner], .proj-crumb, .proj-kicker, .cs .proj-kicker,
+.proj-meta dt, .ab-quote__hint { --sc: 11px; }
+.xp-card__chip small, .cs .cs-vs__tag, .cs .cs-facts .cs-label { --sc: 12px; }
+.ab-print figcaption, .ab-quote__by, .ab-tools-title, .cs .cs-pillar__text > span, .cs figcaption:not(.cs-pillar__text), .cs .cs-cap { --sc: 12.5px; }
+.ab-meta, .pop-row__title, .pop-row__meta, .cs .cs-hint, .cs .cs-stat span, .pg-cap__sub { --sc: 13px; }
+/* sans: the badge name, the projects title, project names on the cards and their hover descriptions (the case studies'
+   section labels, section list, Back and the filters keep their own Inter styles) */
+.scene-brand span, .xp-title, .xp-card__chip [data-xp-title], .xp-card__desc, .xp-filter, .proj-back { font-family: var(--font-sans); }
 .xp-card__chip [data-xp-title] { font-weight: 600; }
 .cs-hero .proj-title { font-size: clamp(28px, 4vw, 54px); }   /* one line; sized so the longest title clears the × */
 </style>

@@ -24,35 +24,35 @@ typography:
     lineHeight: 1.1
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: 1.45
     letterSpacing: "0.06em"
   body:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
   body-small:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.45
   type:
     fontFamily: "EB Garamond, Garamond, serif (all-small-caps)"
-    fontSize: "15–18px"
+    fontSize: "1.43 x the old caps size (about 16–19px)"
     fontWeight: 600
     lineHeight: 1.45
     letterSpacing: "0.06em"
   label:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "0.08em"
   label-small:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 600
     lineHeight: 1
@@ -70,12 +70,12 @@ typography:
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   body-long:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.7
   case-study:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
@@ -155,7 +155,7 @@ Density is low. Glass panels float above the scene on soft ambient shadows, and 
 
 **Key Characteristics:**
 - Translucent frosted glass for every surface; the season always shows through.
-- Type built around Garamond: EB Garamond headings and true small-caps labels, Hanken Grotesk for reading.
+- Type built around Garamond: EB Garamond headings and true small-caps labels, Inter for reading.
 - Ink-on-frost colour; the white lamplight glow is the only accent, and it only answers interaction.
 - Floating depth: soft ambient shadow at rest, lift and glow on hover.
 - Calm, exact motion: expo ease-out arrivals, short in-out exits, no bounce.
@@ -191,7 +191,7 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 
 ## Typography
 
-**Fonts (two families, at the owner's request):** **EB Garamond** is the only serif. Headings use it (`--font-serif`, 500; the About questions 400): pop-up titles, case-study titles, section heads and h3/h4 card titles, "Hi, I'm Ryan Choi." and the About questions, and Playground titles; case-study hero titles stay on one line at 28–54px. Every piece of small text uses Garamond's **true small caps** (`--font-type`, `font-variant-caps: all-small-caps` with `smcp`/`c2sc`, semibold 600, 0.06em tracking, 15–18px because small caps sit at the x-height): the About meta row, photo caption, quote credit, "Hover for another quote" and "Software I use"; the Projects filter pills, the season and year on each card, crumb and Back; the case studies' kicker, section labels ("The context", 700), fact-sheet keys (Scope, Client…), section list (current item 700), captions, hints and stat and pillar descriptions; list-row titles and dates, glass buttons, the hover label and the Playground kickers and sublines. EB Garamond is self-hosted (`assets/fonts/EBGaramond-var.woff2`, Latin subset, weights 400–800, OFL licence beside it) because the Google Fonts copy drops the small-caps glyphs. **Hanken Grotesk** (`--font-sans`, from Google Fonts, also `--cs-type` in the case studies) is everything else: paragraphs, ledes, fact-sheet values, controls, the "ryan choi" badge, the "projects" title, the project names on the cards and their hover descriptions. No script font.
+**Fonts (two families, at the owner's request):** **EB Garamond** is the only serif. Headings use it (`--font-serif`, 500; the About questions 400): pop-up titles, case-study titles, section heads and h3/h4 card titles, "Hi, I'm Ryan Choi." and the About questions, and Playground titles; case-study hero titles stay on one line at 28–54px. Small text uses Garamond's **true small caps** (`--font-type`, `font-variant-caps: all-small-caps` with `smcp`/`c2sc`, semibold 600, 0.06em tracking): the About meta row, photo caption, quote credit, "Hover for another quote" and "Software I use"; the season and year on each card and the crumb; the case studies' fact-sheet keys (Scope, Client…), captions, hints and stat and pillar descriptions; list-row titles and dates, glass buttons, the hover label and the Playground kickers and sublines. Small caps stand at about 46% of the font size against 66% for capitals, so each piece is set at 1.43 times the size its all-caps label had (`--sc`: 11–13px, so about 16–19px), keeping the letters as tall as before. EB Garamond is self-hosted (`assets/fonts/EBGaramond-var.woff2`, Latin subset, weights 400–800, OFL licence beside it) because the Google Fonts copy drops the small-caps glyphs. **Inter** (`--font-sans`, from Google Fonts, also `--cs-type` in the case studies) is everything else: paragraphs, ledes, fact-sheet values, Back, the filter pills, the case studies' kicker, section labels ("The context", uppercase accent) and section list, the "ryan choi" badge, the "projects" title, the project names on the cards and their hover descriptions. A label never sits in serif directly above a serif heading. No script font.
 **Weights:** Regular (400) for body text, Medium (500) for labels and small titles, Semibold (600) for headlines and titles, and Bold (700) only where the content itself is bold. There is no italic display.
 
 **Character:** Old-style Garamond for voice (headings and small-caps labels) and a quiet sans for reading; hierarchy comes from size, weight, case and the ink / grey tones.
@@ -208,7 +208,7 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 - **Body long** (400, 17px, 1.6–1.7): case-study paragraphs and the lede, capped at 44ch, short paragraphs with 1.3em between them.
 
 ### Named Rules
-**The Garamond Rule.** One serif, EB Garamond: headings, and all small text in its true small caps (never fake caps or uppercase). Everything read at length, plus the badge name, the projects title and the project names and descriptions on the cards, is Hanken Grotesk. No third family and no italic display.
+**The Garamond Rule.** One serif, EB Garamond: headings, and all small text in its true small caps (never fake caps or uppercase). Everything read at length, plus controls, the case-study section labels and list, the badge name, the projects title and the project names and descriptions on the cards, is Inter, so no label stacks serif on a serif heading. No third family and no italic display.
 
 **The Annotation Rule.** Sans titles and labels are uppercase with 0.06–0.08em tracking. Body copy is sentence case with no tracking. The exception is reading type: Display and Heading (the Projects list and case studies) are sentence case with slight negative tracking, because they are read, not scanned. Their kickers and meta labels stay uppercase.
 

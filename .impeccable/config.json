@@ -135,6 +135,12 @@
         ],
         "createdAt": "2026-12-14T08:16:50.561Z",
         "reason": "Agent: false positive - the tracked text is set in all-small-caps (EB Garamond smcp/c2sc), where 5-10% letterspacing is standard; the detector reads it as lowercase body text"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-14T08:31:25.858Z",
+        "reason": "Owner asked for Inter as the sans"
       }
     ]
   }
