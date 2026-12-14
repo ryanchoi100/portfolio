@@ -18,7 +18,7 @@ colors:
   paper-back-shade: "#ebe6de"
 typography:
   headline:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, serif"
     fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.1
@@ -52,13 +52,13 @@ typography:
     lineHeight: 1
     letterSpacing: "0.08em"
   display:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, serif"
     fontSize: "clamp(26px, 3vw, 44px)"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.01em"
   heading:
-    fontFamily: "myriad-pro, Source Sans 3, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, serif"
     fontSize: "clamp(20px, 2.2vw, 28px)"
     fontWeight: 600
     lineHeight: 1.2
@@ -185,24 +185,25 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 
 ## Typography
 
-**Font:** Myriad, the resume's face, everywhere: Myriad Pro when an Adobe Fonts kit is linked, otherwise Source Sans 3 (Adobe's open-source humanist sans in the same spirit), then system-ui. Every control (buttons included) uses it too. The one exception is the case studies, which all use Inter (`--cs-type`).
-**Weights:** Regular (400) for body text, Medium (500) for labels and small titles, Semibold (600) for headlines and titles, and Bold (700) only where the content itself is bold. There is no italic display and no second family.
+**Fonts (three, at the owner's request):** headings are **Fraunces** (`--font-serif`, a soft display serif with optical sizes on, 600; the About questions 500); short sub-descriptions, captions and meta lines are **Source Code Pro** (`--font-type`, 400, a monospaced "type" face, set a step smaller than the sans it replaced because it runs wider, with −0.01em tracking); everything else stays the sans below. Serif: pop-up titles, the Projects title and card names, case-study titles, section heads and h3/h4 card titles, "Hi, I'm Ryan Choi.", the About questions, and Playground titles. Type font: the About subline, meta row, photo caption and quote credit; the Projects card descriptions and years; project ledes (in the case studies too); pop-up intro lines; the Playground subline; and case-study captions, hints and pillar descriptions. Uppercase labels, buttons and body paragraphs keep their sans. Both load from Google Fonts with the sans.
+**Body and label font:** Myriad, the resume's face: Myriad Pro when an Adobe Fonts kit is linked, otherwise Source Sans 3 (Adobe's open-source humanist sans in the same spirit), then system-ui. Every control (buttons included) uses it too. The one exception is the case studies, which all use Inter (`--cs-type`).
+**Weights:** Regular (400) for body text, Medium (500) for labels and small titles, Semibold (600) for headlines and titles, and Bold (700) only where the content itself is bold. There is no italic display.
 
 **Character:** One clean humanist sans that reads like the resume, with hierarchy from size, weight, case and the ink / grey tones. **Adobe Fonts:** add the web project's kit link in `<head>` (a comment marks the spot). `--font-sans` already lists `myriad-pro` first, so nothing else changes.
 
 ### Hierarchy
-- **Headline** (600, 30px, 1.1, −0.01em, sentence case): the pop-up title. One per pop-up.
+- **Headline** (Fraunces 600, 30px, 1.1, −0.01em, sentence case): the pop-up title. One per pop-up.
 - **Title** (500, 13px, 1.45, 0.06em, uppercase): section headings inside a pop-up and list-row titles.
 - **Body** (400, 15px, 1.5–1.6): the pop-up intro line and prose paragraphs, capped at 56–62ch.
 - **Body small** (400, 13px, 1.45–1.5): list-row descriptions, fact lists and the case-study meta, capped at 70ch. Dates use tabular numerals.
 - **Label** (500, 11px, 0.08em, uppercase): glass buttons, section chips, kickers and meta lines.
 - **Label small** (600, 11px, 0.08em, uppercase): the cursor-following hover label.
-- **Display** (600, 26–44px fluid, 1.1, −0.01em, sentence case): a project title on a case-study page. One per page.
-- **Heading** (600, 20–28px fluid, 1.2–1.25, −0.01em, sentence case): the names in the Projects list, each case-study section's headline, and Playground titles. Capped at 22ch.
+- **Display** (Fraunces 600, 26–44px fluid; a case-study hero title 26–50px on one line, 1.1, −0.01em, sentence case): a project title on a case-study page. One per page.
+- **Heading** (Fraunces 600, 20–28px fluid, 1.2–1.25, −0.01em, sentence case): the names in the Projects list, each case-study section's headline, and Playground titles. Capped at 22ch.
 - **Body long** (400, 17px, 1.6–1.7): case-study paragraphs and the lede, capped at 44ch, short paragraphs with 1.3em between them.
 
 ### Named Rules
-**The One Face Rule.** Everything is Myriad (Myriad Pro, or Source Sans 3 until the Adobe kit is linked). Regular for body text; heavier weights only where the design or the content calls for them. No second family and no italic display.
+**The Three Faces Rule.** Headings in Fraunces, short sub-descriptions in Source Code Pro, everything else in Myriad (Myriad Pro, or Source Sans 3 until the Adobe kit is linked; Inter in the case studies). Regular for body text; heavier weights only where the design or the content calls for them. No fourth family and no italic display.
 
 **The Annotation Rule.** Sans titles and labels are uppercase with 0.06–0.08em tracking. Body copy is sentence case with no tracking. The exception is reading type: Display and Heading (the Projects list and case studies) are sentence case with slight negative tracking, because they are read, not scanned. Their kickers and meta labels stay uppercase.
 

@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <!-- Adobe Fonts: to use Myriad Pro itself, add the web project's kit link here, e.g.
      <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css">. --font-sans already names myriad-pro first. -->
 <style>html,body{margin:0;height:100%;overflow:hidden;background:var(--night-water);color:var(--lake-ink);overscroll-behavior:none}a{color:var(--lake-ink)}a:hover{color:var(--lake-ink)}</style>
@@ -41,6 +41,8 @@
      Source Sans 3, Adobe's open-source humanist sans in the same spirit. Regular for body text, semibold / bold
      where the design calls for weight (titles, headlines, labels). */
   --font-sans: 'myriad-pro', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;            /* headings: a soft display serif beside the sans */
+  --font-type: 'Source Code Pro', ui-monospace, 'SF Mono', Menlo, monospace;   /* short sub-descriptions, captions and meta: typewriter-like */
   /* shape */
   --radius-glass: 9px;
   --radius-thumb: 6px;
@@ -835,6 +837,27 @@ button, input, select, textarea { font-family: inherit; }
   .proj-back:hover > span, .proj-back:active { transform: none; }
   .proj-figure > .shot { transform: none; transition: opacity 150ms ease; }
 }
+/* TYPE PAIRING — headings in the serif (Fraunces, optical sizes on), short sub-descriptions, captions and meta lines in
+   the monospaced type font (Source Code Pro, set a step smaller because it runs wider). Body copy keeps its sans
+   (Source Sans 3; Inter in the case studies). Last in the sheet so it wins over the case studies' Inter rule. */
+.pop-head h2, .xp-title, .xp-card__chip [data-xp-title], .proj-title, .ab-lead, .ab-asks li, .pg-cap__title, .pg-now__title,
+.cs .cs-head, .cs :is(h3, h4), .cs .proj-title {
+  font-family: var(--font-serif); font-optical-sizing: auto; font-weight: 600; letter-spacing: -0.01em;
+}
+.ab-asks li { font-weight: 500; }
+.xp-card__chip [data-xp-title] { letter-spacing: 0; }
+.ab-sub, .ab-meta, .ab-print figcaption, .ab-quote__by, .xp-card__desc, .xp-card__chip small, .proj-lede, .pop-head p, .pg-cap__sub,
+.cs .proj-lede, .cs .cs-cap, .cs .cs-hint, .cs figcaption:not(.cs-pillar__text), .cs .cs-pillar__text > span {
+  font-family: var(--font-type); letter-spacing: -0.01em;
+}
+.ab-sub { font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; max-width: 40ch; }
+.ab-meta { font-size: 14px; }
+.ab-print figcaption, .ab-quote__by { font-size: 12.5px; }
+.xp-card__desc, .xp-card__chip small { font-size: 12px; }
+.proj-lede { font-size: 15px; }
+.cs-hero .proj-lede { font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; }
+.cs-hero .proj-title { font-size: clamp(26px, 3.7vw, 50px); }   /* the serif runs wider than the sans, so one-line titles come down a step */
+.pop-head p { font-size: 14px; }
 </style>
 </head>
 <body>
