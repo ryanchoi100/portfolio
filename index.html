@@ -268,12 +268,12 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-tilt > img { display: block; border-radius: inherit; }
 @media (prefers-reduced-motion: reduce) { .ab-tilt { transform: none !important; transition: none; } }
 /* About text reveals (abText): lines rise 24px and fade in, 110ms apart; headlines get the case studies' block reveal
-   (a bar in the text color sweeps across each line, then retracts to the right as the words appear) */
+   (a colored bar — the logo green — sweeps across each line, the charcoal words fade in on top of it, then the bar retracts to the right) */
 .ab-a { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
 .is-in .ab-a, .ab-a.is-in { opacity: 1; transform: none; }
 .ab-a:has(> .ab-br) { opacity: 1; transform: none; transition: none; }
-.ab-br { background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
-.is-in .ab-br { animation: cs-br 1000ms calc(var(--i, 0) * 110ms) both; }
+.ab-br { --br-bar: #21b685; background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
+.is-in .ab-br { animation: cs-br 1300ms calc(var(--i, 0) * 110ms) both; }
 /* rows alternate sides so the page balances: photo | text, text | photo, text | quote */
 .ab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4.5vw, 64px); align-items: center; }
 .ab-row + .ab-row { margin-top: clamp(40px, 7vh, 80px); }
@@ -283,9 +283,6 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-sub { margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; max-width: 34ch; text-wrap: pretty; color: var(--lake-ink-muted); }
 .ab-meta { list-style: none; margin: 2px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.4; color: var(--lake-ink-soft); }
 .ab-meta li { display: flex; align-items: flex-start; gap: 10px; }
-.ab-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; transition: text-decoration-color var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover); }
-.ab-link:hover { color: var(--lake-ink); text-decoration-color: currentColor; }
-.ab-link:focus-visible { outline: 2px solid var(--lake-ink); outline-offset: 2px; border-radius: 2px; }
 .ab-meta svg { flex: none; margin-top: 0.5px; fill: none; stroke: var(--lake-ink-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ab-asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .ab-asks li { padding-left: 16px; border-left: 2px solid color-mix(in srgb, var(--lake-ink) 22%, transparent); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--lake-ink); text-wrap: pretty; }
@@ -752,12 +749,13 @@ button, input, select, textarea { font-family: inherit; }
 /* block reveal (section heads): the head itself doesn't fade or rise; its words are hidden until a bar in the text color has
    swept across each line, then show as the bar retracts to the right. 1s in all, delayed like the head's own atom. */
 .cs .cs-head.cs-a:has(> .cs-br) { opacity: 1; transform: none; transition: none; }
-.cs-br { background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
-.is-in .cs-br { animation: cs-br 1000ms calc(var(--i, 0) * 120ms) both; }
-@keyframes cs-br {
-  0% { background-size: 0% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1); }
-  50% { background-size: 100% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; }
-  50.01% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1); }
+.cs-br { --br-bar: color-mix(in srgb, var(--cs-accent) 72%, #fff); background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
+.is-in .cs-br { animation: cs-br 1300ms calc(var(--i, 0) * 120ms) both; }
+@keyframes cs-br {   /* bar sweeps in (0-40%), the words fade in on the full bar (40-58%), the bar retracts to the right (58-100%) */
+  0% { background-size: 0% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40% { background-size: 100% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; }
+  40.01% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: transparent; animation-timing-function: ease-out; }
+  58% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
   100% { background-size: 0% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; }
 }
 /* scroll reveal */
@@ -820,6 +818,11 @@ button, input, select, textarea { font-family: inherit; }
 /* Keyboard access to the scene objects: invisible until a key-user tabs into it, then shown as glass chips */
 .scene-brand { position: absolute; top: 16px; left: 16px; z-index: 14; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 7px; border-radius: 999px; pointer-events: none; font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
 .scene-brand img { display: block; width: 28px; height: 28px; }
+/* Season hint: a small glass note, bottom center of the scene; decorative to the pointer so the season scroll is untouched */
+.scene-hint { position: absolute; left: 50%; bottom: 18px; z-index: 14; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; pointer-events: none; font-family: var(--font-sans); font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0; color: var(--lake-ink-muted); white-space: nowrap; }
+.scene-hint__touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .scene-hint__mouse { display: none; } .scene-hint__touch { display: inline; } }
+@media (max-width: 720px) { .scene-hint { bottom: 14px; font-size: 11.5px; } }
 @media (max-width: 720px) { .scene-brand { top: 12px; left: 12px; font-size: 14px; padding: 5px 12px 5px 6px; } .scene-brand img { width: 24px; height: 24px; } }
 .scene-nav { position: absolute; top: 64px; left: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); }
 .scene-nav:not(:focus-within):not([data-held]) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
@@ -873,7 +876,8 @@ button, input, select, textarea { font-family: inherit; }
   font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.005em;
 }
 .ab-asks li { font-weight: 400; }
-.scene-brand span, .xp-title, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
+.xp-title { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; }   /* the Projects title: Garamond, lowercase "projects" */
+.scene-brand span, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
 .xp-card__chip [data-xp-title] { font-weight: 600; }
 .cs-hero .proj-title { font-size: clamp(28px, 4vw, 54px); }   /* one line; sized so the longest title clears the × */
 </style>
@@ -995,7 +999,8 @@ button, input, select, textarea { font-family: inherit; }
   </div>
 
   <!-- Brand: the logo and name, top-left of the scene (a glass badge; decorative to the pointer, so the scene stays clickable) -->
-  <div class="scene-brand glass"><img src="assets/about/logo.svg" alt="" width="28" height="28"><span>ryan choi</span></div>
+  <div class="scene-brand glass"><img src="assets/about/logo-noeye.svg" alt="" width="28" height="28"><span>ryan choi</span></div>
+  <p class="scene-hint glass"><span class="scene-hint__mouse">Scroll to change the season</span><span class="scene-hint__touch">Swipe to change the season</span></p>
 
   <!-- Keyboard / screen-reader access to the pop-ups (the scene objects themselves are pointer-only). Hidden until focused. -->
   <nav class="scene-nav" aria-label="Portfolio sections" data-scene-nav="">
@@ -1085,8 +1090,6 @@ button, input, select, textarea { font-family: inherit; }
           <ul class="ab-meta">
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Boston, MA</span></li>
             <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 2.9 5.5 2.9s5.5-1.6 5.5-2.9V11"/><path d="M21.5 9v5"/></svg><span>BS Computer Science and Design, <span class="hl">Northeastern</span></span></li>
-            <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><a class="ab-link" href="mailto:ryanchoidesigns@gmail.com">ryanchoidesigns@gmail.com</a></li>
-            <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.6v.01M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6v3.4"/></svg><a class="ab-link" href="https://www.linkedin.com/in/ryan-choi100/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
           <p class="ab-sub">A third-year student who’s always been curious about how people interact with technology.</p>
         </div>
