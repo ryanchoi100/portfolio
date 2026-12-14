@@ -268,6 +268,13 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-tilt.is-tilting::after { opacity: 1; }
 .ab-tilt > img { display: block; border-radius: inherit; }
 @media (prefers-reduced-motion: reduce) { .ab-tilt { transform: none !important; transition: none; } }
+/* About text reveals (abText): lines rise 24px and fade in, 110ms apart; headlines get the case studies' block reveal
+   (a bar in the text color sweeps across each line, then retracts to the right as the words appear) */
+.ab-a { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
+.is-in .ab-a, .ab-a.is-in { opacity: 1; transform: none; }
+.ab-a:has(> .ab-br) { opacity: 1; transform: none; transition: none; }
+.ab-br { background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
+.is-in .ab-br { animation: cs-br 1000ms calc(var(--i, 0) * 110ms) both; }
 .ab-head { flex-direction: row; align-items: center; gap: 12px; }
 .ab-logo { display: block; width: 40px; height: 40px; flex: none; }
 /* rows alternate sides so the page balances: photo | text, text | photo, text | quote */
@@ -1506,7 +1513,7 @@ class SeasonsScene {
     if (pop.dataset.variant === 'paper') this.revealPaper(pop);
     if (page === 'experience') this.xpInit(pop);
     if (page === 'playground') this.playInit(pop);
-    if (page === 'about') { this.abBubbles(pop); this.abQuote(pop); this.abTilt(pop); this.abXHide(pop); this.aboutIntro(pop); }
+    if (page === 'about') { this.abBubbles(pop); this.abQuote(pop); this.abTilt(pop); this.abXHide(pop); this.abText(pop); this.aboutIntro(pop); }
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
   }
   // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
@@ -1597,12 +1604,12 @@ class SeasonsScene {
     // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
     const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
     const finish = () => { if (done) return; done = true; delete pop.dataset.abIntro; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
-      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); this.abArm?.(); this.abQuoteGo?.(); };
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); this.abArm?.(); this.abTextGo?.(); };
     this.abStop = () => { done = true; delete pop.dataset.abIntro; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
     const reveal = () => {
-      if (done) return; vid?.remove(); delete pop.dataset.abIntro; this.abArm?.(); this.abQuoteGo?.();
+      if (done) return; vid?.remove(); delete pop.dataset.abIntro; this.abArm?.(); this.abTextGo?.();
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
@@ -1877,7 +1884,7 @@ class SeasonsScene {
       this.xpProject = null; this.xpBusy = false; pop.setAttribute('aria-labelledby', 'popup-title');
       this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
       this.playStop(pop);
-      this.abStop?.(); this.abStop = null; this.abAnims = null; this.abBubStop?.(); this.abBubStop = null; this.abBurst = null; this.abArm = null; this.abQuoteStop?.(); this.abQuoteStop = null; this.abQuoteGo = null;
+      this.abStop?.(); this.abStop = null; this.abAnims = null; this.abBubStop?.(); this.abBubStop = null; this.abBurst = null; this.abArm = null; this.abQuoteStop?.(); this.abQuoteStop = null; this.abQuoteGo = null; this.abTextStop?.(); this.abTextStop = null; this.abTextGo = null;
       delete el.querySelector('[data-scene-nav]')?.dataset.held; // focus is back on the nav, so :focus-within keeps it shown
     };
     const onEnd = e => { if (e.target === pop && e.propertyName === 'opacity') finish(); };
@@ -1928,6 +1935,26 @@ class SeasonsScene {
       else if (d > 4) pop.dataset.xhide = '';
       if (Math.abs(d) > 4 || top <= 8) lastTop.set(sc, top);
     }, { capture: true, passive: true });
+  }
+  // About text reveals, the same moves as the case studies: headlines (the title, the greeting and the two questions)
+  // are hidden until a bar in the text color sweeps across each line and retracts as the words appear; the other lines
+  // rise and fade in one after another. The header and first row play once the intro has shown the page (abTextGo);
+  // the rest play as they scroll into view. The quote starts typing once its block has arrived. Reduced motion: none.
+  abText(pop) {
+    const sc = pop.querySelector('.pop-scroll'); if (!sc) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.abTextGo = null; return; }
+    sc.querySelectorAll('#popup-title, .ab-lead, .ab-asks li').forEach(h => { h.innerHTML = `<span class="ab-br">${h.innerHTML}</span>`; });
+    const ATOM = '.ab-logo, #popup-title, .ab-lead, .ab-meta li, .ab-sub, .ab-asks li, .ab-body';
+    const blocks = [...sc.querySelectorAll('.ab-head, .ab-copy, .ab-quote, .ab-tools-title')];
+    blocks.forEach(b => { const atoms = b.matches('.ab-quote, .ab-tools-title') ? [b] : [...b.querySelectorAll(ATOM)];
+      atoms.forEach((n, i) => { n.classList.add('ab-a'); n.style.setProperty('--i', Math.min(i, 8)); }); });
+    const show = n => { n.classList.add('is-in'); io.unobserve(n); if (n.matches('.ab-quote')) this.abQuoteGo?.(); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { root: sc, threshold: 0.18, rootMargin: '0px 0px -10% 0px' });
+    // at the very bottom nothing can scroll further into view, so reveal whatever is left
+    const atEnd = () => { if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) blocks.forEach(n => n.classList.contains('is-in') || show(n)); };
+    this.abTextGo = () => { if (this.abTextOn) return; this.abTextOn = true; blocks.forEach(n => io.observe(n)); sc.addEventListener('scroll', atEnd, { passive: true }); };
+    this.abTextOn = false;
+    this.abTextStop = () => { io.disconnect(); sc.removeEventListener('scroll', atEnd); this.abTextOn = false; };
   }
   // About: like Projects, the × fades out while scrolling down and back in when scrolling up (or at the top); the
   // header scrolls away with the page. The scroller is replaced on close, so the listener goes with it.
