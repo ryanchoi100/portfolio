@@ -40,15 +40,11 @@ typography:
     fontWeight: 400
     lineHeight: 1.45
   type:
-    fontFamily: "EB Garamond, Garamond, serif (always uppercase)"
-    fontSize: "12–14px"
-    fontWeight: 500
+    fontFamily: "EB Garamond, Garamond, serif (all-small-caps)"
+    fontSize: "15–18px"
+    fontWeight: 600
     lineHeight: 1.45
-    letterSpacing: "0.09em"
-  script:
-    fontFamily: "Pinyon Script, cursive"
-    fontSize: "21px badge; 38–58px projects title"
-    fontWeight: 400
+    letterSpacing: "0.06em"
   label:
     fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "11px"
@@ -159,7 +155,7 @@ Density is low. Glass panels float above the scene on soft ambient shadows, and 
 
 **Key Characteristics:**
 - Translucent frosted glass for every surface; the season always shows through.
-- Type built around Garamond: EB Garamond headings and small caps labels, Hanken Grotesk for reading, Pinyon Script on two accents.
+- Type built around Garamond: EB Garamond headings and true small-caps labels, Hanken Grotesk for reading.
 - Ink-on-frost colour; the white lamplight glow is the only accent, and it only answers interaction.
 - Floating depth: soft ambient shadow at rest, lift and glow on hover.
 - Calm, exact motion: expo ease-out arrivals, short in-out exits, no bounce.
@@ -195,10 +191,10 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 
 ## Typography
 
-**Fonts (built around Garamond, at the owner's request):** headings are **EB Garamond** (`--font-serif`, 500; the About questions 400; project card names 600). Every piece of small text is **EB Garamond in all caps** (`--font-type`, 500, 0.09em tracking, 12–14px): the About meta row, photo caption, quote credit, "Hover for another quote" and "Software I use"; the Projects filter pills, card descriptions and years, crumb and Back; the case studies' kicker, section labels ("The context"), fact-sheet keys (Scope, Client…), section list, captions, hints and stat and pillar descriptions; list-row titles and dates, glass buttons, the hover label and the Playground kickers and sublines. Paragraphs, ledes, fact-sheet values and controls are **Hanken Grotesk** (`--font-sans`, a calm, slightly warm sans that sits well beside Garamond), in the case studies too (`--cs-type` now points at it). **Pinyon Script** (`--font-script`, a copperplate script with Garamond's old-style formality) is an accent used in exactly two places: "ryan choi" in the corner badge (21px) and the "projects" title (38–58px, padded 0.16em on the left for the p's entry stroke). All four load from Google Fonts. Serif headings: pop-up titles, card names, case-study titles, section heads and h3/h4 card titles, "Hi, I'm Ryan Choi.", the About questions and Playground titles; case-study hero titles stay on one line at 28–54px.
+**Fonts (two families, at the owner's request):** **EB Garamond** is the only serif. Headings use it (`--font-serif`, 500; the About questions 400): pop-up titles, case-study titles, section heads and h3/h4 card titles, "Hi, I'm Ryan Choi." and the About questions, and Playground titles; case-study hero titles stay on one line at 28–54px. Every piece of small text uses Garamond's **true small caps** (`--font-type`, `font-variant-caps: all-small-caps` with `smcp`/`c2sc`, semibold 600, 0.06em tracking, 15–18px because small caps sit at the x-height): the About meta row, photo caption, quote credit, "Hover for another quote" and "Software I use"; the Projects filter pills, the season and year on each card, crumb and Back; the case studies' kicker, section labels ("The context", 700), fact-sheet keys (Scope, Client…), section list (current item 700), captions, hints and stat and pillar descriptions; list-row titles and dates, glass buttons, the hover label and the Playground kickers and sublines. EB Garamond is self-hosted (`assets/fonts/EBGaramond-var.woff2`, Latin subset, weights 400–800, OFL licence beside it) because the Google Fonts copy drops the small-caps glyphs. **Hanken Grotesk** (`--font-sans`, from Google Fonts, also `--cs-type` in the case studies) is everything else: paragraphs, ledes, fact-sheet values, controls, the "ryan choi" badge, the "projects" title, the project names on the cards and their hover descriptions. No script font.
 **Weights:** Regular (400) for body text, Medium (500) for labels and small titles, Semibold (600) for headlines and titles, and Bold (700) only where the content itself is bold. There is no italic display.
 
-**Character:** Old-style Garamond for voice (headings and small caps labels), a quiet sans for reading, and one script flourish; hierarchy comes from size, weight, case and the ink / grey tones.
+**Character:** Old-style Garamond for voice (headings and small-caps labels) and a quiet sans for reading; hierarchy comes from size, weight, case and the ink / grey tones.
 
 ### Hierarchy
 - **Headline** (EB Garamond 500, 30px, 1.1, −0.01em, sentence case): the pop-up title. One per pop-up.
@@ -212,7 +208,7 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 - **Body long** (400, 17px, 1.6–1.7): case-study paragraphs and the lede, capped at 44ch, short paragraphs with 1.3em between them.
 
 ### Named Rules
-**The Garamond Rule.** Headings in EB Garamond; all small text in EB Garamond capitals; everything you read at length in Hanken Grotesk; Pinyon Script only on the badge name and the projects title, never on text that has to be read quickly. No fifth role and no italic display.
+**The Garamond Rule.** One serif, EB Garamond: headings, and all small text in its true small caps (never fake caps or uppercase). Everything read at length, plus the badge name, the projects title and the project names and descriptions on the cards, is Hanken Grotesk. No third family and no italic display.
 
 **The Annotation Rule.** Sans titles and labels are uppercase with 0.06–0.08em tracking. Body copy is sentence case with no tracking. The exception is reading type: Display and Heading (the Projects list and case studies) are sentence case with slight negative tracking, because they are read, not scanned. Their kickers and meta labels stay uppercase.
 
