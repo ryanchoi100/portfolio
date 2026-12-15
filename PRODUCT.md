@@ -24,7 +24,7 @@ Professional positioning comes from the resume: UI/UX, brand and motion design a
 
 ## Operating Context
 
-- Navigation by scene object: house → About Me, tree → Resume, boat (snowman in winter) → Projects (projects and experience). The garden has no page for now (Playground comes after launch). Each opens a frosted-glass pop-up over the scene.
+- Navigation by scene object: house → About Me, tree → Projects, boat (snowman in winter) → Resume. The garden has no page for now (Playground comes after launch). Each opens a frosted-glass pop-up over the scene.
 - Seasons change by wheel, touch swipe and arrow / Page / Space keys. While a pop-up is open the season never changes.
 - A sections menu, invisible until tabbed into, opens every pop-up from the keyboard.
 - Visitors arrive on desktop and on phones. The painting keeps its proportions on every screen; on phones it is wider than the screen, so a sideways swipe pans across it (up/down still changes the season) and every object, the boat included, can be reached and tapped.
