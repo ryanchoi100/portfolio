@@ -7,8 +7,7 @@ A full-viewport painterly landscape (lake, house, tree, boat, garden) that cycle
 
 ## Files
 - `index.html` — **single source of truth.** Standalone, dependency-free vanilla JS. Serve over HTTP (`npx serve .`); canvases read image pixels so `file://` fails with CORS.
-- `seasons/` — image assets (per season: `-plate.jpg`, `-tree.png`, `-refl.png`, `-lights.png`).
-- `source/Seasons.dc.html` + `support.js` — the same design in the prototype's component format (reference only; identical logic).
+- `seasons/` — image assets, WebP (per season: `-plate`, `-tree`, `-refl`, `-lights`).
 
 All logic lives in `class SeasonsScene` in `index.html`, split into commented sections (search for `// ====`). To port into React/Vue/etc.: render the same markup, set `rootRef.current` to the root element, call `componentDidMount()` on mount and `componentWillUnmount()` on unmount.
 

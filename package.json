@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "A full-viewport painterly landscape (lake, house, tree, boat, garden) that cycles endlessly Spring → Summer → Autumn → Winter as the visitor scrolls. Scene objects are the site navigation: hovering one reveals an animated figure plus a frosted-glass label; the garden opens a Playground pop-up.",
+  "description": "A full-viewport painterly landscape (lake, house, tree, boat, garden) that cycles endlessly Spring → Summer → Autumn → Winter as the visitor scrolls. Scene objects are the site navigation: hovering one reveals an animated figure plus a frosted-glass label; the house, tree and boat open About Me, Projects and the Resume.",
   "main": "index.js",
   "directories": {
     "doc": "docs"

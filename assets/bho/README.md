@@ -13,7 +13,7 @@ Opens from the **BHO card in Projects** (the boat). It is built at runtime by `c
   - `final-*`: each page's full board of states, rebuilt with even 100px spacing around and between frames.
   - `design-color`, `design-type`, `components-*`: the design system. Transparent edges are flattened onto #f2f2f2.
   - `daily-sheet`: one day of BHO's observation sheet, which the owner sent in chat.
-- `demo.mp4` / `demo-poster-*.webp`: the walkthrough, converted from `BHO_Demonstration.mov` (2:15, 1600 px wide, H.264, about 2.7 MB).
+- `demo.mp4` / `demo-poster-1200.webp`: the walkthrough, converted from `BHO_Demonstration.mov` (2:15, 1600 px wide, H.264, about 2.7 MB).
 
 ## Sources
 - The owner's brief and messages.

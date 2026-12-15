@@ -119,15 +119,6 @@
         "reason": "Owner asked for all small text in all-caps Garamond, including the one-line project card descriptions and case-study captions"
       },
       {
-        "rule": "design-system-font",
-        "value": "*",
-        "files": [
-          "origami/index.html"
-        ],
-        "createdAt": "2026-12-14T08:06:11.294Z",
-        "reason": "origami/ is a separate standalone demo page, not linked from the site and outside the site type system"
-      },
-      {
         "rule": "wide-tracking",
         "value": "*",
         "files": [
