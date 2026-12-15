@@ -19,7 +19,7 @@ All logic lives in `class SeasonsScene` in `index.html`, split into commented se
 | Tree | 785,285→1010,505 | all | reader fades in; leaves / snow fall | RESUME | TODO |
 | Boat | 360,508→495,550 | not winter | fisher fades in; ripples | EXPERIENCE | TODO |
 | Snowman | 398,468→460,548 | winter | kneeler fixes scarf | EXPERIENCE | TODO |
-| Garden | 590,474→634,506 | all | white glow; gardener fades in | PLAYGROUND | opens Playground pop-up |
+| Garden | 590,474→634,506 | all | white glow; gardener fades in; counts in the season tally | none | nothing (Playground removed until after launch) |
 
 Hitboxes don't overlap (boat and snowman share a spot but are never active in the same season). First match in `hits` wins.
 
@@ -51,12 +51,10 @@ Painted once per season into a canvas (`paintGarden`) — same footprint in all 
 Follows the cursor, centred 22 px below, flips above near the bottom, clamped 6 px from edges, eased 0.35/frame.
 Glass tokens (reused by the pop-up): bg `rgba(255,255,255,0.62)`, `backdrop-filter: blur(10px) saturate(1.4)`, border `1px solid rgba(255,255,255,0.6)`, radius 9px, shadow `0 4px 14px rgba(20,28,38,.10), inset 0 1px 0 rgba(255,255,255,.35)`, ink `#141c24`, Source Sans 3 600 11px uppercase, letter-spacing .08em. Fade .25 s, scale .94 → 1.
 
-## Playground pop-up
-- Same glass pop-up shell as the other pages (panel about 80vw x 90vh). Inside is an "assembly": a tight cluster of 8 barely-rounded logo tiles (9px corners, like the glass) at different depths in the middle of the panel, nearly still at rest; scrolling or dragging turns each lane like a small carousel (odd lanes right, even lanes left), tiles circling in front of and behind each other in an endless loop while all of them stay visible in a compact central cluster; clicking a tile flies it to the centre as a landscape card while the others scatter, shrink a little and float with the mouse and the title rises in below; another click swaps it, and Escape lets it go. See DESIGN.md, Playground.
-- While open, the overlay stops wheel/pointer/click propagation and arrow keys are ignored by the scene, so the season never changes.
-- Six placeholder tiles: put an `<img>` or `<video>` inside an entry's `.pg-card__media` in `[data-pg-src]` (see the comment above the playground template).
+## Playground
+Removed until after launch (the owner will add it later). The previous version is in the git history.
 
 ## TODO for the real build
 - Click destinations for About Me / Resume / Experience.
-- Real Playground logos and logo animations.
+- Playground (to be added after launch).
 - Fonts: Myriad everywhere: Myriad Pro via an Adobe Fonts kit (add its link in `<head>`, a comment marks the spot), otherwise Source Sans 3 from Google Fonts. Regular for body text, heavier weights for titles and labels.

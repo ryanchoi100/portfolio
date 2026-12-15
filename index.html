@@ -432,66 +432,6 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
   .proj-figure > .shot { grid-area: 1 / 1; }
   .proj-sec { min-height: 0; padding-top: 56px; }
 }
-/* ======================================================================
-   PLAYGROUND — "assembly": rows of rounded-square logo tiles that overlap and drift on their own, the odd
-   rows to the right and the even rows to the left; scrolling or dragging pushes them further the same ways
-   (playFrame positions a recycled pool every frame, wrapping each row so it never ends). Clicking a tile
-   brings it to the centre as a landscape card while the field parts around it, the panel takes on the
-   tile's colour and its title rises in below; clicking another tile swaps them. Hover = fluid glass lift.
-   ====================================================================== */
-.popup[data-page="playground"] .popup__panel { overflow: hidden; }
-.pg { position: relative; isolation: isolate; flex: 1; min-height: 0; margin: calc(-1 * var(--panel-pad)); touch-action: none; outline: none; -webkit-user-select: none; user-select: none; }
-.pg-tint {   /* the focused tile's colour, washed over the panel */
-  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 700ms var(--ease-out);
-  background: radial-gradient(75% 70% at 50% 44%, var(--sel, transparent), transparent 78%), radial-gradient(55% 50% at 50% 44%, var(--sel, transparent), transparent 80%);
-}
-.pg[data-focus] .pg-tint { opacity: 1; }
-.pg-track { position: absolute; inset: 0; }
-.pg-card {
-  position: absolute; left: 0; top: 0; width: var(--pg-s, 160px); height: var(--pg-s, 160px); padding: 0; border: 0; background: none;
-  border-radius: var(--radius-glass); cursor: pointer; will-change: transform;
-}
-.pg-card:hover { z-index: 400 !important; }   /* the lifted tile rides over its neighbours */
-.pg-card__body {
-  position: absolute; inset: 0; display: block; border-radius: inherit; background: var(--paper-back);   /* solid tile under the media */
-  box-shadow: 0 10px 24px rgba(20, 28, 38, 0.22), 0 2px 6px rgba(20, 28, 38, 0.12);
-  transition: scale 380ms var(--ease-out), box-shadow 380ms var(--ease-out);
-}
-.pg-card__media { position: absolute; inset: 0; border-radius: inherit; }
-.pg-card__media > img, .pg-card__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pg-card__shine {
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-  background: radial-gradient(55% 45% at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 70%);
-  box-shadow: inset 0 0 0 1.5px rgba(var(--glow-rgb), 0.85), inset 0 0 28px rgba(var(--glow-rgb), 0.4);
-  transition: opacity 350ms var(--ease-out);
-}
-/* the focused card (landscape) and its caption */
-.pg-stage { position: absolute; z-index: 500; overflow: hidden; border-radius: var(--radius-glass); background: var(--paper-back); box-shadow: 0 30px 60px rgba(20, 28, 38, 0.32), 0 6px 16px rgba(20, 28, 38, 0.16); will-change: left, top, width, height; }
-.pg-stage .pg-card__media { border-radius: 0; font-size: 13px; }
-.pg-cap { position: absolute; z-index: 500; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(90%, 560px); text-align: center; transform: translateX(-50%); pointer-events: none; }
-.pg-cap[hidden] { display: none; }
-.pg-cap p { margin: 0; }
-.pg-cap__kicker { font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lake-ink-muted); }
-.pg-cap__title { font-family: var(--font-sans); font-size: clamp(28px, 3vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
-.pg-cap__sub { font-size: 15px; letter-spacing: 0.04em; color: var(--lake-ink-muted); }
-/* idle caption chip */
-.pg-now { position: absolute; left: var(--panel-pad); bottom: var(--panel-pad); z-index: 600; display: flex; flex-direction: column; gap: 8px; max-width: 46%; padding: 14px 16px; box-sizing: border-box; pointer-events: none; transition: opacity 300ms ease; }
-.pg[data-focus] .pg-now { opacity: 0; }
-@media (max-width: 720px) { .pg-now { max-width: calc(100% - 2 * var(--panel-pad)); } }
-.pg-now p, .pg-kicker { margin: 0; }
-.pg-kicker { font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lake-ink-muted); }
-.pg-now__title { font-family: var(--font-sans); font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
-.pg-now__meta { font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lake-ink-muted); }
-.pg:focus-visible .pg-now { outline: 2px solid var(--lake-ink); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) {
-  .pg-card:hover .pg-card__shine { opacity: 1; }
-  .pg-card:hover .pg-card__body { scale: 1.08; box-shadow: var(--shadow-lifted); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pg-card__body { transition: box-shadow 150ms ease; }
-  .pg-card:hover .pg-card__body { scale: none; }
-  .pg-tint, .pg-now { transition-duration: 150ms; }
-}
 /* Grey sets the tone and ink picks out what matters: intros and ledes are grey with their key words in ink (.hl);
    reading paragraphs and facts use the softer ink */
 .pop-head p, .proj-lede { color: var(--lake-ink-muted); }
@@ -880,7 +820,7 @@ button, input, select, textarea { font-family: inherit; }
 /* TYPE PAIRING — headings in EB Garamond; everything else, small text included (meta lines, captions, credits,
    kickers, labels, fact-sheet keys, the section list, Back, filters, dates, the hover label), in Inter. Last in the
    sheet so it wins. */
-.pop-head h2, .proj-title, .ab-asks li, .pg-cap__title, .pg-now__title,
+.pop-head h2, .proj-title, .ab-asks li,
 .cs .cs-head, .cs :is(h3, h4), .cs .proj-title {
   font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.005em;
 }
@@ -900,7 +840,7 @@ button, input, select, textarea { font-family: inherit; }
      viewport (object-fit: cover); every overlay below is positioned in % of that stage, and all JS
      drawing / hit-testing works in 1456×813 scene units.
      Layer order per slide (bottom→top): plate · smoke · tree · tree reflection · reader · window lights ·
-     falling leaves/snow · boat · snowman kneeler · garden · gardener. Then: hover label, Playground pop-up.
+     falling leaves/snow · boat · snowman kneeler · garden · gardener. Then: hover label.
      ====================================================================== -->
 <div id="root" style="position:fixed;inset:0;overflow:hidden;background:#1d2630;touch-action:none;user-select:none;cursor:default">
     <!-- spring -->
@@ -1016,31 +956,11 @@ button, input, select, textarea { font-family: inherit; }
     <button class="scene-nav__item glass" type="button" data-open="about">About Me</button>
     <button class="scene-nav__item glass" type="button" data-open="resume">Resume</button>
     <button class="scene-nav__item glass" type="button" data-open="experience">Projects</button>
-    <button class="scene-nav__item glass" type="button" data-open="playground">Playground</button>
   </nav>
 
   <!-- ==== POP-UP SHELL — one reusable glass dialog (styles: .popup in <head>). Clicking a scene object calls openPopup(key):
        the matching <template data-popup-page> below is cloned into [data-popup-content]. To edit a page, edit only its template.
        The shell swallows wheel/pointer/click so the season scroll never sees them. ==== -->
-  <!-- Fluid-glass hover for Playground cards: noise confined to a band around the card's edge (dilated alpha
-       minus eroded alpha) displaces only the rim, so the edges ripple like liquid while the middle stays still.
-       The displacement scale is eased in and out by playFrame; the noise drifts via SMIL. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="pg-liquid" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.015" numOctaves="2" seed="4" result="noise">
-        <animate attributeName="baseFrequency" dur="7s" values="0.011 0.015;0.016 0.010;0.011 0.015" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="outer"/>
-      <feMorphology in="SourceAlpha" operator="erode" radius="22" result="inner"/>
-      <feGaussianBlur in="inner" stdDeviation="9" result="innerSoft"/>
-      <feComposite in="outer" in2="innerSoft" operator="out" result="rim"/>
-      <feGaussianBlur in="rim" stdDeviation="4" result="rimSoft"/>
-      <feComposite in="noise" in2="rimSoft" operator="in" result="rimNoise"/>
-      <feFlood flood-color="rgb(128,128,128)" result="neutral"/>
-      <feComposite in="rimNoise" in2="neutral" operator="over" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" data-pg-disp=""/>
-    </filter>
-  </svg>
   <div class="popup" data-popup="" data-state="closed" role="dialog" aria-modal="true" aria-labelledby="popup-title">
     <div class="popup__panel glass" data-popup-panel="">
       <div class="popup__bar"><button class="popup__close glass" type="button" data-popup-close="" aria-label="Close">×</button></div>
@@ -1065,7 +985,6 @@ button, input, select, textarea { font-family: inherit; }
           <button type="button" data-foot-go="experience">projects</button>
           <button type="button" data-foot-go="about">about me</button>
           <button type="button" data-foot-go="resume">resume</button>
-          <button type="button" data-foot-go="playground">playground</button>
         </nav>
         <div class="site-foot__chat">
           <p>Let’s chat!</p>
@@ -1273,39 +1192,6 @@ button, input, select, textarea { font-family: inherit; }
     <div class="pop-scroll proj-scroll" data-proj-scroll><div data-cs-mount></div></div>
   </template>
 
-  <!-- Playground — opened from the garden. "Assembly": rows of rounded-square logo tiles that overlap and drift
-       on their own (odd rows right, even rows left); the wheel or a drag pushes them further the same ways.
-       Clicking a tile brings it to the centre as a landscape card, the field parts around it, the panel takes on
-       its colour and its title rises in below. Clicking another tile swaps them; Escape or a click on empty
-       space lets it go back. Keyboard: the field takes focus; arrow keys step through the logos.
-       MEDIA: the six entries in [data-pg-src] are the source for every tile. Each is a labelled placeholder;
-       to use real work, put an <img> or <video> inside its .pg-card__media (e.g. <img src="playground/logo-01.svg"
-       alt="…"> or <video src="playground/logo-anim-01.mp4" autoplay muted loop playsinline></video>). The tiles
-       and the focused card reuse the same media. data-title / data-kind feed the caption. -->
-  <template data-popup-page="playground">
-    <div class="pg" data-pg tabindex="0" aria-label="Playground: logos and logo animations. Arrow keys step through them, Escape lets one go.">
-      <div hidden data-pg-src>
-        <div data-title="Logo animation 01" data-kind="Motion" style="--tint:rgba(158,182,160,0.42)"><span class="shot pg-card__media">Logo animation 01 · placeholder</span></div>
-        <div data-title="Logo 01" data-kind="Identity" style="--tint:rgba(236,196,128,0.42)"><span class="shot pg-card__media">Logo 01 · placeholder</span></div>
-        <div data-title="Logo animation 02" data-kind="Motion" style="--tint:rgba(64,78,112,0.42)"><span class="shot pg-card__media">Logo animation 02 · placeholder</span></div>
-        <div data-title="Logo 02" data-kind="Identity" style="--tint:rgba(208,128,96,0.42)"><span class="shot pg-card__media">Logo 02 · placeholder</span></div>
-        <div data-title="Logo animation 03" data-kind="Motion" style="--tint:rgba(168,88,52,0.42)"><span class="shot pg-card__media">Logo animation 03 · placeholder</span></div>
-        <div data-title="Logo 03" data-kind="Identity" style="--tint:rgba(124,146,150,0.42)"><span class="shot pg-card__media">Logo 03 · placeholder</span></div>
-      </div>
-      <div class="pg-tint" aria-hidden="true"></div>
-      <div class="pg-track" data-pg-track></div>
-      <div class="pg-cap" data-pg-cap hidden>
-        <p class="pg-cap__kicker" data-pg-cap-kicker></p>
-        <p class="pg-cap__title" data-pg-cap-title aria-live="polite"></p>
-        <p class="pg-cap__sub" data-pg-cap-sub></p>
-      </div>
-      <div class="pg-now glass" data-reveal>
-        <h2 id="popup-title" class="pg-kicker">Playground</h2>
-        <p class="pg-now__title">Logos &amp; motion</p>
-        <p class="pg-now__meta">Six placeholders · click one, scroll to shift the rows</p>
-      </div>
-    </div>
-  </template>
 </div>
 <!-- case-study content: one file per case study, each adds itself to window.CASE_STUDIES (docs/case-study-system.md). Bump ?v= whenever a content file changes, so browsers never pair a cached old copy with the new page -->
 <script src="assets/bcan/content.js?v=9"></script>
@@ -1329,10 +1215,10 @@ class SeasonsScene {
   // wins) and arranged so none overlap: house and tree meet at x=785 / the 785–828 notch, garden sits
   // between boat and house. 'boat' is only active outside winter, 'snowman' only in winter (same spot).
   // Hover key format: "<slideIndex>:<key>", stored in this.hlKey and read by every overlay.
-  // Labels: boat/snowman → Resume · house → About Me · tree → Projects · garden → Playground (click opens pop-up).
+  // Labels: boat/snowman → Resume · house → About Me · tree → Projects (click opens pop-up); the garden only glows (Playground removed for now).
   // ======================================================================
   hits = [['house', 662, 362, 785, 502], ['house', 785, 380, 828, 502], ['tree', 785, 285, 1010, 505], ['boat', 360, 508, 495, 550], ['snowman', 398, 468, 460, 548], ['garden', 590, 474, 634, 506]];
-  labels = { boat: 'Resume', snowman: 'Resume', house: 'About Me', tree: 'Projects', garden: 'Playground' };
+  labels = { boat: 'Resume', snowman: 'Resume', house: 'About Me', tree: 'Projects' };   // the garden has no label or page (Playground removed until after launch); it still glows and counts in the tally
   mouse = null; hlKey = '';
   // ======================================================================
   // TREE — falling leaves (sprites sampled from the tree PNG) or snow while the tree is hovered.
@@ -1621,7 +1507,7 @@ class SeasonsScene {
   // --dur-close, --ease-out). While open, the shell stops wheel / pointer / click propagation and
   // onKey ignores arrows, so the season scroll behind never moves.
   // ======================================================================
-  popupPages = { house: 'about', tree: 'experience', boat: 'resume', snowman: 'resume', garden: 'playground' };
+  popupPages = { house: 'about', tree: 'experience', boat: 'resume', snowman: 'resume' };
   pgOpen = false;
   openPopup(page, origin) {
     const el = this.rootRef.current, pop = el?.querySelector('[data-popup]');
@@ -1646,7 +1532,6 @@ class SeasonsScene {
     pop.dataset.state = 'open';
     if (pop.dataset.variant === 'paper') this.revealPaper(pop);
     if (page === 'experience') this.xpInit(pop);
-    if (page === 'playground') this.playInit(pop);
     if (page === 'about' || page === 'experience') this.siteFooter(pop, page);
     if (page === 'about') { this.noOrphans(pop); this.abBubbles(pop); this.abQuote(pop); this.abTilt(pop); this.abXHide(pop); this.abText(pop); setTimeout(() => { this.abArm?.(); this.abTextGo?.(); }, 220); }
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
@@ -2040,7 +1925,6 @@ class SeasonsScene {
       this.xpRO?.disconnect(); this.xpRO = null; this.xpAnims?.forEach(a => a.cancel()); this.xpAnims = null;
       this.xpProject = null; this.xpBusy = false; pop.setAttribute('aria-labelledby', 'popup-title');
       this.csObs?.forEach(o => o.disconnect()); this.csObs = null;
-      this.playStop(pop);
       this.abStop?.(); this.abStop = null; this.abAnims = null; this.abBubStop?.(); this.abBubStop = null; this.abBurst = null; this.abArm = null; this.abQuoteStop?.(); this.abQuoteStop = null; this.abQuoteGo = null; this.abTextStop?.(); this.abTextStop = null; this.abTextGo = null; clearInterval(this.footTimer);
       delete el.querySelector('[data-scene-nav]')?.dataset.held; // focus is back on the nav, so :focus-within keeps it shown
     };
@@ -2536,218 +2420,6 @@ class SeasonsScene {
     });
   }
   // ======================================================================
-  // PLAYGROUND — "assembly" (see the playground template).
-  //   8 tiles in a cluster in the middle of the panel, with empty space around it. They drift in lanes (odd
-  //   lanes right, even left) and the wheel or a drag pushes them further the same ways; each lane wraps.
-  //   Every tile has its own depth that slowly drifts, so size, speed (parallax), stacking, brightness and
-  //   softness keep changing; plus its own bob and a hair of tilt, and the field curves away in perspective
-  //   toward its edges, where tiles dissolve in and out. Laid out every frame by playFrame.
-  //   playFocus(tile)  the tile flies to the centre and opens out into a landscape card (expo ease-out),
-  //                    the field parts around it, the panel takes on its colour and its caption rises in.
-  //   playRelease      the card shrinks back into its tile (in-out); playUnfocus = release + reset.
-  //   Reduced motion: no drift, and the card fades in place instead of flying.
-  // ======================================================================
-  PLAY_IN = 'cubic-bezier(0.16, 1, 0.3, 1)';      // arrive: expo ease-out
-  PLAY_BACK = 'cubic-bezier(0.65, 0, 0.35, 1)';   // return: in-out cubic
-  playInit(pop) {
-    const el = pop.querySelector('[data-pg]'); if (!el) return;
-    const src = [...el.querySelectorAll('[data-pg-src] > [data-title]')];
-    const g = this.play = { el, pop, src, n: src.length, track: el.querySelector('[data-pg-track]'), tiles: [],
-      drift: 0, push: 0, pushT: 0, mx: 0, my: 0, mxs: 0, mys: 0, last: 0, sel: null, stage: null, hover: null, disp: 0, dispTarget: 0 };
-    this.playSize();
-    el.addEventListener('wheel', e => {
-      e.preventDefault();
-      g.pushT += (e.deltaY + e.deltaX) * (e.deltaMode === 1 ? 30 : 1) * 0.8; g.last = performance.now();
-    }, { passive: false });
-    el.addEventListener('pointerdown', e => {
-      if (e.button > 0) return;
-      g.drag = { x: e.clientX, y: e.clientY, p: g.pushT, moved: false };
-    });
-    el.addEventListener('pointermove', e => {
-      const R = el.getBoundingClientRect(); g.mx = (e.clientX - R.left) / R.width * 2 - 1; g.my = (e.clientY - R.top) / R.height * 2 - 1;
-      const c = e.target.closest?.('.pg-card');
-      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }
-      const d = g.drag; if (!d) return;
-      const dx = e.clientX - d.x, dy = e.clientY - d.y;
-      if (!d.moved && Math.hypot(dx, dy) < 6) return;
-      if (!d.moved) { d.moved = true; el.setPointerCapture?.(e.pointerId); }
-      g.pushT = d.p + dx - dy; g.last = performance.now(); // a swipe up or to the right pushes like scrolling down
-    });
-    const endDrag = () => { if (g.drag) { g.dragged = g.drag.moved; g.drag = null; } };
-    el.addEventListener('pointerup', endDrag); el.addEventListener('pointercancel', endDrag);
-    el.addEventListener('click', e => {
-      if (g.dragged) { g.dragged = false; return; }
-      const c = e.target.closest('.pg-card');
-      if (c) this.playFocus(c);
-      else if (!e.target.closest('.pg-stage') && g.sel) this.playUnfocus();
-    });
-    el.addEventListener('keydown', e => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (step) { e.preventDefault(); const i = g.sel ? +g.sel.dataset.i : (step > 0 ? -1 : 0); this.playFocusLogo(((i + step) % g.n + g.n) % g.n); }
-      else if ((e.key === 'Enter' || e.key === ' ') && e.target === el && !g.sel) { e.preventDefault(); this.playFocusLogo(0); }
-    });
-    this.playRO = new ResizeObserver(() => this.playSize()); this.playRO.observe(el);
-    const frame = () => { this.playFrame(); g.raf = requestAnimationFrame(frame); };
-    frame();
-  }
-  playSize() {
-    const g = this.play; if (!g) return;
-    const W = g.el.clientWidth, H = g.el.clientHeight, narrow = W < 560;
-    const s = Math.round(narrow ? W / 4.3 : Math.max(96, Math.min(170, W * 0.105, H * 0.19)));
-    // the tiles' area sits in the middle of the panel with empty space all round; tiles never leave it
-    const hw = narrow ? W * 0.26 : Math.min(W * 0.17, s * 1.45), hh = narrow ? H * 0.13 : s * 0.82; // the carousels' reach: a compact cluster in the middle
-    Object.assign(g, { W, H, s, hw, hh, L: 2 * hw });
-    g.cw = narrow ? W * 0.84 : Math.min(W * 0.5, H * 0.46 * 1.5); g.ch = g.cw / 1.5;
-    g.cx = W / 2; g.cy = narrow ? H * 0.4 : H * 0.42;
-    g.el.style.setProperty('--pg-s', s + 'px');
-    const cap = g.el.querySelector('[data-pg-cap]'); cap.style.top = (g.cy + g.ch / 2 + 22) + 'px';
-    if (g.stage && !g.stage.anim) Object.assign(g.stage.el.style, { left: g.cx - g.cw / 2 + 'px', top: g.cy - g.ch / 2 + 'px', width: g.cw + 'px', height: g.ch + 'px' });
-    if (g.tiles.length) return;
-    // 8 tiles in 3 lanes (3 · 2 · 3); every tile gets its own depth, speed, bob and depth drift,
-    // so the field never moves in lockstep. Fixed seed: the arrangement is the same on every visit.
-    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const lanes = [3, 2, 3], order = [0, 3, 1, 4, 2, 5, 1, 3];
-    let k = 0;
-    lanes.forEach((count, r) => {
-      for (let j = 0; j < count; j++, k++) {
-        const i = order[k] % g.n, from = g.src[i];
-        const t = document.createElement('button');
-        t.type = 'button'; t.className = 'pg-card'; t.tabIndex = -1; t.setAttribute('aria-hidden', 'true');
-        t.innerHTML = '<span class="pg-card__body"><span class="pg-card__shine"></span></span>';
-        t.querySelector('.pg-card__body').prepend(from.querySelector('.pg-card__media').cloneNode(true));
-        Object.assign(t.dataset, { i, title: from.dataset.title, kind: from.dataset.kind });
-        t.style.setProperty('--tint', from.style.getPropertyValue('--tint'));
-        Object.assign(t, {
-          _r: r, _u: (j + rnd() * 0.55) / count,             // place along the lane (0..1 of its loop)
-          _ly: r - 1,                                          // lane, −1 (top) … 1 (bottom)
-          _jy: (rnd() - 0.5) * 0.5,                           // off the lane line
-          _z0: rnd(), _za: 0.06 + rnd() * 0.1, _zf: 0.03 + rnd() * 0.05, _zp: rnd() * 6.28,   // depth and its slow drift
-          _sp: 0.55 + rnd() * 0.9,                            // own speed
-          _ba: 1 + rnd() * 2.5, _bf: 0.12 + rnd() * 0.2, _bp: rnd() * 6.28,                       // bob
-          _rz: (rnd() - 0.5) * 3,                             // a hair of tilt
-          _ox: 0, _oy: 0, _x: null, _fs: 1, _px: 0, _py: 0,
-        });
-        t.addEventListener('pointerenter', () => {
-          if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || g.drag?.moved) return;
-          if (g.hover && g.hover !== t) g.hover.querySelector('.pg-card__body').style.filter = '';
-          g.hover = t; g.dispTarget = 16; t.querySelector('.pg-card__body').style.filter = 'url(#pg-liquid)';
-        });
-        t.addEventListener('pointerleave', () => { if (g.hover === t) g.dispTarget = 0; });
-        g.track.append(t); g.tiles.push(t);
-      }
-    });
-  }
-  playFrame() {
-    const g = this.play; if (!g) return;
-    const now = performance.now(), f = Math.min(4, (now - (g.ft || now)) / 16.67 || 1); g.ft = now; // frames elapsed
-    const ease = k => 1 - Math.pow(1 - k, f), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const sm = (a, b, v) => { const u = Math.min(1, Math.max(0, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
-    const T = still ? 0 : now / 1000;
-    if (!still) g.drift += 0.025 * f;                  // idle: barely moving (about 1.5px a second)
-    // scroll / drag slide the lanes (odd right, even left) in an endless loop: a tile that leaves one edge of
-    // the panel comes back in at the other, passing over and under the tiles of the other lanes
-    g.push += (g.pushT - g.push) * ease(g.drag ? 0.3 : 0.07);
-    // pointer, smoothed slowly: while a card is open the field floats a little with the mouse
-    g.mxs += ((g.sel ? g.mx : 0) - g.mxs) * ease(0.035); g.mys += ((g.sel ? g.my : 0) - g.mys) * ease(0.035);
-    const { s, hw, hh, H, L } = g, cyF = H / 2; // one lap = the width of the tiles' area
-    const Rx = g.cw / 2 + s * 0.7, Ry = g.ch / 2 + s * 0.7 + 70, Cy = g.cy + 60; // the clearing around a focused card
-    for (const t of g.tiles) {
-      // each lane is a small carousel seen from the front: its tiles circle round, passing in front (larger,
-      // on top) and behind (smaller, underneath) one another, so every tile is always in view in the cluster
-      const dir = t._r % 2 ? 1 : -1;                    // odd lanes turn to the right along the front, even lanes to the left
-      const sway = Math.sin(g.drift * 0.02 * t._sp + t._bp) * 0.05;       // a slow idle sway
-      const a = t._u * 6.2832 + t._r * 0.9 + dir * (g.push / (hw * 1.7) + sway);
-      const front = (Math.cos(a) + 1) / 2;              // 1 at the front of the carousel, 0 at the back
-      const z = Math.min(1, Math.max(0, front * 0.82 + 0.09 + t._za * 0.35 * Math.sin(T * t._zf * 6.28 + t._zp))); // 0 far … 1 near
-      const lx = Math.sin(a) * hw;
-      const keep = 1;
-      const ly = (t._ly + t._jy * 0.45) * hh - (front - 0.5) * s * 0.22 + t._ba * Math.sin(T * t._bf * 6.28 + t._bp);
-      const x = g.cx + lx, y = cyF + ly;
-      let tx = 0, ty = 0;
-      if (g.sel) {                                       // scatter outward around the card and its caption
-        const vx = x - g.cx, vy = y - Cy, e = Math.max(0.15, Math.hypot(vx / Rx, vy / Ry));
-        const k = Math.max(0, 1.18 / e - 1) + 0.12; tx = vx * k; ty = vy * k;
-        const mx = g.W / 2 - s * 0.8 - 56, my = g.H / 2 - s * 0.8 - 46;   // …but never past the panel's border (room for the mouse float)
-        tx = Math.max(-mx - (x - g.cx), Math.min(mx - (x - g.cx), tx)); ty = Math.max(-my - (y - cyF), Math.min(my - (y - cyF), ty));
-      }
-      const wrapped = t._x !== null && Math.abs(x - t._x) > L / 2; t._x = x; t._y = y;
-      if (wrapped) { t._ox = tx; t._oy = ty; }
-      t._ox += (tx - t._ox) * ease(0.045); t._oy += (ty - t._oy) * ease(0.045);         // gradual, never abrupt
-      t._fs += ((g.sel ? 0.84 : 1) - t._fs) * ease(0.04);                               // shrink a little while a card is open
-      const px = -g.mxs * (10 + 34 * z), py = -g.mys * (8 + 26 * z);                    // mouse parallax: nearer tiles move more
-      const sc = (0.66 + 0.5 * z) * t._fs * keep, rY = -(lx / hw) * 12 + g.mxs * 6, rX = (ly / hh) * 6 - g.mys * 5;
-      t.style.transform = `translate3d(${(x - s / 2 + t._ox + px).toFixed(1)}px, ${(y - s / 2 + t._oy + py).toFixed(1)}px, 0) perspective(900px) rotateY(${rY.toFixed(2)}deg) rotateX(${rX.toFixed(2)}deg) rotate(${t._rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      t.style.zIndex = 1 + Math.round(z * 300);
-      t.style.pointerEvents = keep < 0.4 ? 'none' : '';
-    }
-    if (g.hover) {                                       // fluid-glass strength on the hovered tile
-      g.disp += (g.dispTarget - g.disp) * ease(0.12);
-      document.querySelector('[data-pg-disp]')?.setAttribute('scale', g.disp.toFixed(2));
-      if (g.dispTarget === 0 && g.disp < 0.3) { g.hover.querySelector('.pg-card__body').style.filter = ''; g.hover = null; g.disp = 0; }
-    }
-  }
-  playRect(tile) { // the tile body's box in the field's coordinates
-    const T = this.play.el.getBoundingClientRect(), r = tile.querySelector('.pg-card__body').getBoundingClientRect();
-    return { left: r.left - T.left + 'px', top: r.top - T.top + 'px', width: r.width + 'px', height: r.height + 'px' };
-  }
-  playFocusLogo(i) { // keyboard: the copy of logo i nearest the centre
-    const g = this.play; let best = null, bd = Infinity;
-    for (const t of g.tiles) { if (+t.dataset.i !== i || t === g.sel || t.style.pointerEvents === 'none') continue; const d = Math.hypot(t._x - g.cx, t._y - g.H / 2); if (d < bd) { bd = d; best = t; } }
-    if (best) this.playFocus(best);
-  }
-  playFocus(tile) {
-    const g = this.play; if (!g || g.sel === tile) return;
-    if (g.stage) this.playRelease();
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const from = this.playRect(tile), R0 = getComputedStyle(tile).borderRadius;
-    const el = document.createElement('div'); el.className = 'pg-stage';
-    el.append(tile.querySelector('.pg-card__media').cloneNode(true));
-    el.style.setProperty('--tint', tile.style.getPropertyValue('--tint'));
-    const to = { left: g.cx - g.cw / 2 + 'px', top: g.cy - g.ch / 2 + 'px', width: g.cw + 'px', height: g.ch + 'px' };
-    Object.assign(el.style, to);
-    g.el.append(el);
-    tile.style.visibility = 'hidden'; g.sel = tile; g.stage = { el, tile };
-    g.el.dataset.focus = ''; g.el.style.setProperty('--sel', tile.style.getPropertyValue('--tint'));
-    // caption
-    const cap = g.el.querySelector('[data-pg-cap]'); cap.hidden = false;
-    cap.querySelector('[data-pg-cap-kicker]').textContent = `${tile.dataset.kind} · placeholder`;
-    cap.querySelector('[data-pg-cap-title]').textContent = tile.dataset.title;
-    cap.querySelector('[data-pg-cap-sub]').textContent = tile.dataset.kind === 'Motion' ? 'Logo animation' : 'Logo';
-    cap.getAnimations().forEach(a => a.cancel());
-    if (reduce) {
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
-      cap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
-      return;
-    }
-    const a = el.animate([{ ...from, borderRadius: R0 }, { ...to, borderRadius: getComputedStyle(el).borderRadius }], { duration: 760, easing: this.PLAY_IN });
-    g.stage.anim = a; a.finished.then(() => { if (g.stage?.el === el) g.stage.anim = null; }).catch(() => {});
-    [...cap.children].forEach((n, j) => n.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 420, delay: 260 + j * 60, easing: this.PLAY_IN, fill: 'backwards' }));
-  }
-  playRelease() { // the focused card shrinks back into its (moving) tile, then the tile shows again
-    const g = this.play, st = g?.stage; if (!st) return;
-    g.stage = null;
-    st.anim?.cancel();
-    const done = () => { st.el.remove(); if (g.sel !== st.tile) st.tile.style.visibility = ''; };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease', fill: 'forwards' }).finished.then(done, done); return; }
-    const box = { left: st.el.style.left, top: st.el.style.top, width: st.el.style.width, height: st.el.style.height };
-    const to = this.playRect(st.tile), R = getComputedStyle(st.tile).borderRadius;
-    st.el.style.zIndex = 450;
-    st.el.animate([{ ...box, borderRadius: getComputedStyle(st.el).borderRadius }, { ...to, borderRadius: R }], { duration: 620, easing: this.PLAY_BACK, fill: 'forwards' }).finished.then(done, done);
-  }
-  playUnfocus() {
-    const g = this.play; if (!g || !g.sel) return;
-    this.playRelease(); g.sel = null; delete g.el.dataset.focus;
-    const cap = g.el.querySelector('[data-pg-cap]');
-    cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }).finished.then(() => { if (!g.sel) { cap.hidden = true; cap.getAnimations().forEach(x => x.cancel()); } }, () => {});
-  }
-  playStop(pop) {
-    const g = this.play; if (!g) return;
-    cancelAnimationFrame(g.raf); this.playRO?.disconnect(); this.playRO = null;
-    document.querySelector('[data-pg-disp]')?.setAttribute('scale', '0');
-    this.play = null;
-  }
-  // ======================================================================
   // HOVER LABEL POSITION — centred 22px below the cursor, flips above near the bottom edge,
   // clamped 6px from the sides, eased 0.35/frame.
   // ======================================================================
@@ -3214,7 +2886,7 @@ class SeasonsScene {
     this.onWheel = e => { e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; this.target += d * (e.deltaMode === 1 ? 30 : 1) * speed(); this.lastInput = performance.now(); };
     this.onKey = e => {
       if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a')) return; // let focused controls activate
-      if (this.pgOpen) { if (e.key === 'Escape') { e.preventDefault(); if (this.play?.sel) this.playUnfocus(); else if (this.xpProject) this.closeProject(); else this.closePopup(); } else if (e.key === 'Tab') this.trapFocus(e); return; }
+      if (this.pgOpen) { if (e.key === 'Escape') { e.preventDefault(); if (this.xpProject) this.closeProject(); else this.closePopup(); } else if (e.key === 'Tab') this.trapFocus(e); return; }
       if (['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)) { this.target = Math.round(this.target) + 1; }
       else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { this.target = Math.round(this.target) - 1; } else return;
       e.preventDefault(); this.lastInput = 0;
@@ -3249,7 +2921,7 @@ class SeasonsScene {
       else if (!hadMouse) this.mouse = null;
     };
     // Keyboard nav: open a page with the panel growing out of its scene object
-    const centres = { about: [745, 432], resume: [897, 395], experience: [428, 529], playground: [612, 490] };
+    const centres = { about: [745, 432], resume: [428, 529], experience: [897, 395] };   // resume grows from the boat, projects from the tree
     el.querySelector('[data-scene-nav]').addEventListener('click', e => {
       e.stopPropagation();
       const b = e.target.closest('[data-open]'); if (!b) return;

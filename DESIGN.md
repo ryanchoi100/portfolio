@@ -201,7 +201,7 @@ Placeholder thumbnail tints (sage, sand, terracotta, rust, slate, dusk at 0.42 a
 - **Label** (500, 11px, 0.08em, uppercase): glass buttons, section chips, kickers and meta lines.
 - **Label small** (600, 12px, 0.07em, uppercase): the cursor-following hover label.
 - **Display** (EB Garamond 500, 26–44px fluid; a case-study hero title 26–50px on one line, 1.1, −0.01em, sentence case): a project title on a case-study page. One per page.
-- **Heading** (EB Garamond 500, 20–28px fluid, 1.2–1.25, −0.01em, sentence case): the names in the Projects list, each case-study section's headline, and Playground titles. Capped at 22ch.
+- **Heading** (EB Garamond 500, 20–28px fluid, 1.2–1.25, −0.01em, sentence case): the names in the Projects list, each case-study section's headline. Capped at 22ch.
 - **Body long** (400, 17px, 1.6–1.7): case-study paragraphs and the lede, capped at 44ch, short paragraphs with 1.3em between them.
 
 ### Named Rules
@@ -344,18 +344,8 @@ The layout, style and motion below are now a reusable system for every case stud
 - **Glass:** frost fill, frost edge, resting shadow, ink label text, with an optional trailing glyph.
 - **Hover / Focus:** frost-lit fill plus the lamplight ring (200ms ease). On press it scales to 0.97 over 120ms. Focus shows a 2px ink outline on the edge.
 
-### Playground (signature)
-*An assembly of work, floating in depth.* Modelled on the owner's reference recordings and stills. The garden's page holds a tight cluster of 8 rounded-square logo tiles (3, 2 and 3 in three lanes) (corners at 20% of the tile, a soft drop shadow), about 2.7 tiles wide and 2.4 tall, overlapping closely in the middle of the panel with generous empty space around it. Every tile is fully visible: no fading or dimming, and none ever reaches the panel's border. The six logos fill the eight tiles (two repeat). A frost chip in the bottom-left reads "Playground · Logos & motion".
-- **Depth:** depth comes from each tile's place on its carousel (front = near), plus a slow personal drift, so the layering shifts over time and nothing moves in lockstep. Nearer tiles are larger (66–116%) and sit on top. Each tile also has a barely-there bob and a hair of tilt, and the cluster curves away in perspective toward its edges (up to 10° on the sides, 6° top and bottom).
-- **Idle:** almost still. The tiles sway a few pixels and bob 1–3px, slowly.
-- **Scroll (endless loop):** each of the three lanes is a small carousel seen from the front. The wheel (either axis) or a drag turns them, odd lanes along the front to the right and even lanes to the left, eased in. Each lane's tiles circle round, passing in front of (larger, on top) and behind (smaller, underneath) each other, and the lanes overlap as they turn. Every tile is visible at all times in one compact cluster in the middle of the panel; nothing travels to an edge or reappears from the other side. When input stops, the carousels stay where they are.
-- **Open a tile:** the other tiles scatter outward around the landscape card and its caption and shrink to 84%, both easing in gently (about two seconds to settle, never abrupt). Scattered tiles stay at least a tile's width inside the panel's border. While a card is open the whole field floats with the mouse, smoothed slowly: nearer tiles move up to about 44px and tilt a few degrees toward the pointer.
-- **Hover (fluid glass, the only liquid effect):** the tile rises over its neighbours. It scales to 1.08 with the Lifted shadow, a white rim light follows the pointer, and the `#pg-liquid` filter ripples its edge. Pointer devices only; off under reduced motion.
-- **Focus (click a tile):** the tile flies from where it is to the centre and opens out into a landscape 3:2 card (about half the panel's width, 9px corners, a deep shadow) over 760ms on the expo ease-out. The field scatters around it (see Open a tile). The panel takes on a soft wash of the tile's colour. Below the card a centred caption rises in (from 260ms, 60ms apart): the kind and placeholder status (label, 0.16em tracking), the title (600, 28–44px) and a short descriptor.
-- **Swap / release:** clicking another tile flies the new one in while the old card shrinks back into its tile, which is still moving with its row (620ms, in-out cubic). Escape, or a click on empty space, releases the card and lets the field close back in.
-- **Keyboard:** the field takes focus (outlined chip). Arrow keys step through the six logos, focusing the nearest copy of each, and Escape releases.
-- **Reduced motion:** no idle sway, bob or depth drift; the card and caption fade in place.
-- **Media:** every tile is a labelled placeholder until the owner adds logo files or logo animations (an `<img>` or `<video>` inside an entry in `[data-pg-src]`). The tiles and the focused card reuse the same media.
+### Playground (removed for launch)
+The Playground pop-up, its nav chip and its footer link were removed at the owner's request; the owner will add Playground after the site is published. The garden has no hover pill and opens nothing; hovering it still glows, shows the gardener and counts in the season tally. The earlier Playground design (the floating tile "assembly") is in the git history if needed.
 
 ### Cards / Containers
 - **Corner Style:** 9px; the image slot inside is 6px.
