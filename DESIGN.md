@@ -264,8 +264,11 @@ Fallbacks: the swap happens 2.6s after the video starts if it never reports its 
 ### Site Icon
 The browser tab icon is the logo (`assets/about/logo.svg`).
 
-### Season Hint
-A single line of text with no pill, bottom center of the scene (18px up): "scroll to change the season" ("swipe to change the season" on touch screens), all lowercase, Inter 500, 13px, lake ink at 80% with a soft white glow so it reads over the water. It ignores the pointer, so the season scroll, the scene and the fireflies behave exactly as before. (The top-left logo and name badge was removed at the owner's request; the keyboard section chips sit 12px from the top.)
+### Season Tally
+*A shared count, top left.* Plain text, no pill, 20px from the left and 18px from the top (16px and 14px on phones): the count in Inter 700 (tabular numbers), then the label in Inter 500 at 80%, 14px (13px on phones), lake ink with a soft white glow, like the old season note. The label follows the season on screen: spring "plants watered", summer "flowers picked", autumn "pumpkins harvested", winter "snowmen created" (singular at 1), matching what the gardener does in each season. It crossfades (160ms) when the season changes.
+- **Counting:** each new hover on the garden (spring, summer, autumn) or the snowman (winter) adds one; the garden doesn't count in winter. Repeat hovers less than 400ms apart are ignored. The number goes up at once with a small bump (1.25 → 1, 320ms; none with reduced motion).
+- **Shared:** the counts are one total for every visitor, kept on the free Abacus counter service (abacus.jasoncameron.dev, namespace `seasons-scene-r8c2`, one key per season), since GitHub Pages can't store data. The page reads all four on load and adds one per hover; the service's answer then corrects the number. If the service can't be reached, the tally stays hidden instead of showing a wrong number.
+- It ignores the pointer and isn't read out by screen readers. The season note "scroll to change the season" was removed at the owner's request. The keyboard section chips sit 44px from the top, under the tally.
 
 ### About Me Page
 *Balanced rows: photo, words, photo.* There is no visible header (no logo or "About Me" title, at the owner's request); the page opens straight onto the first row, and a screen-reader-only "About Me" heading still names the dialog. On phones the first row starts 40px lower so the Seattle print clears the ×. As on Projects, the × fades out while you scroll down and back in when you scroll up or reach the top (it stays if keyboard focus is on it). The body alternates sides so neither column carries all the weight:

@@ -824,12 +824,15 @@ button, input, select, textarea { font-family: inherit; }
   .cs, .cs-nav button, .cs-nav button::before { transition: none; }
 }
 /* Keyboard access to the scene objects: invisible until a key-user tabs into it, then shown as glass chips */
-/* Season hint: a small line of text (no pill), bottom center of the scene; decorative to the pointer so the season scroll is untouched */
-.scene-hint { position: absolute; left: 50%; bottom: 18px; z-index: 14; transform: translateX(-50%); margin: 0; pointer-events: none; font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0.01em; color: var(--lake-ink); opacity: 0.8; text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 2px rgba(255, 255, 255, 0.5); white-space: nowrap; }
-.scene-hint__touch { display: none; }
-@media (hover: none) and (pointer: coarse) { .scene-hint__mouse { display: none; } .scene-hint__touch { display: inline; } }
-@media (max-width: 720px) { .scene-hint { bottom: 14px; } }
-.scene-nav { position: absolute; top: 12px; left: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); }
+/* Season tally (tally*): a shared count for the current season, top-left of the scene; plain text, no pill.
+   It ignores the pointer, so the season scroll and the scene are untouched */
+.scene-tally { position: absolute; top: 18px; left: 20px; z-index: 14; margin: 0; pointer-events: none; font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: 0.005em; color: var(--lake-ink); text-shadow: 0 0 8px rgba(255, 255, 255, 0.65), 0 0 2px rgba(255, 255, 255, 0.5); white-space: nowrap; opacity: 0; transition: opacity 300ms var(--ease-out); }
+.scene-tally.is-on { opacity: 1; }
+.scene-tally b { display: inline-block; margin-right: 0.3em; font-weight: 700; font-variant-numeric: tabular-nums; transform-origin: 50% 70%; }
+.scene-tally span { opacity: 0.8; }
+.scene-tally.is-swap { opacity: 0; transition-duration: 160ms; }
+@media (max-width: 720px) { .scene-tally { top: 14px; left: 16px; font-size: 13px; } }
+.scene-nav { position: absolute; top: 44px; left: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); }
 .scene-nav:not(:focus-within):not([data-held]) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 .scene-nav__item {
   min-height: 32px; padding: 0 12px; font: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
@@ -1005,7 +1008,7 @@ button, input, select, textarea { font-family: inherit; }
     </div>
   </div>
 
-  <p class="scene-hint"><span class="scene-hint__mouse">scroll to change the season</span><span class="scene-hint__touch">swipe to change the season</span></p>
+  <p class="scene-tally" data-tally aria-hidden="true"><b data-tally-n></b><span data-tally-label></span></p>
 
   <!-- Keyboard / screen-reader access to the pop-ups (the scene objects themselves are pointer-only). Hidden until focused. -->
   <nav class="scene-nav" aria-label="Portfolio sections" data-scene-nav="">
@@ -1427,6 +1430,49 @@ class SeasonsScene {
     });
   }
   // ======================================================================
+  // SEASON TALLY — one shared count per season, shared by every visitor, top-left of the scene. Hovering the garden
+  // (spring, summer, autumn) or the snowman (winter) adds one per hover. GitHub Pages can't store data, so the counts
+  // live on the free Abacus counter service (abacus.jasoncameron.dev: /get reads a count, /hit adds one and returns it).
+  // The number goes up at once; the service's answer then corrects it. If the service can't be reached, the tally stays
+  // hidden rather than showing a wrong number.
+  // ======================================================================
+  tallyApi = 'https://abacus.jasoncameron.dev';
+  tallyNs = 'seasons-scene-r8c2';
+  tallyKeys = ['spring-plants-watered', 'summer-flowers-picked', 'autumn-pumpkins-harvested', 'winter-snowmen-created'];
+  tallyWords = [['plant watered', 'plants watered'], ['flower picked', 'flowers picked'], ['pumpkin harvested', 'pumpkins harvested'], ['snowman created', 'snowmen created']];
+  tallyN = [null, null, null, null];
+  tallyCur = -1;
+  tallyLast = 0;
+  tallyLoad() {
+    this.tallyKeys.forEach((k, i) => {
+      fetch(`${this.tallyApi}/get/${this.tallyNs}/${k}`).then(r => r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject())
+        .then(d => { if (typeof d?.value === 'number') { this.tallyN[i] = Math.max(d.value, this.tallyN[i] ?? 0); if (i === this.tallyCur) this.tallyPaint(); } }, () => {});
+    });
+  }
+  tallyHit(i) {
+    const now = performance.now(); if (now - this.tallyLast < 400) return; this.tallyLast = now;   // one per hover, not per twitch
+    if (this.tallyN[i] !== null) { this.tallyN[i]++; if (i === this.tallyCur) this.tallyPaint(true); }
+    fetch(`${this.tallyApi}/hit/${this.tallyNs}/${this.tallyKeys[i]}`).then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => { if (typeof d?.value === 'number') { this.tallyN[i] = Math.max(d.value, this.tallyN[i] ?? 0); if (i === this.tallyCur) this.tallyPaint(); } }, () => {});
+  }
+  tallyShow(i) {
+    if (i === this.tallyCur) return;
+    const first = this.tallyCur < 0; this.tallyCur = i;
+    const el = this.rootRef.current?.querySelector('[data-tally]'); if (!el) return;
+    if (first) { this.tallyPaint(); return; }
+    el.classList.add('is-swap'); clearTimeout(this.tallyT);
+    this.tallyT = setTimeout(() => { el.classList.remove('is-swap'); this.tallyPaint(); }, 170);
+  }
+  tallyPaint(bump) {
+    const el = this.rootRef.current?.querySelector('[data-tally]'), i = this.tallyCur, n = this.tallyN[i]; if (!el || i < 0) return;
+    if (n === null) { el.classList.remove('is-on'); return; }
+    const b = el.querySelector('[data-tally-n]');
+    b.textContent = n.toLocaleString('en-US');
+    el.querySelector('[data-tally-label]').textContent = this.tallyWords[i][n === 1 ? 0 : 1];
+    el.classList.add('is-on');
+    if (bump && !matchMedia('(prefers-reduced-motion: reduce)').matches) b.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  }
+  // ======================================================================
   // HOVER RESOLUTION — maps the mouse to scene units, picks the season under the cursor (respects the
   // wipe position), finds the hitbox, then updates label, cursor, window glow and garden glow.
   // ======================================================================
@@ -1446,6 +1492,7 @@ class SeasonsScene {
     this.moveTip(el, key);
     if (key === this.hlKey) return;
     this.hlKey = key;
+    { const [si, k] = key.split(':'); if (k && (this.seasons[si]?.isWinter ? k === 'snowman' : k === 'garden')) this.tallyHit(+si); }
     const tip = el.querySelector('[data-tip]');
     if (tip) { const k = key.split(':')[1], lbl = this.labels[k];
       if (lbl) tip.querySelector('[data-tip-label]').textContent = lbl;
@@ -3216,6 +3263,7 @@ class SeasonsScene {
     el.addEventListener('pointerleave', this.onLeave);
     el.addEventListener('wheel', this.onWheel, { passive: false });
     this.siteIntro();
+    this.tallyLoad();
     el.addEventListener('pointerdown', this.onDown); el.addEventListener('pointermove', this.onMove);
     el.addEventListener('pointerup', this.onUp); el.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
@@ -3230,6 +3278,7 @@ class SeasonsScene {
       const t = performance.now() / 1000, A = this.props.swayAmount ?? 1;
       const cv = el.querySelector('[data-smoke]'); if (cv) this.drawSmoke(cv, t);
       this.updateHover(el, p);
+      this.tallyShow(((Math.round(p) % 4) + 4) % 4);
       const fdt = Math.min(0.05, this.lastFT ? t - this.lastFT : 0.016); this.lastFT = t;
       this.stepFalls(el, fdt, t);
       this.stepBoats(el, fdt, t);
