@@ -359,8 +359,6 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .site-intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: pointer; isolation: isolate; }
 /* frosted glass over the scene (not white): the painting shows through, blurred and softened */
 .site-intro__frost { position: absolute; inset: 0; background: rgba(244, 241, 238, 0.58); -webkit-backdrop-filter: blur(24px) saturate(1.1); backdrop-filter: blur(24px) saturate(1.1); }
-.site-intro video, .site-intro__logo { position: absolute; display: block; pointer-events: none; }
-/* the video plays hidden; each frame is drawn to the canvas with its white ground keyed out, so the logo sits on the frost */
 @media (prefers-reduced-motion: reduce) { .site-intro { display: none; } }
 .ab-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 /* desktop: two columns of 16:10 cards that run down the page and scroll; the gap between them equals the panel's
@@ -1536,8 +1534,8 @@ class SeasonsScene {
     if (page === 'about') { this.noOrphans(pop); this.abBubbles(pop); this.abQuote(pop); this.abTilt(pop); this.abXHide(pop); this.abText(pop); setTimeout(() => { this.abArm?.(); this.abTextGo?.(); }, 220); }
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
   }
-  // LOADING INTRO (siteIntro) — plays once as the site loads, over a frosted-glass layer on the scene. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
-  // inline SVG of assets/about/logo.svg takes its place at the same size and spot. 2) The smile's eye fades. 3) The
+  // LOADING INTRO (siteIntro) — plays once as the site loads, over a frosted-glass layer on the scene. 1) The logo (the shapes of
+  // assets/about/logo.svg) draws itself on as vectors, stroke by stroke (1.9s). 2) The smile's eye fades. 3) The
   // logo's two lines slide off along their own paths, each keeping its length: the black R runs down its
   // stem and out the bottom; the green C (one solid line, open only where it passes behind the black) runs out of its lower end, up and
   // out of the screen. 4) As they near the edge, the frost fades out and the scene
@@ -1550,48 +1548,28 @@ class SeasonsScene {
     r: [22.4,429.3,22.4,22.94,190.5,23.25,192.25,23.5,196.25,23.5,198,23.75,204,24,218.25,25.25,228.75,26.5,233.75,27.39,242,29.36,249.25,31.54,252.75,32.79,261,36.18,271.25,41.43,280,46.82,287,51.93,294.5,58.25,303.75,67.5,307.82,72.25,311.14,76.5,316.75,84.75,318.89,88.25,322.32,94.5,325.39,101,329.18,110.5,330.93,115.75,332.93,123,335.14,134,336.5,145.75,337.75,159.75,337.75,162,336.75,173.5,335.75,182.25,334.89,187.75,333.11,195.75,329.93,206.25,326.71,214.5,323.93,220.5,320.21,227.5,313.93,237.5,307.82,245.5,302.75,251.5,295.75,258.5,290.5,263.07,284.25,268.11,275.5,274,268.5,278.07,262.5,281.07,256.5,283.71,250.64,285.91,206,295,231.86,328.13,232.43,330.25,233.68,334.5,234.54,336.5,235.86,338.5,238,341,246.75,349.75,254,355.86,261.75,361.5,266.75,364.71,274.25,368.89,279.25,371.32,287.75,374.96,295,377.46,301.75,379.36,307.25,380.61,311.75,381.39,320.5,382.5,337,384,344.75,383.5,354.75,382.5,363.5,381.39,368.75,380.39,373.5,379.32,380,377.46,387.25,374.96,392.5,372.82,398.75,369.93,406,366,413.25,361.5,418,358.11,420.75,356.11,426.5,351.25,439.75,338.5],
     c: [337.6, 249.4], cr: 225.85,          // the C's circle: centre and centerline radius
     gTop: [-84.26, -23.84], gBig: [216.26, 23.74],   // the two green arcs' centerline end angles (degrees)
-    vid: { size: 720, x: 205, y: 224, s: 0.548 },     // where the logo sits in the video frame (px) and its scale
+    vid: { size: 720, x: 205, y: 224, s: 0.548 },     // the logo's box and scale (from the original 720px video frame, kept for size and position)
   };
   siteIntro() {
     const el = document.querySelector('[data-site-intro]'); if (!el) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
-    const full = true;
-    const A = this.AB, W = innerWidth, H = innerHeight, DPR = Math.min(2, devicePixelRatio || 1);
+    const A = this.AB, W = innerWidth, H = innerHeight;
     const rad = d => d * Math.PI / 180, BIG = 1e5;
     // logo size: about a fifth of the panel's width, 150–260px; centred in the panel
     const k = Math.min(260, Math.max(150, W * 0.2)) / 312, vs = A.vid.size * k;
     const vx = (W - vs) / 2, vy = (H - vs) / 2, ox = vx + A.vid.x * k, oy = vy + A.vid.y * k, S = A.vid.s * k;
     const px = ([x, y]) => [ox + x * S, oy + y * S], lu = ([x, y]) => [(x - ox) / S, (y - oy) / S];
-    el.insertAdjacentHTML('beforeend', `${full ? `<video muted playsinline preload="auto" width="${vs}" height="${vs}" style="opacity:0;left:${vx}px;top:${vy}px;width:${vs}px;height:${vs}px"><source src="assets/about/logo-animation.webm" type="video/webm"><source src="assets/about/logo-animation.mp4" type="video/mp4"></video><canvas class="site-intro__logo" width="${Math.round(vs * DPR)}" height="${Math.round(vs * DPR)}" style="left:${vx}px;top:${vy}px;width:${vs}px;height:${vs}px"></canvas>` : ''}
-      <svg class="ab-svg" viewBox="0 0 ${W} ${H}"><g transform="translate(${ox} ${oy}) scale(${S})" style="visibility:${full ? 'hidden' : 'visible'}">
-        <path class="ab-l" fill="#21b685" d="${A.gtop}"/><path class="ab-l" fill="#21b685" d="${A.gbig}"/><path class="ab-l" d="${A.black}"/>
-        <path class="ab-eye" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28.09" d="${A.eye}"/>
+    // each part of the logo is its exact filled shape, revealed by a mask: a thick white stroke that draws along the
+    // part's centerline, so the logo draws itself on as vectors (sharp at any size) and ends on the true logo
+    const MS = '<mask id="ID" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1000" height="1000"><path class="si-m" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" style="visibility:hidden"/></mask>';
+    el.insertAdjacentHTML('beforeend', `
+      <svg class="ab-svg" viewBox="0 0 ${W} ${H}"><defs>${['si-mb', 'si-mt', 'si-mg'].map(id => MS.replace('ID', id)).join('')}</defs><g transform="translate(${ox} ${oy}) scale(${S})">
+        <path class="ab-l" fill="#21b685" d="${A.gtop}" mask="url(#si-mt)"/><path class="ab-l" fill="#21b685" d="${A.gbig}" mask="url(#si-mg)"/><path class="ab-l" d="${A.black}" mask="url(#si-mb)"/>
+        <path class="ab-eye" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28.09" d="${A.eye}" style="visibility:hidden"/>
         <path class="ab-run" fill="none" stroke="#000" stroke-width="44.72" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
         <path class="ab-run" fill="none" stroke="#21b685" stroke-width="45.3" stroke-linecap="round" style="display:none"/>
       </g></svg>`);
-    const g = el.querySelector('g'), cover = el.querySelector('.site-intro__frost'), vid = el.querySelector('video');
-    // key out the video's white: each pixel's darkness is split into green ink (#21b685) and black ink by least squares,
-    // which gives its alpha and its true color, so antialiased edges stay smooth on the frost
-    const cvs = el.querySelector('.site-intro__logo'), cx = cvs?.getContext('2d', { willReadFrequently: true });
-    const dG = [222, 73, 122], uu = dG[0] ** 2 + dG[1] ** 2 + dG[2] ** 2, uv = 255 * (dG[0] + dG[1] + dG[2]), vv = 3 * 255 * 255, det = uu * vv - uv * uv;
-    let keyRaf = 0;
-    const key = () => {
-      if (done || swapped || !cx) return;
-      if (vid.readyState >= 2) {
-        cx.drawImage(vid, 0, 0, cvs.width, cvs.height);
-        const im = cx.getImageData(0, 0, cvs.width, cvs.height), d = im.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const x = 255 - d[i], y = 255 - d[i + 1], z = 255 - d[i + 2];
-          if (x + y + z < 9) { d[i + 3] = 0; continue; }
-          const ud = x * dG[0] + y * dG[1] + z * dG[2], vd = 255 * (x + y + z);
-          const aG = Math.max(0, (vv * ud - uv * vd) / det), aB = Math.max(0, (uu * vd - uv * ud) / det);
-          const a = Math.min(1, aG + aB), f = aG / (aG + aB || 1);
-          d[i] = 33 * f; d[i + 1] = 182 * f; d[i + 2] = 133 * f; d[i + 3] = a * 255;
-        }
-        cx.putImageData(im, 0, 0);
-      }
-      keyRaf = requestAnimationFrame(key);
-    };
+    const g = el.querySelector('g'), cover = el.querySelector('.site-intro__frost');
     const [runB, runG] = el.querySelectorAll('.ab-run');
     // distance from p along direction d to the panel's edge, in logo units
     const [l0, l1] = [lu([0, 0]), lu([W, H])];
@@ -1639,7 +1617,7 @@ class SeasonsScene {
     };
     greenDash(0, 0); runB.style.strokeDasharray = `${LR} ${BIG}`;
     const anims = []; let raf = 0, done = false, timer = 0;
-    // after the video: the eye fades; halfway through, the lines run off at a steady speed (linear, like the logo
+    // after the draw-on: the eye fades; halfway through, the lines run off at a steady speed (linear, like the logo
     // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
     const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
     const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
@@ -1647,7 +1625,7 @@ class SeasonsScene {
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
     const reveal = () => {
-      if (done) return; vid?.remove(); cvs?.remove(); el.style.pointerEvents = 'none';
+      if (done) return; el.style.pointerEvents = 'none';
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
@@ -1663,21 +1641,32 @@ class SeasonsScene {
         if (u < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     };
-    // 2) the SVG takes over from the video; the eye fades, the blades go halfway through it, the page fades in as they leave
+    // 2) the logo is drawn; the eye fades, the blades go halfway through it, the page fades in as they leave
     let swapped = false;
     const swap = () => {
-      if (done || swapped) return; swapped = true; clearTimeout(timer); cancelAnimationFrame(keyRaf); g.style.visibility = 'visible'; if (vid) vid.style.visibility = 'hidden'; cvs?.remove();
+      if (done || swapped) return; swapped = true; clearTimeout(timer); cancelAnimationFrame(raf);
       anims.push(el.querySelector('.ab-eye').animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.eye, easing: 'linear', fill: 'forwards' }));
       setTimeout(run, T.lines); setTimeout(reveal, T.lines + T.run * T.fadeAt);
     };
-    // 1) the video, once; the SVG takes over on its last frame (or after 3s if it never plays)
-    if (vid) {
-      vid.addEventListener('ended', swap, { once: true });
-      // fallbacks: 2.6s after it starts playing if 'ended' never fires, or 8s if it never starts (slow network)
-      vid.addEventListener('playing', () => { clearTimeout(timer); timer = setTimeout(swap, 2600); }, { once: true });
-      timer = setTimeout(swap, 8000);
-      vid.play().then(() => { keyRaf = requestAnimationFrame(key); }, () => { clearTimeout(timer); swap(); });
-    } else timer = setTimeout(swap, 140);
+    // 1) the draw-on, as in the original logo animation: the R draws from the foot of its stem up, over and round to its
+    //    tail; the top green arc draws from its lower end up; the big green arc draws from inside the R down and round;
+    //    then the eye draws in, left to right. Each stroke eases in and out.
+    const [mB, mT, mG] = el.querySelectorAll('.si-m'), eye = el.querySelector('.ab-eye');
+    mB.setAttribute('d', `M${rp.map(q => q.join(',')).join('L')}`);
+    mT.setAttribute('d', `M${at(A.gTop[1])}A${r},${r} 0 0 0 ${at(A.gTop[0])}`);
+    mG.setAttribute('d', `M${at(A.gBig[0])}A${r},${r} 0 1 0 ${at(A.gBig[1])}`);
+    const eyeL = eye.getTotalLength(), parts = [[mB, LR, 120, 1080], [mT, Ltop, 380, 820], [mG, Lbig, 860, 1300], [eye, eyeL, 1420, 1680]], END = 1900;
+    const ease = u => u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+    const t0 = performance.now();
+    const draw = now => {
+      if (done || swapped) return;
+      const t = now - t0;
+      parts.forEach(([n, L, a, b]) => { const u = ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
+        n.style.strokeDasharray = `${(L + 2) * u} ${BIG}`; n.style.visibility = u > 0 ? 'visible' : 'hidden'; });
+      if (t >= END) { swap(); return; }
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
   }
   // SOFTWARE BUBBLES — the logos burst from the bottom centre of the panel in a ring, float up into the band at the top
   // of About Me ([data-ab-field]) and keep drifting there. Balls are pushed away by the cursor (or a finger), bump off
