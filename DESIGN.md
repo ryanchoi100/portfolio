@@ -267,7 +267,7 @@ At 1.9s the outro begins:
 The drawing waits for the page to finish loading (1.2s at most), so it doesn't compete with the scene's images. Its clock moves only by real frames, at most 34ms a frame, so a slow or busy device slows the drawing down instead of skipping ahead; the outro's slide uses the same clock, and the frost clears from it too, never on a separate timer. A click or tap skips it (220ms fade). Reduced motion: no intro. About Me no longer plays the logo animation; it opens straight onto the page and its reveals start as the panel opens.
 
 ### Site Icon
-The browser tab icon is the logo (`assets/about/logo.svg`).
+The browser tab icon is the logo, from its own file (`assets/favicon.svg`): the R and the smile's eye are black when the browser is in light mode and white in dark mode, so the icon stays visible on dark tabs; the green arcs never change. The footer keeps the plain logo (`assets/about/logo.svg`). The tab title is "Ryan Choi".
 
 ### Season Tally
 *A shared count, top left.* Plain text, no pill, 20px from the left and 18px from the top (16px and 14px on phones): set in JetBrains Mono (Google Fonts, the owner's chosen typeface for the tally only): a 15px line icon for the season (a seedling, a tulip, a pumpkin, a snowman), then the count (500, no thousands separator) and the label (400, 85%), 14px (13px on phones), lake ink with a soft white glow. The label follows the season on screen: spring "plants watered", summer "flowers picked", autumn "pumpkins harvested", winter "snowmen created" (singular at 1), matching what the gardener does in each season. It crossfades (160ms) when the season changes.
