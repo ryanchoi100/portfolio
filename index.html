@@ -1624,8 +1624,9 @@ class SeasonsScene {
       el.style.pointerEvents = 'none'; el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).finished.then(() => el.remove(), () => el.remove()); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
+    let revealed = false;
     const reveal = () => {
-      if (done) return; el.style.pointerEvents = 'none';
+      if (done || revealed) return; revealed = true; el.style.pointerEvents = 'none';
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
@@ -1633,9 +1634,11 @@ class SeasonsScene {
     const run = () => {
       if (done) return;
       g.querySelectorAll('.ab-l').forEach(n => n.style.display = 'none'); runB.style.display = runG.style.display = '';
-      const t0 = performance.now();
+      let tr = 0, lr = 0;
       const step = now => { if (done) return;
-        const u = Math.min(1, (now - t0) / T.run), e = u;
+        if (lr) tr += Math.min(now - lr, 34); lr = now;
+        const u = Math.min(1, tr / T.run), e = u;
+        if (u >= T.fadeAt) reveal();   // the frost clears as the lines near the edge, in step with them
         const sb = bEnd * e, sg = gEnd * e;
         runB.style.strokeDashoffset = -sb; greenDash(sg, sb);
         if (u < 1) raf = requestAnimationFrame(step); };
@@ -1646,7 +1649,7 @@ class SeasonsScene {
     const swap = () => {
       if (done || swapped) return; swapped = true; clearTimeout(timer); cancelAnimationFrame(raf);
       anims.push(el.querySelector('.ab-eye').animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.eye, easing: 'linear', fill: 'forwards' }));
-      setTimeout(run, T.lines); setTimeout(reveal, T.lines + T.run * T.fadeAt);
+      setTimeout(run, T.lines);
     };
     // 1) the draw-on, as in the original logo animation: the R draws from the foot of its stem up, over and round to its
     //    tail; the top green arc draws from its lower end up; the big green arc draws from inside the R down and round;
@@ -1657,16 +1660,19 @@ class SeasonsScene {
     mG.setAttribute('d', `M${at(A.gBig[0])}A${r},${r} 0 1 0 ${at(A.gBig[1])}`);
     const eyeL = eye.getTotalLength(), parts = [[mB, LR, 120, 1080], [mT, Ltop, 380, 820], [mG, Lbig, 860, 1300], [eye, eyeL, 1420, 1680]], END = 1900;
     const ease = u => u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
-    const t0 = performance.now();
+    // the clock only moves by real frames (at most 34ms a frame), so a busy main thread while the scene's images load
+    // slows the draw down instead of skipping it; it starts once the page has loaded (or after 1.2s at the latest)
+    let t = 0, last = 0, started = false;
     const draw = now => {
       if (done || swapped) return;
-      const t = now - t0;
+      if (last) t += Math.min(now - last, 34); last = now;
       parts.forEach(([n, L, a, b]) => { const u = ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
         n.style.strokeDasharray = `${(L + 2) * u} ${BIG}`; n.style.visibility = u > 0 ? 'visible' : 'hidden'; });
       if (t >= END) { swap(); return; }
       raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
+    const start = () => { if (started || done) return; started = true; clearTimeout(timer); raf = requestAnimationFrame(() => { raf = requestAnimationFrame(draw); }); };
+    if (document.readyState === 'complete') start(); else { addEventListener('load', start, { once: true }); timer = setTimeout(start, 1200); }
   }
   // SOFTWARE BUBBLES — the logos burst from the bottom centre of the panel in a ring, float up into the band at the top
   // of About Me ([data-ab-field]) and keep drifting there. Balls are pushed away by the cursor (or a finger), bump off
