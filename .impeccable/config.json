@@ -141,6 +141,12 @@
         "value": "inter",
         "createdAt": "2026-12-14T08:31:25.858Z",
         "reason": "Owner asked for Inter as the sans"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "createdAt": "2026-12-15T04:04:13.715Z",
+        "reason": "Owner-chosen typeface for the season tally only (documented in DESIGN.md Season Tally)"
       }
     ]
   }
