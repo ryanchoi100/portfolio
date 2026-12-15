@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seasons</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="assets/about/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
@@ -226,13 +226,10 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .popup:is([data-page="experience"], [data-page="about"]) .popup__bar { transition: opacity 240ms var(--ease-out), visibility 0s linear 0s; }
 .popup:is([data-page="experience"], [data-page="about"])[data-xhide] .popup__bar { opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease-out), visibility 0s linear 240ms; }
 .popup:is([data-page="experience"], [data-page="about"])[data-xhide] .popup__bar:has(:focus-visible) { opacity: 1; visibility: visible; transition: none; }
-/* ABOUT INTRO — the logo animation, then the logo's own lines slide off and the page fades in under them
-   (aboutIntro). The cover sits over the whole panel; the × stays above it so the pop-up can close mid-intro. */
 /* About: the scroller reaches almost to the panel's edge (content stays put), so a hovered photo's soft shadow has
    room to fade out instead of being cut off by the scroller's edge */
 .popup[data-page="about"] .pop-scroll { margin-top: 0; padding-inline: calc(var(--panel-pad) - 2px); margin-inline: calc(6px - var(--panel-pad)); }
 .popup[data-page="about"] .popup__bar { z-index: 6; }
-.popup[data-ab-intro] .popup__bar { opacity: 0; pointer-events: none; }   /* no × while the logo intro plays; it fades in with the page */
 /* SOFTWARE BUBBLES (abBubbles) — a band at the top of About Me; the balls live inside it, so they never cover text or
    photos. Round on purpose (the one exception to "no circles"): each logo sits in a frost ball. */
 .ab-field { position: relative; z-index: 1; list-style: none; margin: 0 0 8px; padding: 0;
@@ -281,13 +278,19 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-row + .ab-row { margin-top: clamp(40px, 7vh, 80px); }
 .ab-row--end { align-items: start; }
 .ab-copy { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.ab-lead { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; color: var(--lake-ink); }
+.ab-lead { margin: 0; font-family: var(--font-sans); font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; color: var(--lake-ink); }
 .ab-sub { margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; max-width: 34ch; text-wrap: pretty; color: var(--read-grey); }
 .ab-meta { list-style: none; margin: 2px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.4; color: var(--read-grey); }
 .ab-meta li { display: flex; align-items: flex-start; gap: 10px; }
 .ab-meta svg { flex: none; margin-top: 0.5px; fill: none; stroke: var(--lake-ink-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.ab-asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-.ab-asks li { padding-left: 16px; border-left: 2px solid color-mix(in srgb, var(--lake-ink) 22%, transparent); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--lake-ink); text-wrap: pretty; }
+.ab-asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(28px, 3vw, 40px); counter-reset: ask; }
+/* each question is a soft white card with a green number, the second one set in from the left so the pair steps down */
+.ab-asks li { counter-increment: ask; position: relative; max-width: 30ch; padding: 22px 26px 24px; border-radius: 20px; background: rgba(255, 255, 255, 0.55); box-shadow: 0 1px 2px rgba(20, 28, 38, 0.05), 0 10px 30px -12px rgba(20, 28, 38, 0.18); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--lake-ink); text-wrap: pretty; }
+.ab-asks li:nth-child(2) { margin-left: clamp(24px, 4vw, 64px); }
+.ab-asks li::before { content: counter(ask, decimal-leading-zero); display: block; margin-bottom: 10px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #1a9670; }
+.ab-asks li.ab-a:has(> .ab-br) { opacity: 0; transform: translateY(20px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
+.is-in .ab-asks li.ab-a:has(> .ab-br), .ab-asks li.ab-a.is-in:has(> .ab-br) { opacity: 1; transform: none; }
+@media (max-width: 720px) { .ab-asks li:nth-child(2) { margin-left: 24px; } .ab-asks li { padding: 18px 20px 20px; } }
 .ab-body { margin: 0; font-size: 17px; line-height: 1.6; max-width: 40ch; color: var(--read-grey); text-wrap: pretty; }
 /* the Strasbourg cutout stands on a dark slate card (lit a little behind the head), so the cut edges at its sides sit on a ground */
 .ab-photo--cut { width: min(100%, 420px); justify-self: center; }
@@ -353,9 +356,12 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
   .site-foot__nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 36px; justify-items: start; }
   .site-foot__nav button { text-align: left; }
 }
-.ab-intro { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; cursor: pointer; contain: strict; }
-.ab-cover { position: absolute; inset: 0; background: #fff; }
-.ab-intro video { position: absolute; display: block; background: #fff; }
+.site-intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: pointer; isolation: isolate; }
+/* frosted glass over the scene (not white): the painting shows through, blurred and softened */
+.site-intro__frost { position: absolute; inset: 0; background: rgba(244, 241, 238, 0.58); -webkit-backdrop-filter: blur(24px) saturate(1.1); backdrop-filter: blur(24px) saturate(1.1); }
+.site-intro video, .site-intro__logo { position: absolute; display: block; pointer-events: none; }
+/* the video plays hidden; each frame is drawn to the canvas with its white ground keyed out, so the logo sits on the frost */
+@media (prefers-reduced-motion: reduce) { .site-intro { display: none; } }
 .ab-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 /* desktop: two columns of 16:10 cards that run down the page and scroll; the gap between them equals the panel's
    padding, so every image has the same margin to its neighbours. Phones: one column (see the media query). */
@@ -818,15 +824,12 @@ button, input, select, textarea { font-family: inherit; }
   .cs, .cs-nav button, .cs-nav button::before { transition: none; }
 }
 /* Keyboard access to the scene objects: invisible until a key-user tabs into it, then shown as glass chips */
-.scene-brand { position: absolute; top: 16px; left: 16px; z-index: 14; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 7px; border-radius: 999px; pointer-events: none; font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
-.scene-brand img { display: block; width: 28px; height: 28px; }
-/* Season hint: a small glass note, bottom center of the scene; decorative to the pointer so the season scroll is untouched */
-.scene-hint { position: absolute; left: 50%; bottom: 18px; z-index: 14; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; pointer-events: none; font-family: var(--font-sans); font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0; color: var(--lake-ink-muted); white-space: nowrap; }
+/* Season hint: a small line of text (no pill), bottom center of the scene; decorative to the pointer so the season scroll is untouched */
+.scene-hint { position: absolute; left: 50%; bottom: 18px; z-index: 14; transform: translateX(-50%); margin: 0; pointer-events: none; font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0.01em; color: var(--lake-ink); opacity: 0.8; text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 2px rgba(255, 255, 255, 0.5); white-space: nowrap; }
 .scene-hint__touch { display: none; }
 @media (hover: none) and (pointer: coarse) { .scene-hint__mouse { display: none; } .scene-hint__touch { display: inline; } }
 @media (max-width: 720px) { .scene-hint { bottom: 14px; } }
-@media (max-width: 720px) { .scene-brand { top: 12px; left: 12px; font-size: 14px; padding: 5px 12px 5px 6px; } .scene-brand img { width: 24px; height: 24px; } }
-.scene-nav { position: absolute; top: 64px; left: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); }
+.scene-nav { position: absolute; top: 12px; left: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); }
 .scene-nav:not(:focus-within):not([data-held]) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 .scene-nav__item {
   min-height: 32px; padding: 0 12px; font: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
@@ -873,17 +876,20 @@ button, input, select, textarea { font-family: inherit; }
 /* TYPE PAIRING — headings in EB Garamond; everything else, small text included (meta lines, captions, credits,
    kickers, labels, fact-sheet keys, the section list, Back, filters, dates, the hover label), in Inter. Last in the
    sheet so it wins. */
-.pop-head h2, .proj-title, .ab-lead, .ab-asks li, .pg-cap__title, .pg-now__title,
+.pop-head h2, .proj-title, .ab-asks li, .pg-cap__title, .pg-now__title,
 .cs .cs-head, .cs :is(h3, h4), .cs .proj-title {
   font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.005em;
 }
 .ab-asks li { font-weight: 400; }
-.scene-brand span, .xp-title, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
+.xp-title, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
 .xp-card__chip [data-xp-title] { font-weight: 600; }
 .cs-hero .proj-title { font-size: clamp(28px, 4vw, 54px); }   /* one line; sized so the longest title clears the × */
 </style>
 </head>
 <body>
+<!-- LOADING INTRO (siteIntro): frosted glass over the scene while the logo animation plays; the logo's lines then run
+     off the screen and the frost clears. Click to skip; hidden for reduced motion. -->
+<div class="site-intro" data-site-intro aria-hidden="true"><div class="site-intro__frost"></div></div>
 <!-- ======================================================================
      SEASONS — endless Spring→Summer→Autumn→Winter scroll scene.
      All artwork is authored on a 1456×813 reference canvas. Each slide's inner "stage" box covers the
@@ -993,15 +999,13 @@ button, input, select, textarea { font-family: inherit; }
   
   <!-- Hover label: follows cursor (moveTip), text/visibility set in updateHover. Glass from the shared .glass tokens. -->
   <div data-tip="" style="position:absolute;left:0;top:0;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .25s ease;will-change:transform,opacity;z-index:10">
-    <div data-tip-inner="" class="glass" style="display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(255,255,255,0.92);color:var(--lake-ink);box-shadow:0 2px 10px rgba(20,28,38,0.16);font-family:var(--font-sans);font-size:12px;line-height:1;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap;transform:scale(0.94);transform-origin:50% 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">
+    <div data-tip-inner="" class="glass" style="border-radius:999px;display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(255,255,255,0.92);color:var(--lake-ink);box-shadow:0 2px 10px rgba(20,28,38,0.16);font-family:var(--font-sans);font-size:12px;line-height:1;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap;transform:scale(0.94);transform-origin:50% 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">
       <span data-tip-label="">Resume</span>
       <span style="display:block;line-height:1;letter-spacing:0;transform:translateY(-0.5px)">→</span>
     </div>
   </div>
 
-  <!-- Brand: the logo and name, top-left of the scene (a glass badge; decorative to the pointer, so the scene stays clickable) -->
-  <div class="scene-brand glass"><img src="assets/about/logo.svg" alt="" width="28" height="28"><span>ryan choi</span></div>
-  <p class="scene-hint glass"><span class="scene-hint__mouse">scroll to change the season</span><span class="scene-hint__touch">swipe to change the season</span></p>
+  <p class="scene-hint"><span class="scene-hint__mouse">scroll to change the season</span><span class="scene-hint__touch">swipe to change the season</span></p>
 
   <!-- Keyboard / screen-reader access to the pop-ups (the scene objects themselves are pointer-only). Hidden until focused. -->
   <nav class="scene-nav" aria-label="Portfolio sections" data-scene-nav="">
@@ -1070,7 +1074,7 @@ button, input, select, textarea { font-family: inherit; }
       </div>
       <div class="site-foot__base">
         <p>© 2026 Ryan Choi</p>
-        <p class="site-foot__upd">Last updated: <span data-foot-updated>12-14-26</span></p>
+        <p class="site-foot__upd">Last updated: <span data-foot-updated>12-15-26</span></p>
       </div>
     </footer>
   </template>
@@ -1200,13 +1204,13 @@ button, input, select, textarea { font-family: inherit; }
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(124,146,150,0.42)"><img src="assets/bho/thumbnail-1200.webp" srcset="assets/bho/thumbnail-1200.webp 1200w, assets/bho/thumbnail-2400.webp 1440w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BHO</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
               <span class="xp-card__desc">A staff tool for logging and reviewing Blue Hill Observatory’s weather data.</span>
             </button></li>
-            <li data-tags="web"><button class="xp-card" type="button" data-open-project="bcan">
-              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>Spring 2026</small></span></span>
-              <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for older users.</span>
-            </button></li>
             <li data-tags="mobile branding"><button class="xp-card" type="button" data-open-project="contice">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(236,196,128,0.42)"><img src="assets/contice/cover-1200.webp" srcset="assets/contice/cover-1200.webp 1200w, assets/contice/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>contice</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
               <span class="xp-card__desc">A 311 noise-complaint app that turns complaints into music.</span>
+            </button></li>
+            <li data-tags="web"><button class="xp-card" type="button" data-open-project="bcan">
+              <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>Spring 2026</small></span></span>
+              <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for older users.</span>
             </button></li>
             <li data-tags="mobile"><button class="xp-card" type="button" data-open-project="amealgo">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(48,122,89,0.42)"><img src="assets/amealgo/cover-1200.webp" srcset="assets/amealgo/cover-1200.webp 1200w, assets/amealgo/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Amealgo</span><small aria-hidden="true">·</small><small>Fall 2025</small></span></span>
@@ -1588,16 +1592,16 @@ class SeasonsScene {
     if (page === 'experience') this.xpInit(pop);
     if (page === 'playground') this.playInit(pop);
     if (page === 'about' || page === 'experience') this.siteFooter(pop, page);
-    if (page === 'about') { this.noOrphans(pop); this.abBubbles(pop); this.abQuote(pop); this.abTilt(pop); this.abXHide(pop); this.abText(pop); this.aboutIntro(pop); }
+    if (page === 'about') { this.noOrphans(pop); this.abBubbles(pop); this.abQuote(pop); this.abTilt(pop); this.abXHide(pop); this.abText(pop); setTimeout(() => { this.abArm?.(); this.abTextGo?.(); }, 220); }
     pop.querySelector('[data-popup-close]')?.focus({ preventScroll: true });
   }
-  // ABOUT INTRO — plays on opening About Me. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
+  // LOADING INTRO (siteIntro) — plays once as the site loads, over a frosted-glass layer on the scene. 1) assets/about/logo-animation.mp4 (1.9s) ends on the logo, and the
   // inline SVG of assets/about/logo.svg takes its place at the same size and spot. 2) The smile's eye fades. 3) The
   // logo's two lines slide off along their own paths, each keeping its length: the black R runs down its
   // stem and out the bottom; the green C (one solid line, open only where it passes behind the black) runs out of its lower end, up and
-  // out of the panel. 4) As they near the edge, the white cover fades out and the page
-  // fades in under them. The blades start at the eye fade's midpoint and move at a steady speed (linear). All of it
-  // plays on every open.
+  // out of the screen. 4) As they near the edge, the frost fades out and the scene
+  // clears under them. The blades start at the eye fade's midpoint and move at a steady speed (linear). All of it
+  // plays on every page load.
   // A click skips it; reduced motion skips it entirely. Geometry is in logo units (viewBox 0 0 576 576).
   AB = {
     eye: 'M407.16,212.38c15.95-21.26,37.19-23.18,53.8,0', gtop: 'M544.47,180.71h0c-8.8,0-16.71-5.24-20.29-13.29-29.12-65.47-91.71-112.78-166.04-120.2-11.63-1.16-20.54-10.83-20.54-22.51h0c0-13.46,11.67-23.85,25.06-22.5,90.82,9.12,167.18,67.28,202.17,147.61,6.35,14.59-4.46,30.9-20.37,30.9Z', gbig: 'M545.06,317.53c15.48,0,25.94,15.88,19.76,30.08-38.18,87.6-125.54,148.82-227.22,148.82-130.5,0-237.44-100.9-247.04-228.98-.45-6.19-.7-12.45-.7-18.77,0-20.65,2.53-40.73,7.31-59.92,7.96-32.09,22.19-61.71,41.29-87.49,4.16-5.62,10.81-8.86,17.81-8.86h0c18.28,0,28.94,20.89,17.97,35.51-24.76,33.01-39.75,73.77-40.68,117.98-.03,1.46-.05,2.92-.05,4.39,0,18.44,2.45,36.33,7.04,53.32,23.45,86.86,102.8,150.76,197.05,150.76,84.19,0,156.47-50.97,187.66-123.72,3.41-7.94,11.16-13.14,19.8-13.14h0Z', black: 'M441.76,317.53c18.08,0,27.89,21.18,16.18,34.95-28.95,34.07-72.11,55.67-120.34,55.67-63.27,0-117.84-37.22-143.01-90.97-3.21-6.84-5.94-13.95-8.15-21.28-3.64-12.08,5.49-24.02,18.11-23.99.08,0,.16,0,.25,0,7.86,0,15.53-.83,22.93-2.39,50.61-10.69,88.61-56.09,88.61-110.48,0-6.13-.49-12.14-1.41-18-2.52-15.91-8.33-30.71-16.7-43.67-9.57-14.82-22.5-27.23-37.71-36.12-16.39-9.57-35.42-15.06-55.71-15.06H58.45c-7.54,0-13.65,6.11-13.65,13.65v369.45c0,12.35-10.01,22.36-22.36,22.36h0c-12.35,0-22.36-10.01-22.36-22.36V23.07c0-12.22,9.88-22.14,22.1-22.16,52.35-.1,179.73-.33,182.6-.33,20.83,0,69.82,5.51,111.08,46.78,43.73,43.73,45.54,105.62,45.54,111.7,0,68.91-43.47,127.55-104.18,149.37-6.17,2.22-8.15,10.05-3.85,15,20.44,23.54,50.6,38.42,84.21,38.42,31.82,0,60.51-13.31,80.83-34.67,5.97-6.28,14.39-9.63,23.05-9.63h.28Z',
@@ -1607,27 +1611,46 @@ class SeasonsScene {
     gTop: [-84.26, -23.84], gBig: [216.26, 23.74],   // the two green arcs' centerline end angles (degrees)
     vid: { size: 720, x: 205, y: 224, s: 0.548 },     // where the logo sits in the video frame (px) and its scale
   };
-  aboutIntro(pop) {
-    const panel = pop.querySelector('[data-popup-panel]'), content = pop.querySelector('[data-popup-content]');
-    if (!panel || !content || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const full = true;   // the whole intro, video included, plays on every open
-    const A = this.AB, NS = 'http://www.w3.org/2000/svg', W = panel.clientWidth, H = panel.clientHeight;
+  siteIntro() {
+    const el = document.querySelector('[data-site-intro]'); if (!el) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
+    const full = true;
+    const A = this.AB, W = innerWidth, H = innerHeight, DPR = Math.min(2, devicePixelRatio || 1);
     const rad = d => d * Math.PI / 180, BIG = 1e5;
     // logo size: about a fifth of the panel's width, 150–260px; centred in the panel
     const k = Math.min(260, Math.max(150, W * 0.2)) / 312, vs = A.vid.size * k;
     const vx = (W - vs) / 2, vy = (H - vs) / 2, ox = vx + A.vid.x * k, oy = vy + A.vid.y * k, S = A.vid.s * k;
     const px = ([x, y]) => [ox + x * S, oy + y * S], lu = ([x, y]) => [(x - ox) / S, (y - oy) / S];
-    const el = document.createElement('div'); el.className = 'ab-intro'; el.setAttribute('aria-hidden', 'true');
-    pop.dataset.abIntro = '';   // the × stays hidden until the page fades in
-    el.innerHTML = `<div class="ab-cover"></div>${full ? `<video src="assets/about/logo-animation.mp4" muted playsinline preload="auto" width="${vs}" height="${vs}" style="left:${vx}px;top:${vy}px;width:${vs}px;height:${vs}px"></video>` : ''}
+    el.insertAdjacentHTML('beforeend', `${full ? `<video muted playsinline preload="auto" width="${vs}" height="${vs}" style="opacity:0;left:${vx}px;top:${vy}px;width:${vs}px;height:${vs}px"><source src="assets/about/logo-animation.webm" type="video/webm"><source src="assets/about/logo-animation.mp4" type="video/mp4"></video><canvas class="site-intro__logo" width="${Math.round(vs * DPR)}" height="${Math.round(vs * DPR)}" style="left:${vx}px;top:${vy}px;width:${vs}px;height:${vs}px"></canvas>` : ''}
       <svg class="ab-svg" viewBox="0 0 ${W} ${H}"><g transform="translate(${ox} ${oy}) scale(${S})" style="visibility:${full ? 'hidden' : 'visible'}">
         <path class="ab-l" fill="#21b685" d="${A.gtop}"/><path class="ab-l" fill="#21b685" d="${A.gbig}"/><path class="ab-l" d="${A.black}"/>
         <path class="ab-eye" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28.09" d="${A.eye}"/>
         <path class="ab-run" fill="none" stroke="#000" stroke-width="44.72" stroke-linecap="round" stroke-linejoin="round" style="display:none"/>
         <path class="ab-run" fill="none" stroke="#21b685" stroke-width="45.3" stroke-linecap="round" style="display:none"/>
-      </g></svg>`;
-    content.append(el);
-    const g = el.querySelector('g'), cover = el.querySelector('.ab-cover'), vid = el.querySelector('video');
+      </g></svg>`);
+    const g = el.querySelector('g'), cover = el.querySelector('.site-intro__frost'), vid = el.querySelector('video');
+    // key out the video's white: each pixel's darkness is split into green ink (#21b685) and black ink by least squares,
+    // which gives its alpha and its true color, so antialiased edges stay smooth on the frost
+    const cvs = el.querySelector('.site-intro__logo'), cx = cvs?.getContext('2d', { willReadFrequently: true });
+    const dG = [222, 73, 122], uu = dG[0] ** 2 + dG[1] ** 2 + dG[2] ** 2, uv = 255 * (dG[0] + dG[1] + dG[2]), vv = 3 * 255 * 255, det = uu * vv - uv * uv;
+    let keyRaf = 0;
+    const key = () => {
+      if (done || swapped || !cx) return;
+      if (vid.readyState >= 2) {
+        cx.drawImage(vid, 0, 0, cvs.width, cvs.height);
+        const im = cx.getImageData(0, 0, cvs.width, cvs.height), d = im.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const x = 255 - d[i], y = 255 - d[i + 1], z = 255 - d[i + 2];
+          if (x + y + z < 9) { d[i + 3] = 0; continue; }
+          const ud = x * dG[0] + y * dG[1] + z * dG[2], vd = 255 * (x + y + z);
+          const aG = Math.max(0, (vv * ud - uv * vd) / det), aB = Math.max(0, (uu * vd - uv * ud) / det);
+          const a = Math.min(1, aG + aB), f = aG / (aG + aB || 1);
+          d[i] = 33 * f; d[i + 1] = 182 * f; d[i + 2] = 133 * f; d[i + 3] = a * 255;
+        }
+        cx.putImageData(im, 0, 0);
+      }
+      keyRaf = requestAnimationFrame(key);
+    };
     const [runB, runG] = el.querySelectorAll('.ab-run');
     // distance from p along direction d to the panel's edge, in logo units
     const [l0, l1] = [lu([0, 0]), lu([W, H])];
@@ -1674,17 +1697,16 @@ class SeasonsScene {
       runG.style.strokeDasharray = arr.join(' '); runG.style.strokeDashoffset = -v[0][0];
     };
     greenDash(0, 0); runB.style.strokeDasharray = `${LR} ${BIG}`;
-    const anims = this.abAnims = []; let raf = 0, done = false, timer = 0;
+    const anims = []; let raf = 0, done = false, timer = 0;
     // after the video: the eye fades; halfway through, the lines run off at a steady speed (linear, like the logo
     // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
     const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
-    const finish = () => { if (done) return; done = true; delete pop.dataset.abIntro; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
-      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).finished.then(() => el.remove(), () => el.remove()); this.abArm?.(); this.abTextGo?.(); };
-    this.abStop = () => { done = true; delete pop.dataset.abIntro; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel()); el.remove(); };
+    const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
+      el.style.pointerEvents = 'none'; el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).finished.then(() => el.remove(), () => el.remove()); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
     const reveal = () => {
-      if (done) return; vid?.remove(); delete pop.dataset.abIntro; this.abArm?.(); this.abTextGo?.();
+      if (done) return; vid?.remove(); cvs?.remove(); el.style.pointerEvents = 'none';
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
       a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
     };
@@ -1703,15 +1725,17 @@ class SeasonsScene {
     // 2) the SVG takes over from the video; the eye fades, the blades go halfway through it, the page fades in as they leave
     let swapped = false;
     const swap = () => {
-      if (done || swapped) return; swapped = true; clearTimeout(timer); g.style.visibility = 'visible'; if (vid) vid.style.visibility = 'hidden';
+      if (done || swapped) return; swapped = true; clearTimeout(timer); cancelAnimationFrame(keyRaf); g.style.visibility = 'visible'; if (vid) vid.style.visibility = 'hidden'; cvs?.remove();
       anims.push(el.querySelector('.ab-eye').animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.eye, easing: 'linear', fill: 'forwards' }));
       setTimeout(run, T.lines); setTimeout(reveal, T.lines + T.run * T.fadeAt);
     };
     // 1) the video, once; the SVG takes over on its last frame (or after 3s if it never plays)
     if (vid) {
       vid.addEventListener('ended', swap, { once: true });
-      timer = setTimeout(swap, 3200);   // fallback if 'ended' never fires
-      vid.play().catch(() => { clearTimeout(timer); swap(); });
+      // fallbacks: 2.6s after it starts playing if 'ended' never fires, or 8s if it never starts (slow network)
+      vid.addEventListener('playing', () => { clearTimeout(timer); timer = setTimeout(swap, 2600); }, { once: true });
+      timer = setTimeout(swap, 8000);
+      vid.play().then(() => { keyRaf = requestAnimationFrame(key); }, () => { clearTimeout(timer); swap(); });
     } else timer = setTimeout(swap, 140);
   }
   // SOFTWARE BUBBLES — the logos burst from the bottom centre of the panel in a ring, float up into the band at the top
@@ -3191,6 +3215,7 @@ class SeasonsScene {
     this.onLeave = () => { this.mouse = null; this.tipP = null; };
     el.addEventListener('pointerleave', this.onLeave);
     el.addEventListener('wheel', this.onWheel, { passive: false });
+    this.siteIntro();
     el.addEventListener('pointerdown', this.onDown); el.addEventListener('pointermove', this.onMove);
     el.addEventListener('pointerup', this.onUp); el.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
