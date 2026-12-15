@@ -1653,20 +1653,23 @@ class SeasonsScene {
     };
     // 1) the draw-on, as in the original logo animation: the R draws from the foot of its stem up, over and round to its
     //    tail; the top green arc draws from its lower end up; the big green arc draws from inside the R down and round;
-    //    then the eye draws in, left to right. Each stroke eases in and out.
+    //    then the eye draws in, left to right.
     const [mB, mT, mG] = el.querySelectorAll('.si-m'), eye = el.querySelector('.ab-eye');
     mB.setAttribute('d', `M${rp.map(q => q.join(',')).join('L')}`);
     mT.setAttribute('d', `M${at(A.gTop[1])}A${r},${r} 0 0 0 ${at(A.gTop[0])}`);
     mG.setAttribute('d', `M${at(A.gBig[0])}A${r},${r} 0 1 0 ${at(A.gBig[1])}`);
-    const eyeL = eye.getTotalLength(), parts = [[mB, LR, 120, 1080], [mT, Ltop, 380, 820], [mG, Lbig, 860, 1300], [eye, eyeL, 1420, 1680]], END = 1900;
-    const ease = u => u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+    // timings and curves measured frame by frame from the original logo video (30fps, 1.9s): the R eases in and out
+    // over 1.2s, the top arc speeds up, the big arc starts quick and settles, the eye eases in and out
+    const io = u => u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, inQ = u => u * u, outS = u => Math.sin(u * Math.PI / 2);
+    const eyeL = eye.getTotalLength(), END = 1900,
+      parts = [[mB, LR, 145, 1355, io], [mT, Ltop, 310, 720, inQ], [mG, Lbig, 840, 1280, outS], [eye, eyeL, 1585, 1795, io]];
     // the clock only moves by real frames (at most 34ms a frame), so a busy main thread while the scene's images load
     // slows the draw down instead of skipping it; it starts once the page has loaded (or after 1.2s at the latest)
     let t = 0, last = 0, started = false;
     const draw = now => {
       if (done || swapped) return;
       if (last) t += Math.min(now - last, 34); last = now;
-      parts.forEach(([n, L, a, b]) => { const u = ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
+      parts.forEach(([n, L, a, b, ease]) => { const u = ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
         n.style.strokeDasharray = `${(L + 2) * u} ${BIG}`; n.style.visibility = u > 0 ? 'visible' : 'hidden'; });
       if (t >= END) { swap(); return; }
       raf = requestAnimationFrame(draw);
