@@ -1544,11 +1544,17 @@ class SeasonsScene {
   // ======================================================================
   popupPages = { house: 'about', tree: 'experience', boat: 'resume', snowman: 'resume' };
   pgOpen = false;
+  // Analytics: each opened section counts as a GoatCounter event ("about", "projects", "resume", "case-study/<id>"),
+  // so the stats show what visitors open, not just page loads. Does nothing if the counter is blocked or hasn't loaded.
+  track(name) {
+    try { window.goatcounter?.count?.({ path: name, title: name, event: true }); } catch (e) {}
+  }
   openPopup(page, origin) {
     const el = this.rootRef.current, pop = el?.querySelector('[data-popup]');
     const tpl = el?.querySelector(`template[data-popup-page="${page}"]`);
     if (!pop || !tpl || this.pgOpen) return;
     this.pgOpen = true; this.pgOpenAt = performance.now(); this.mouse = null; this.tipP = null;
+    this.track(page === 'experience' ? 'projects' : page);
     clearTimeout(this.popupTimer);
     this.popupReturn = document.activeElement;
     const content = pop.querySelector('[data-popup-content]'), panel = pop.querySelector('[data-popup-panel]');
@@ -2135,6 +2141,7 @@ class SeasonsScene {
     delete pv.dataset.hidden; pv.inert = false; lv.inert = true;
     this.xpLayout(xp);
     this.xpProject = id; xp.dataset.view = 'project';
+    this.track(`case-study/${id}`);
     pop.setAttribute('aria-labelledby', 'project-title');
     const title = pv.querySelector('[data-proj-title]'), fig = pv.querySelector('[data-proj-figure]');
     const b = title.getBoundingClientRect(), s2 = fig.getBoundingClientRect(), fb = parseFloat(getComputedStyle(title).fontSize);
