@@ -4,7 +4,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ryan Choi</title>
+<title>ryan choi</title>
+<meta name="description" content="Ryan Choi's portfolio: UI/UX design, branding and interface design.">
+<!-- link previews (LinkedIn, iMessage, Slack…): a 1200 × 627 picture of the homepage, so they never pick a scene layer -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rjchoi.com/">
+<meta property="og:title" content="ryan choi">
+<meta property="og:description" content="Ryan Choi's portfolio: UI/UX design, branding and interface design.">
+<meta property="og:image" content="https://rjchoi.com/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="The homepage: a painted lakeside scene in spring with a small house, a blossoming tree and a boat on the water.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rjchoi.com/assets/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -838,11 +851,11 @@ button, input, select, textarea { font-family: inherit; }
 /* TYPE PAIRING — headings in EB Garamond; everything else, small text included (meta lines, captions, credits,
    kickers, labels, fact-sheet keys, the section list, Back, filters, dates, the hover label), in Inter. Last in the
    sheet so it wins. */
-.pop-head h2, .proj-title, .ab-asks li,
+.pop-head h2, .proj-title,
 .cs .cs-head, .cs :is(h3, h4), .cs .proj-title {
   font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.005em;
 }
-.ab-asks li { font-weight: 400; }
+.ab-asks li { font-family: var(--font-sans); font-weight: 500; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.35; letter-spacing: -0.015em; }   /* sans serif at the owner's request */
 .xp-title, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
 .xp-card__chip [data-xp-title] { font-weight: 600; }
 .cs-hero .proj-title { font-size: clamp(28px, 4vw, 54px); }   /* one line; sized so the longest title clears the × */
