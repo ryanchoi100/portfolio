@@ -1,59 +1,64 @@
-# Handoff: Seasons Endless-Scroll Scene
+# ryan choi — portfolio
 
-## What this is
-A full-viewport painterly landscape (lake, house, tree, boat, garden) that cycles endlessly Spring → Summer → Autumn → Winter as the visitor scrolls. Scene objects are the site navigation: hovering one reveals an animated figure plus a frosted-glass label; the garden opens a Playground pop-up.
+**Live at [rjchoi.com](https://rjchoi.com)**
 
-**Fidelity: high.** Every number in the code (positions, timings, easings, colours) is tuned — port it, don't "clean it up".
+My design portfolio. It's a painted lake scene that cycles through spring, summer, autumn and winter as you scroll.
+The objects in the scene are the navigation:
 
-## Files
-- `index.html` — **single source of truth.** Standalone, dependency-free vanilla JS. Serve over HTTP (`npx serve .`); canvases read image pixels so `file://` fails with CORS.
-- `seasons/` — image assets, WebP (per season: `-plate`, `-tree`, `-refl`, `-lights`).
+| Object | Opens |
+|---|---|
+| House | About me |
+| Tree | Projects (six case studies) |
+| Boat (snowman in winter) | Resume |
+| Garden (snowman in winter) | Hovering adds one to a season tally shared by every visitor |
 
-All logic lives in `class SeasonsScene` in `index.html`, split into commented sections (search for `// ====`). To port into React/Vue/etc.: render the same markup, set `rootRef.current` to the root element, call `componentDidMount()` on mount and `componentWillUnmount()` on unmount.
+## How it's built
 
-## Feature inventory (current state)
-| Object | Hitbox (scene units) | Seasons | Hover | Label | Click |
-|---|---|---|---|---|---|
-| House | 662,362→785,502 + 785,380→828,502 | all | window lights fade in | ABOUT ME | TODO |
-| Tree | 785,285→1010,505 | all | reader fades in; leaves / snow fall | RESUME | TODO |
-| Boat | 360,508→495,550 | not winter | fisher fades in; ripples | EXPERIENCE | TODO |
-| Snowman | 398,468→460,548 | winter | kneeler fixes scarf | EXPERIENCE | TODO |
-| Garden | 590,474→634,506 | all | white glow; gardener fades in; counts in the season tally | none | nothing (Playground removed until after launch) |
+- **One file.** The whole site is `index.html`: HTML, CSS and vanilla JavaScript, with no framework and no build step.
+- **Hosting.** GitHub Pages serves the `main` branch at the custom domain in `CNAME`. A push to `main` goes live in a minute or two.
+- **Type.** EB Garamond for headings (self-hosted in `assets/fonts/`), Univers Next Pro from Adobe Fonts for everything else, and JetBrains Mono for the season tally.
+- **Case studies.** Each project's text and images live in `assets/<project>/content.js`, rendered by one shared layout.
 
-Hitboxes don't overlap (boat and snowman share a spot but are never active in the same season). First match in `hits` wins.
+## Folders
 
-**Not built:** the brief mentioned a tree-of-experience overlay, a boat Experience list overlay, a mailbox, and fireflies. None exist — fireflies were built and then removed in favour of the garden; the others were never built. Only the Playground pop-up exists.
+```
+index.html            the site
+CNAME                 the custom domain (keep it, or rjchoi.com stops working)
+seasons/              the scene artwork, four layers per season
+assets/
+  <project>/          a case study: content.js, its images, and notes
+  _template/          the starting point for a new case study
+  about/              About me photos and icons
+  fonts/              EB Garamond (OFL license included)
+  favicon.svg         the tab icon (turns white in dark mode)
+  og-image.jpg        the link preview image
+resume/               the resume PDF and its preview image
+tools/cs_images.py    exports case-study images at the right sizes
+docs/                 how case studies are structured
+DESIGN.md             the design system: colors, type, spacing, motion
+PRODUCT.md            who the site is for and what it needs to do
+```
 
-## Coordinate system
-- Artwork authored on **1456 × 813**. The `.stage` box covers the viewport: `width: max(100vw, 179.09vh); height: max(55.84vw, 100vh)`, centred.
-- Overlays are positioned in % of the stage; JS works in scene units: `X = (mx − stage.left) / stage.width × 1456`.
+## Run it locally
 
-## Season scroll
-- `pos` / `target` are unbounded floats (integer = season). Wheel: `target += delta × scrollSpeed / 900`. Touch swipe: ×2.2 (up/down; any direction when the whole painting fits the screen). Arrows / Page / Space: ±1 season. **No mouse drag.**
-- Touch pan: where the painting is wider than the screen (phones), a sideways swipe pans it at full size via `--pan-x` on the stages, clamped to ±(stage width − screen width)/2, with a short glide. Each gesture locks to one axis after 6px; a swipe never counts as a tap.
-- Snap after 180 ms idle: `target += (round − target) × 0.12`/frame. Smoothing: `pos += (target − pos) × 0.09`.
-- Wipe: `d = (i − pos)` wrapped to (−2, 2]. 0<d<1 → incoming slide, `clip-path: inset(0 0 0 d·100%)`, z 2. −1<d≤0 → outgoing, z 1.
-- Defaults: `snap = true`, `scrollSpeed = 3`, `swayAmount = 1.5`.
+The scene reads image pixels, so it has to be served over HTTP (opening the file directly won't work):
 
-## Ambient animation
-- Wind `A·(0.7 sin(1.15t+i) + 0.3 sin(2.9t+2.1i))`° drives the tree (pivot at roots), reflection (inverse) and boat (×1.5, plus bob).
-- Winter chimney smoke: S-curve puffs, 13–16 s life, reflected at 40 %.
+```bash
+python3 -m http.server 8000
+```
 
-## Figures
-Procedurally painted with soft brush strokes (`paintFig`). Mid-brown skin `rgb(178,124,88)`, three-quarter view, seasonal outfits in `outfit`. All fade 0.7 s in / 1.2 s out (smoothstep).
-- Fisher (boat), Reader (tree), Kneeler (snowman), Gardener (garden): spring waters tulips, summer picks flowers into a basket, autumn carries a pumpkin, winter pats the snow mound.
+Then open http://localhost:8000.
 
-## Garden patch
-Painted once per season into a canvas (`paintGarden`) — same footprint in all four: spring tulip cluster, summer fern clump with blooms, autumn pumpkin pile, winter snow dome. Hover adds a white `drop-shadow` glow.
+## Add a case study
 
-## Hover label
-Follows the cursor, centred 22 px below, flips above near the bottom, clamped 6 px from edges, eased 0.35/frame.
-Glass tokens (reused by the pop-up): bg `rgba(255,255,255,0.62)`, `backdrop-filter: blur(10px) saturate(1.4)`, border `1px solid rgba(255,255,255,0.6)`, radius 9px, shadow `0 4px 14px rgba(20,28,38,.10), inset 0 1px 0 rgba(255,255,255,.35)`, ink `#141c24`, Source Sans 3 600 11px uppercase, letter-spacing .08em. Fade .25 s, scale .94 → 1.
+Copy `assets/_template/` to `assets/<project>/`, fill in `content.js`, and follow `docs/case-study-system.md`.
 
-## Playground
-Removed until after launch (the owner will add it later). The previous version is in the git history.
+## For AI coding agents
 
-## TODO for the real build
-- Click destinations for About Me / Resume / Experience.
-- Playground (to be added after launch).
-- Fonts: Myriad everywhere: Myriad Pro via an Adobe Fonts kit (add its link in `<head>`, a comment marks the spot), otherwise Source Sans 3 from Google Fonts. Regular for body text, heavier weights for titles and labels.
+`AGENTS.md` has the rules for working on this repo. `.claude/skills/` holds design skills used as references only;
+nothing in it ships with the site.
+
+## Credits
+
+The writing, artwork, case-study work and resume are © Ryan Choi. All rights reserved.
+EB Garamond is used under the SIL Open Font License.

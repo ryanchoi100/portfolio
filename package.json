@@ -1,25 +1,14 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "A full-viewport painterly landscape (lake, house, tree, boat, garden) that cycles endlessly Spring → Summer → Autumn → Winter as the visitor scrolls. Scene objects are the site navigation: hovering one reveals an animated figure plus a frosted-glass label; the house, tree and boat open About Me, Projects and the Resume.",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "private": true,
+  "description": "Ryan Choi's design portfolio (rjchoi.com). The site is plain index.html with no build step; these packages are design reference tools only and never ship.",
+  "homepage": "https://rjchoi.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ryanchoi100/portfolio.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/ryanchoi100/portfolio/issues"
-  },
-  "homepage": "https://github.com/ryanchoi100/portfolio#readme",
+  "license": "UNLICENSED",
   "dependencies": {
     "@astryxdesign/cli": "^0.7.21",
     "@astryxdesign/core": "^0.7.21",
