@@ -17,6 +17,7 @@ The objects in the scene are the navigation:
 - **One file.** The whole site is `index.html`: HTML, CSS and vanilla JavaScript, with no framework and no build step.
 - **Hosting.** GitHub Pages serves the `main` branch at the custom domain in `CNAME`. A push to `main` goes live in a minute or two.
 - **Type.** EB Garamond for headings (self-hosted in `assets/fonts/`), Univers Next Pro from Adobe Fonts for everything else, and JetBrains Mono for the season tally.
+- **Analytics.** GoatCounter counts visits without cookies or personal data; the dashboard is at rjchoi.goatcounter.com.
 - **Case studies.** Each project's text and images live in `assets/<project>/content.js`, rendered by one shared layout.
 
 ## Folders
@@ -33,6 +34,7 @@ assets/
   fonts/              EB Garamond (OFL license included)
   favicon.svg         the tab icon (turns white in dark mode)
   og-image.jpg        the link preview image
+  count.js            GoatCounter's visitor-count script (ISC license), stats at rjchoi.goatcounter.com
 resume/               the resume PDF and its preview image
 tools/cs_images.py    exports case-study images at the right sizes
 docs/                 how case studies are structured

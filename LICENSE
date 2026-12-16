@@ -8,6 +8,7 @@ host or use any part of it, in whole or in part, for any purpose, without prior 
 
 Third-party material keeps its own license:
 - EB Garamond (assets/fonts/) is licensed under the SIL Open Font License; see the license file beside it.
+- assets/count.js is GoatCounter's counting script, licensed under the ISC license.
 - Univers Next Pro is served by Adobe Fonts under Adobe's terms and is not included in this repository.
 - Work shown in the case studies that was made for or with clients and organizations may also be subject to their rights.
 
