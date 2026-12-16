@@ -466,6 +466,9 @@ button, input, select, textarea { font-family: inherit; }
    from the start.
    ====================================================================== */
 .popup[data-page="experience"] .popup__panel:has(.xp[data-view="project"] .cs) { padding: 0; overflow: hidden; }   /* the case study fills the pop-up */
+/* behind a case study the panel's own blur would only show through its 94% background, so it is switched off there:
+   the same look, and scrolling no longer re-blurs the panel every frame (the pop-up's dimming blur stays) */
+.popup[data-page="experience"] .popup__panel:has(.xp[data-view="project"] .cs) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .xp-view--project:has(.cs) > .proj-bar { display: none; }   /* Back lives in the section list instead */
 .popup[data-page="experience"] .proj-scroll:has(.cs) { margin: 0; padding: 0; }
 .cs {
@@ -1529,7 +1532,7 @@ class SeasonsScene {
     const el = this.rootRef.current, pop = el?.querySelector('[data-popup]');
     const tpl = el?.querySelector(`template[data-popup-page="${page}"]`);
     if (!pop || !tpl || this.pgOpen) return;
-    this.pgOpen = true; this.mouse = null; this.tipP = null;
+    this.pgOpen = true; this.pgOpenAt = performance.now(); this.mouse = null; this.tipP = null;
     clearTimeout(this.popupTimer);
     this.popupReturn = document.activeElement;
     const content = pop.querySelector('[data-popup-content]'), panel = pop.querySelector('[data-popup-panel]');
@@ -2621,8 +2624,11 @@ class SeasonsScene {
     const ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     if (a <= 0.01) return;
     const S = cv.width / 100;
-    const nd = 0.35 * Math.sin(t * 0.5), pg = Math.max(0, Math.sin(t * 0.45)) ** 8;
-    const fig = (k) => this.paintFig(ctx, a * k, amb, 133, (P) => {
+    // the pose moves slowly (a nod, the odd page turn), so it is rounded to steps of about a tenth of a screen pixel
+    // (1 scene unit ≈ 1px here) and the painted figure is kept and reused until the pose changes (about twice a
+    // second instead of every frame); it is drawn at full strength and faded as a whole
+    const nd = Math.round(3.5 * Math.sin(t * 0.5)) / 10, pg = Math.round(20 * Math.max(0, Math.sin(t * 0.45)) ** 8) / 20;
+    const fig = (ctx, k) => this.paintFig(ctx, k, amb, 133, (P) => {
       P.shape(p => { p.moveTo(884, 497.4); p.quadraticCurveTo(882.8, 489, 884.4, 483.2); p.lineTo(889.6, 482.4); p.quadraticCurveTo(891.2, 489, 890.6, 497.4); p.closePath(); }, o.shirt, [882, 482, 892, 498]);
       P.line([886, 495, 881, 490, 876.5, 485.5], 3.2, o.pants);
       P.line([876.5, 485.5, 874.2, 490.8, 872, 496], 2.5, o.pants);
@@ -2648,8 +2654,14 @@ class SeasonsScene {
     const breath = (k) => { if (!win) return; for (let q = 0; q < 2; q++) { const ph = ((t * 0.3 + q * 0.5) % 1), env = Math.sin(ph * Math.PI) ** 2;
       const bx = 882.2 + nd - ph * 6, by = 480.2 - ph * 2.2, br = 0.7 + ph * 2.6, g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
       g.addColorStop(0, `rgba(240,244,248,${0.38 * env * a * k})`); g.addColorStop(1, 'rgba(240,244,248,0)'); ctx.fillStyle = g; ctx.fillRect(bx - br, by - br, br * 2, br * 2); } };
-    ctx.setTransform(S, 0, 0, S, -840 * S, -460 * S); fig(1); breath(1);
-    ctx.save(); ctx.beginPath(); ctx.rect(840, 573, 100, 40); ctx.clip(); ctx.translate(0, 1072); ctx.scale(1, -1); fig(0.32); breath(0.32); ctx.restore();
+    const key = `${sk}|${nd}|${pg}|${amb}|${cv.width}x${cv.height}`;
+    let C = cv._fig; if (!C) { C = cv._fig = document.createElement('canvas'); C.key = ''; }
+    if (C.key !== key) { C.width = cv.width; C.height = cv.height; C.key = key; const c = C.getContext('2d');
+      c.setTransform(S, 0, 0, S, -840 * S, -460 * S); fig(c, 1);
+      c.save(); c.beginPath(); c.rect(840, 573, 100, 40); c.clip(); c.translate(0, 1072); c.scale(1, -1); fig(c, 0.32); c.restore(); }
+    ctx.globalAlpha = a; ctx.drawImage(C, 0, 0); ctx.globalAlpha = 1;
+    ctx.setTransform(S, 0, 0, S, -840 * S, -460 * S); breath(1);
+    ctx.save(); ctx.beginPath(); ctx.rect(840, 573, 100, 40); ctx.clip(); ctx.translate(0, 1072); ctx.scale(1, -1); breath(0.32); ctx.restore();
   }
   // ======================================================================
   // SNOWMAN (winter) — kneeling figure fixing the snowman's scarf, fades in on snowman hover.
@@ -2806,6 +2818,7 @@ class SeasonsScene {
       (this.boatDw ||= [0, 0, 0, 0])[i] = dw;
       for (const r of R) r.age += dt;
       this.boatRip[i] = R.filter(r => r.age < r.life);
+      if (this.vis && !this.vis[i]) return;   // off screen: state above stays current, nothing is drawn
       const ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
       if (!src) return;
       const S = cv.width / O.w; ctx.setTransform(S, 0, 0, S, -O.x * S, -470 * S);
@@ -2865,10 +2878,15 @@ class SeasonsScene {
     }
     this.puffs = this.puffs.filter(p => p.age < p.life);
   }
-  drawSmoke(cv, t) {
+  drawSmoke(cv, t, show = true) {
     const dt = Math.min(0.05, this.lastT ? t - this.lastT : 0.016); this.lastT = t;
     if (!this.warm) { this.warm = true; for (let i = 0; i < 300; i++) this.stepSmoke(0.06, t - 18 + i * 0.06); }
     this.stepSmoke(dt, t);
+    if (!show) return;
+    // one soft dot (the puff's radial gradient at full strength), drawn scaled and faded per puff: the same picture
+    // as building a gradient for every puff, at a fraction of the cost
+    if (!this.puffDot) { const D = this.puffDot = document.createElement('canvas'); D.width = D.height = 128; const x = D.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(240,244,248,1)'); g.addColorStop(0.45, 'rgba(240,244,248,0.7)'); g.addColorStop(1, 'rgba(240,244,248,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }
     const ctx = cv.getContext('2d'), S = 2, OX = 700, OY = 120;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.setTransform(S, 0, 0, S, -OX * S, -OY * S);
@@ -2881,11 +2899,9 @@ class SeasonsScene {
         const a = k * p.k * 0.15 * Math.min(1, u / 0.04) * Math.pow(1 - u, 2.2);
         if (a < 0.002) continue;
         const y = mirror ? 1072 - p.y : p.y;
-        const g = ctx.createRadialGradient(p.x, y, 0, p.x, y, r);
-        g.addColorStop(0, `rgba(240,244,248,${a})`); g.addColorStop(0.45, `rgba(240,244,248,${a * 0.7})`); g.addColorStop(1, 'rgba(240,244,248,0)');
-        ctx.fillStyle = g; ctx.fillRect(p.x - r, y - r, r * 2, r * 2);
+        ctx.globalAlpha = a; ctx.drawImage(this.puffDot, p.x - r, y - r, r * 2, r * 2);
       }
-      ctx.restore();
+      ctx.globalAlpha = 1; ctx.restore();
     };
     draw(false, 1); draw(true, 0.4);
   }
@@ -2972,6 +2988,12 @@ class SeasonsScene {
     el.addEventListener('pointerup', this.onUp); el.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
     const tick = () => {
+      // while a page is fully open (after its 300ms open), the scene rests behind the frosted panel: it isn't redrawn,
+      // so the browser doesn't have to re-blur the whole screen every frame. Its clock stops too, so on close
+      // everything carries on from exactly where it was, with no jump.
+      const now = performance.now();
+      if (this.pgOpen && now - (this.pgOpenAt || 0) > 360) { this.pausedFrom ??= now; this.raf = requestAnimationFrame(tick); return; }
+      if (this.pausedFrom != null) { this.clockOff = (this.clockOff || 0) + now - this.pausedFrom; this.pausedFrom = null; }
       if (ty == null && Math.abs(this.panVel) > 0.1) { this.panTarget = this.clampPan(el, this.panTarget + this.panVel); this.panVel *= 0.85; }
       this.panTarget = this.clampPan(el, this.panTarget); // also re-clamps after a resize / rotation
       const np = Math.abs(this.panTarget - this.panX) < 0.05 ? this.panTarget : this.panX + (this.panTarget - this.panX) * 0.35;
@@ -2979,8 +3001,11 @@ class SeasonsScene {
       if ((this.props.snap ?? true) && performance.now() - this.lastInput > 180) this.target += (Math.round(this.target) - this.target) * 0.12;
       this.pos += (this.target - this.pos) * 0.09;
       const n = 4, p = this.pos;
-      const t = performance.now() / 1000, A = this.props.swayAmount ?? 1;
-      const cv = el.querySelector('[data-smoke]'); if (cv) this.drawSmoke(cv, t);
+      // which seasons are on screen this frame (the wipe shows at most two): only those get drawn; the others keep
+      // their state ticking so they're current the moment they come into view
+      const vis = this.vis = [0, 1, 2, 3].map(i => { let d = (((i - p) % n) + n) % n; if (d > n / 2) d -= n; return d > -1 && d < 1; });
+      const t = (now - (this.clockOff || 0)) / 1000, A = this.props.swayAmount ?? 1;
+      const cv = el.querySelector('[data-smoke]'); if (cv) { const si = [...el.querySelectorAll('[data-slide]')].indexOf(cv.closest('[data-slide]')); this.drawSmoke(cv, t, si < 0 || vis[si]); }
       this.updateHover(el, p);
       this.tallyShow(((Math.round(p) % 4) + 4) % 4);
       const fdt = Math.min(0.05, this.lastFT ? t - this.lastFT : 0.016); this.lastFT = t;
@@ -2993,11 +3018,13 @@ class SeasonsScene {
       const ra = this.readA = this.readA || [0, 0, 0, 0];
       el.querySelectorAll('[data-slide]').forEach((s, i) => { const cv = s.querySelector('[data-reader]'); if (!cv) return;
         ra[i] = Math.max(0, Math.min(1, ra[i] + (this.hlKey === i + ':tree' ? fdt / 0.7 : -fdt / 1.2)));
+        if (!vis[i]) return;
         const bs = this.boatSrc[i], col = bs ? bs.hi : [226, 234, 242];
         this.drawReader(cv, t, ra[i] * ra[i] * (3 - 2 * ra[i]), col, this.seasons[i].name); });
       // shared wind: tree rotates by it, reflection counter-rotates (boat uses the same formula)
       el.querySelectorAll('[data-slide]').forEach((s, i) => {
         const a = A * (0.7 * Math.sin(t * 1.15 + i) + 0.3 * Math.sin(t * 2.9 + i * 2.1));
+        if (!vis[i]) return;
         const tr = s.querySelector('[data-tree]'), rf = s.querySelector('[data-refl]');
         if (tr) tr.style.transform = `rotate(${a}deg)`;
         if (rf) rf.style.transform = `rotate(${-a}deg)`;

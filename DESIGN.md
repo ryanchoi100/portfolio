@@ -369,6 +369,15 @@ The Playground pop-up, its nav chip and its footer link were removed at the owne
 - **Scene objects** are the primary navigation: house, tree, boat (the snowman in winter) and garden.
 - **Section chips:** a row of frost chips top-left (label type, 32px tall). They are invisible until a keyboard user tabs into them, and stay visible under the scrim while their pop-up is open.
 
+## Performance (smooth on slower computers)
+The look and motion are unchanged; the work behind them was trimmed (December 2026, measured with the CPU slowed 4×):
+- **Only the seasons on screen are drawn.** The wipe shows at most two seasons, so the boat, the reader under the tree and the tree's sway are drawn for those alone; the others keep their state ticking so they are current the moment they slide in. The chimney smoke keeps rising off screen but is only drawn while winter shows.
+- **Smoke from one soft dot.** Each puff is stamped from one pre-made soft dot (the puff's own radial gradient), scaled and faded, instead of building a new gradient for about 400 puffs every frame. Same plume.
+- **The reader is painted once per pose.** His slow nod and page turns are rounded to about a tenth of a pixel, and the painted figure is reused until the pose changes (about twice a second instead of every frame), then faded as a whole.
+- **The scene rests behind open pages.** Once a page has finished opening (360ms), the scene stops redrawing, so the browser isn't re-blurring the whole screen under the frosted panel every frame. Its clock stops too, so on close it carries on from exactly where it was.
+- **No hidden blur behind case studies.** A case study's 94% background hides the panel's own blur, so that blur is off there (the pop-up's dimming blur stays).
+Results: scene idle 11 → 35 fps, winter 12 → 26, hovering the tree 3 → 26, About Me open 12 → 60, case-study scrolling 8 → 19 (headless software rendering; real machines with a graphics chip run faster). Pixel checks: spring to autumn identical, the reader within 2/255, the smoke smoother, case studies within 9/255.
+
 ## Do's and Don'ts
 
 ### Do:
