@@ -26,7 +26,7 @@ The objects in the scene are the navigation:
 index.html            the site
 CNAME                 the custom domain (keep it, or rjchoi.com stops working)
 LICENSE               all rights reserved: no copying or reuse without permission
-seasons/              the scene artwork, four layers per season
+seasons/              the scene artwork, four layers per season, plus the pre-painted boat and garden
 assets/
   <project>/          a case study: content.js, its images, and notes
   _template/          the starting point for a new case study
@@ -37,6 +37,7 @@ assets/
   count.js            GoatCounter's visitor-count script (ISC license), stats at rjchoi.goatcounter.com
 resume/               the resume PDF and its preview image
 tools/cs_images.py    exports case-study images at the right sizes
+tools/bake-scene.*    regenerates the pre-painted boat and garden (only if a season painting changes)
 docs/                 how case studies are structured
 DESIGN.md             the design system: colors, type, spacing, motion
 PRODUCT.md            who the site is for and what it needs to do
