@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Univers Next Pro (the sans serif: everything but headings and the tally), from the owner's Adobe Fonts web project -->
+<link rel="preload" as="image" href="seasons/spring-plate.webp" fetchpriority="high">   <!-- the first view starts downloading before the CSS is parsed -->
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ruh4qzl.css">
 <!-- EB Garamond (headings) is self-hosted (OFL, assets/fonts/EBGaramond-OFL.txt): Latin subset, weights 400–800. -->
@@ -881,21 +882,21 @@ button, input, select, textarea { font-family: inherit; }
     <div data-slide="" style="position:absolute;inset:0;will-change:transform;overflow:hidden">
       <div style="position:absolute;left:50%;top:50%;width:max(100vw, 179.09vh);height:max(55.84vw, 100vh);transform:translate(calc(-50% + var(--pan-x, 0px)),-50%);pointer-events:none">
         <!-- Background plate (tree + boat are painted out of it; overlays animate on top) -->
-        <img src="seasons/spring-plate.webp" alt="spring" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+        <img src="seasons/spring-plate.webp" fetchpriority="high" data-first="" alt="spring" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
         <!-- Chimney smoke (winter only) — drawSmoke() -->
                 <!-- Tree + its water reflection, rotated each frame by the shared wind value (pivot = roots) -->
-        <img data-tree="" src="seasons/spring-tree.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
-        <img data-refl="" src="seasons/spring-refl.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
+        <img data-tree="" src="seasons/spring-tree.webp" fetchpriority="high" data-first="" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
+        <img data-refl="" src="seasons/spring-refl.webp" fetchpriority="high" data-first="" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
         <!-- Reader under the tree — fades in on tree hover (drawReader) -->
                 <canvas data-reader="" width="400" height="600" style="position:absolute;left:57.692%;top:56.581%;width:6.868%;height:18.450%;pointer-events:none"></canvas>
               <!-- Lit windows — fades in on house hover (opacity set in updateHover) -->
-        <img data-glow="1" src="seasons/spring-lights.webp" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
+        <img data-glow="1" src="seasons/spring-lights.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
         <!-- Falling leaves / snow from the canopy while tree is hovered (stepFalls) -->
         <canvas data-fall="" width="760" height="1040" style="position:absolute;left:52.885%;top:34.440%;width:26.099%;height:63.961%;pointer-events:none"></canvas>
         <!-- Boat, rope, ripples, fisher (not in winter) — stepBoats -->
                 <canvas data-boat="" width="820" height="420" style="position:absolute;left:22.321%;top:57.811%;width:14.080%;height:12.915%;pointer-events:none"></canvas>
               <!-- Snowman's kneeling figure (winter only) — stepSnow -->
-                <!-- Garden patch (all seasons): painted once per season by paintGarden(); scene box x575-655, y462-512 -->
+                <!-- Garden patch (all seasons): pre-painted seasons/<season>-garden.webp drawn in by loadGarden(); scene box x575-655, y462-512 -->
         <canvas data-garden="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none;transition:filter .25s ease"></canvas>
         <!-- Gardener (all seasons): fades in while the garden is hovered; drawn per frame by stepGardener(). Same box as garden canvas -->
         <canvas data-gardener="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none"></canvas>
@@ -905,21 +906,21 @@ button, input, select, textarea { font-family: inherit; }
     <div data-slide="" style="position:absolute;inset:0;will-change:transform;overflow:hidden">
       <div style="position:absolute;left:50%;top:50%;width:max(100vw, 179.09vh);height:max(55.84vw, 100vh);transform:translate(calc(-50% + var(--pan-x, 0px)),-50%);pointer-events:none">
         <!-- Background plate (tree + boat are painted out of it; overlays animate on top) -->
-        <img src="seasons/summer-plate.webp" alt="summer" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+        <img src="seasons/summer-plate.webp" fetchpriority="low" alt="summer" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
         <!-- Chimney smoke (winter only) — drawSmoke() -->
                 <!-- Tree + its water reflection, rotated each frame by the shared wind value (pivot = roots) -->
-        <img data-tree="" src="seasons/summer-tree.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
-        <img data-refl="" src="seasons/summer-refl.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
+        <img data-tree="" src="seasons/summer-tree.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
+        <img data-refl="" src="seasons/summer-refl.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
         <!-- Reader under the tree — fades in on tree hover (drawReader) -->
                 <canvas data-reader="" width="400" height="600" style="position:absolute;left:57.692%;top:56.581%;width:6.868%;height:18.450%;pointer-events:none"></canvas>
               <!-- Lit windows — fades in on house hover (opacity set in updateHover) -->
-        <img data-glow="1" src="seasons/summer-lights.webp" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
+        <img data-glow="1" src="seasons/summer-lights.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
         <!-- Falling leaves / snow from the canopy while tree is hovered (stepFalls) -->
         <canvas data-fall="" width="760" height="1040" style="position:absolute;left:52.885%;top:34.440%;width:26.099%;height:63.961%;pointer-events:none"></canvas>
         <!-- Boat, rope, ripples, fisher (not in winter) — stepBoats -->
                 <canvas data-boat="" width="820" height="420" style="position:absolute;left:22.321%;top:57.811%;width:14.080%;height:12.915%;pointer-events:none"></canvas>
               <!-- Snowman's kneeling figure (winter only) — stepSnow -->
-                <!-- Garden patch (all seasons): painted once per season by paintGarden(); scene box x575-655, y462-512 -->
+                <!-- Garden patch (all seasons): pre-painted seasons/<season>-garden.webp drawn in by loadGarden(); scene box x575-655, y462-512 -->
         <canvas data-garden="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none;transition:filter .25s ease"></canvas>
         <!-- Gardener (all seasons): fades in while the garden is hovered; drawn per frame by stepGardener(). Same box as garden canvas -->
         <canvas data-gardener="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none"></canvas>
@@ -929,21 +930,21 @@ button, input, select, textarea { font-family: inherit; }
     <div data-slide="" style="position:absolute;inset:0;will-change:transform;overflow:hidden">
       <div style="position:absolute;left:50%;top:50%;width:max(100vw, 179.09vh);height:max(55.84vw, 100vh);transform:translate(calc(-50% + var(--pan-x, 0px)),-50%);pointer-events:none">
         <!-- Background plate (tree + boat are painted out of it; overlays animate on top) -->
-        <img src="seasons/autumn-plate.webp" alt="autumn" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+        <img src="seasons/autumn-plate.webp" fetchpriority="low" alt="autumn" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
         <!-- Chimney smoke (winter only) — drawSmoke() -->
                 <!-- Tree + its water reflection, rotated each frame by the shared wind value (pivot = roots) -->
-        <img data-tree="" src="seasons/autumn-tree.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
-        <img data-refl="" src="seasons/autumn-refl.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
+        <img data-tree="" src="seasons/autumn-tree.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
+        <img data-refl="" src="seasons/autumn-refl.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
         <!-- Reader under the tree — fades in on tree hover (drawReader) -->
                 <canvas data-reader="" width="400" height="600" style="position:absolute;left:57.692%;top:56.581%;width:6.868%;height:18.450%;pointer-events:none"></canvas>
               <!-- Lit windows — fades in on house hover (opacity set in updateHover) -->
-        <img data-glow="1" src="seasons/autumn-lights.webp" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
+        <img data-glow="1" src="seasons/autumn-lights.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
         <!-- Falling leaves / snow from the canopy while tree is hovered (stepFalls) -->
         <canvas data-fall="" width="760" height="1040" style="position:absolute;left:52.885%;top:34.440%;width:26.099%;height:63.961%;pointer-events:none"></canvas>
         <!-- Boat, rope, ripples, fisher (not in winter) — stepBoats -->
                 <canvas data-boat="" width="820" height="420" style="position:absolute;left:22.321%;top:57.811%;width:14.080%;height:12.915%;pointer-events:none"></canvas>
               <!-- Snowman's kneeling figure (winter only) — stepSnow -->
-                <!-- Garden patch (all seasons): painted once per season by paintGarden(); scene box x575-655, y462-512 -->
+                <!-- Garden patch (all seasons): pre-painted seasons/<season>-garden.webp drawn in by loadGarden(); scene box x575-655, y462-512 -->
         <canvas data-garden="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none;transition:filter .25s ease"></canvas>
         <!-- Gardener (all seasons): fades in while the garden is hovered; drawn per frame by stepGardener(). Same box as garden canvas -->
         <canvas data-gardener="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none"></canvas>
@@ -953,22 +954,22 @@ button, input, select, textarea { font-family: inherit; }
     <div data-slide="" style="position:absolute;inset:0;will-change:transform;overflow:hidden">
       <div style="position:absolute;left:50%;top:50%;width:max(100vw, 179.09vh);height:max(55.84vw, 100vh);transform:translate(calc(-50% + var(--pan-x, 0px)),-50%);pointer-events:none">
         <!-- Background plate (tree + boat are painted out of it; overlays animate on top) -->
-        <img src="seasons/winter-plate.webp" alt="winter" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+        <img src="seasons/winter-plate.webp" fetchpriority="low" alt="winter" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;display:block">
         <!-- Chimney smoke (winter only) — drawSmoke() -->
                 <canvas data-smoke="" width="600" height="1386" style="position:absolute;left:48.077%;top:14.760%;width:20.604%;height:85.240%"></canvas>
               <!-- Tree + its water reflection, rotated each frame by the shared wind value (pivot = roots) -->
-        <img data-tree="" src="seasons/winter-tree.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
-        <img data-refl="" src="seasons/winter-refl.webp" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
+        <img data-tree="" src="seasons/winter-tree.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:52.885%;top:34.440%;width:17.170%;height:27.060%;transform-origin:50.4% 98.4%;will-change:transform">
+        <img data-refl="" src="seasons/winter-refl.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:52.885%;top:70.357%;width:17.170%;height:28.044%;transform-origin:50% -10%;will-change:transform">
         <!-- Reader under the tree — fades in on tree hover (drawReader) -->
                 <canvas data-reader="" width="400" height="600" style="position:absolute;left:57.692%;top:56.581%;width:6.868%;height:18.450%;pointer-events:none"></canvas>
               <!-- Lit windows — fades in on house hover (opacity set in updateHover) -->
-        <img data-glow="1" src="seasons/winter-lights.webp" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
+        <img data-glow="1" src="seasons/winter-lights.webp" fetchpriority="low" alt="" draggable="false" style="position:absolute;left:47.940%;top:51.415%;width:9.066%;height:30.996%;opacity:0;transition:opacity .7s ease">
         <!-- Falling leaves / snow from the canopy while tree is hovered (stepFalls) -->
         <canvas data-fall="" width="760" height="1040" style="position:absolute;left:52.885%;top:34.440%;width:26.099%;height:63.961%;pointer-events:none"></canvas>
         <!-- Boat, rope, ripples, fisher (not in winter) — stepBoats -->
                 <!-- Snowman's kneeling figure (winter only) — stepSnow -->
                 <canvas data-snow="" width="480" height="960" style="position:absolute;left:26.099%;top:57.196%;width:5.495%;height:19.680%;pointer-events:none"></canvas>
-              <!-- Garden patch (all seasons): painted once per season by paintGarden(); scene box x575-655, y462-512 -->
+              <!-- Garden patch (all seasons): pre-painted seasons/<season>-garden.webp drawn in by loadGarden(); scene box x575-655, y462-512 -->
         <canvas data-garden="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none;transition:filter .25s ease"></canvas>
         <!-- Gardener (all seasons): fades in while the garden is hovered; drawn per frame by stepGardener(). Same box as garden canvas -->
         <canvas data-gardener="" width="640" height="400" style="position:absolute;left:39.492%;top:56.827%;width:5.495%;height:6.150%;pointer-events:none"></canvas>
@@ -1304,7 +1305,7 @@ class SeasonsScene {
       const name = this.seasons[i].name, snow = name === 'winter', P = this.falls[i];
       const on = this.hlKey === i + ':tree';
       const A = this.props.swayAmount ?? 1, wind = A * (0.7 * Math.sin(t * 1.15 + i) + 0.3 * Math.sin(t * 2.9 + i * 2.1));
-      const src = snow ? null : this.loadTreeSrc(i);
+      const src = snow ? null : (on || this.warm) ? this.loadTreeSrc(i) : (this.treeSrc[i] || null);   // leaf colors are read after load (this.warm) or on first hover
       if (on && (snow || src)) {
         this.fallAcc[i] += dt * (snow ? 24 : 10);
         while (this.fallAcc[i] >= 1) {
@@ -1438,6 +1439,13 @@ class SeasonsScene {
   // Local units = scene units; origin = patch base centre (618,499.5). Ground rises to the right: g(u) = -0.2u.
   // Shared footprint ≈ u -12..12 in every season; content grows upward (up to ~13 units tall).
   // ======================================================================
+  // The site loads the patch pre-painted (seasons/<season>-garden.webp, 640 × 400, made by paintGarden): painting it
+  // live took several seconds on phones, as every dab is a blurred fill. paintGarden stays for tools/bake-scene.js.
+  loadGarden(cv, k) {
+    const img = new Image();
+    img.onload = () => { const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height); };
+    img.src = `seasons/${k}-garden.webp`;
+  }
   paintGarden(cv, k) {
     const x = cv.getContext('2d'); let sd = k.length * 977 + 31;
     const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
@@ -1718,7 +1726,12 @@ class SeasonsScene {
       raf = requestAnimationFrame(draw);
     };
     const start = () => { if (started || done) return; started = true; clearTimeout(timer); raf = requestAnimationFrame(() => { raf = requestAnimationFrame(draw); }); };
-    if (document.readyState === 'complete') start(); else { addEventListener('load', start, { once: true }); timer = setTimeout(start, 1200); }
+    // start as soon as spring (the first view: plate, tree, reflection) has loaded, without waiting for the other
+    // seasons, which load at low priority behind it; the page's load event or 1.2s start it at the latest
+    const first = [...document.querySelectorAll('img[data-first]')];
+    const firstReady = () => first.every(im => im.complete);
+    if (document.readyState === 'complete' || firstReady()) start();
+    else { addEventListener('load', start, { once: true }); first.forEach(im => im.addEventListener('load', () => firstReady() && start())); timer = setTimeout(start, 1200); }
   }
   // SOFTWARE BUBBLES — the logos burst from the bottom centre of the panel in a ring, float up into the band at the top
   // of About Me ([data-ab-field]) and keep drifting there. Balls are pushed away by the cursor (or a finger), bump off
@@ -2489,7 +2502,24 @@ class SeasonsScene {
   // ======================================================================
   boatSrc = []; boatRip = [[], [], [], []]; boatPrev = [0, 0, 0, 0];
   BO = { x: 325, y: 505, w: 205, h: 70, px: 427, py: 540.5 };
+  // The cut-out is pre-baked: seasons/<season>-boat.webp holds, top to bottom, the boat, its reflection and the rope
+  // (387 × 132 each, the plate's resolution) and the inpainted background (205 × 70). Splitting it is instant, so
+  // phones no longer spend seconds rebuilding it while the page loads. hi/lo are the ripple colors bakeBoat measured.
+  BOAT_COL = [{ hi: [243, 240, 225], lo: [149, 155, 146] }, { hi: [238, 208, 170], lo: [134, 123, 104] }, { hi: [242, 207, 155], lo: [151, 111, 60] }];
   loadBoat(i) {
+    if (this.boatSrc[i] !== undefined) return this.boatSrc[i];
+    this.boatSrc[i] = null;
+    const img = new Image();
+    img.onload = () => {
+      const cut = (y, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, y, w, h, 0, 0, w, h); return c; };
+      this.boatSrc[i] = { boat: cut(0, 387, 132), refl: cut(132, 387, 132), rope: cut(264, 387, 132), bg: cut(396, 205, 70), RR: 2752 / 1456, ...this.BOAT_COL[i] };
+    };
+    img.src = `seasons/${this.seasons[i].name}-boat.webp`;
+    return null;
+  }
+  // bakeBoat: the original cut-out (boat, reflection, rope, inpainted background) worked out from the plate. Not run on
+  // the site; tools/bake-scene.js runs it to regenerate seasons/<season>-boat.webp if a plate ever changes.
+  bakeBoat(i) {
     if (this.boatSrc[i] !== undefined) return this.boatSrc[i];
     this.boatSrc[i] = null;
     const img = new Image();
@@ -3006,6 +3036,7 @@ class SeasonsScene {
     el.addEventListener('pointerleave', this.onLeave);
     el.addEventListener('wheel', this.onWheel, { passive: false });
     this.siteIntro();
+    setTimeout(() => { this.warm = true; }, 4000);   // after the intro: prepare the falling-leaf colors in the background
     this.tallyLoad();
     el.addEventListener('pointerdown', this.onDown); el.addEventListener('pointermove', this.onMove);
     el.addEventListener('pointerup', this.onUp); el.addEventListener('pointercancel', this.onUp);
@@ -3036,7 +3067,7 @@ class SeasonsScene {
       this.stepBoats(el, fdt, t);
       this.stepSnow(el, fdt, t);
       this.stepGardener(el, fdt, t);
-      if (!this.gardenDone) { this.gardenDone = true; el.querySelectorAll('[data-slide]').forEach((sl, i) => { const c = sl.querySelector('[data-garden]'); if (c) this.paintGarden(c, this.seasons[i].name); else this.gardenDone = false; }); }
+      if (!this.gardenDone) { this.gardenDone = true; el.querySelectorAll('[data-slide]').forEach((sl, i) => { const c = sl.querySelector('[data-garden]'); if (c) this.loadGarden(c, this.seasons[i].name); else this.gardenDone = false; }); }
       // reader fade (0.7s in / 1.2s out, smoothstep) — tinted with the boat's sampled sky colour
       const ra = this.readA = this.readA || [0, 0, 0, 0];
       el.querySelectorAll('[data-slide]').forEach((s, i) => { const cv = s.querySelector('[data-reader]'); if (!cv) return;
