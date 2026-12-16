@@ -24,6 +24,7 @@ The objects in the scene are the navigation:
 ```
 index.html            the site
 CNAME                 the custom domain (keep it, or rjchoi.com stops working)
+LICENSE               all rights reserved: no copying or reuse without permission
 seasons/              the scene artwork, four layers per season
 assets/
   <project>/          a case study: content.js, its images, and notes
@@ -60,5 +61,5 @@ nothing in it ships with the site.
 
 ## Credits
 
-The writing, artwork, case-study work and resume are © Ryan Choi. All rights reserved.
-EB Garamond is used under the SIL Open Font License.
+© 2026 Ryan Choi. All rights reserved. The code, design, artwork, case studies and resume may not be copied or reused
+without permission; see [LICENSE](LICENSE). EB Garamond is used under the SIL Open Font License.
