@@ -309,7 +309,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* each question is a soft white card with a green number, the second one set in from the left so the pair steps down */
 .ab-asks li { counter-increment: ask; position: relative; max-width: 30ch; padding: 22px 26px 24px; border-radius: 20px; background: rgba(255, 255, 255, 0.55); box-shadow: 0 1px 2px rgba(20, 28, 38, 0.05), 0 10px 30px -12px rgba(20, 28, 38, 0.18); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--lake-ink); text-wrap: pretty; }
 .ab-asks li:nth-child(2) { margin-left: clamp(24px, 4vw, 64px); }
-.ab-asks li::before { content: counter(ask, decimal-leading-zero); display: block; margin-bottom: 10px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: #1a9670; }
+.ab-asks li::before { content: counter(ask, decimal-leading-zero); display: block; margin-bottom: 10px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; letter-spacing: 0.08em; color: #1a9670; }
 .ab-asks li.ab-a:has(> .ab-br) { opacity: 0; transform: translateY(20px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
 .is-in .ab-asks li.ab-a:has(> .ab-br), .ab-asks li.ab-a.is-in:has(> .ab-br) { opacity: 1; transform: none; }
 @media (max-width: 720px) { .ab-asks li:nth-child(2) { margin-left: 24px; } .ab-asks li { padding: 18px 20px 20px; } }
@@ -405,7 +405,7 @@ html.has-cc, html.has-cc * { cursor: none !important; }
   position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px;
   font-size: 13px; line-height: 1.2; text-transform: none; letter-spacing: 0; border-radius: var(--radius-glass);
 }
-.xp-card__chip [data-xp-title] { font-weight: 500; color: var(--lake-ink); transform-origin: 0 0; }
+.xp-card__chip [data-xp-title] { font-weight: 500; -webkit-text-stroke: 0.3px currentColor; color: var(--lake-ink); transform-origin: 0 0; }
 .xp-card__chip small { font-size: 13px; color: var(--lake-ink-muted); font-variant-numeric: tabular-nums; }
 .xp-card__desc {   /* desktop: one line that appears in the gap below its image, so the gaps stay equal */
   position: absolute; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 0 4px;
@@ -510,7 +510,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .cs-nav button:not(.cs-back) { position: relative; }
 .cs-nav button:not(.cs-back)::before { content: ""; position: absolute; left: -13px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0.2); transition: opacity 200ms ease, transform 320ms var(--ease-out); }   /* outside the text's edge, so every label lines up with Back */
-.cs-nav button[aria-current="true"] { color: var(--cs-ink); font-weight: 500; }
+.cs-nav button[aria-current="true"] { color: var(--cs-ink); font-weight: 500; -webkit-text-stroke: 0.3px currentColor; }
 .cs-nav button[aria-current="true"]::before { opacity: 1; transform: none; background: var(--cs-red); }
 .cs[data-phase="after"] .cs-nav button[aria-current="true"]::before { background: var(--cs-accent); }
 .cs-nav button:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 0; }
@@ -518,7 +518,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-main :is(h2, h3, h4, p) { margin: 0; }
 .cs :is(p, li, figcaption, dd, span) { text-wrap: pretty; }
 .cs :is(h2, h3, h4) { text-wrap: balance; }
-.cs-label { font-size: 15px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-accent-text); }   /* --cs-accent-text: the accent darkened just enough for 4.5:1 text (theme.accentText) */
+.cs-label { font-size: 15px; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-accent-text); }   /* --cs-accent-text: the accent darkened just enough for 4.5:1 text (theme.accentText) */
 .cs-facts .cs-label { font-size: 11px; letter-spacing: 0.12em; }   /* the fact-sheet keys stay small, in the same orange */
 .cs-head { font-size: clamp(26px, 3vw, 40px); font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
 .cs-body { font-size: 17px; line-height: 1.6; color: var(--cs-muted); max-width: 52ch; text-wrap: pretty; }
@@ -572,7 +572,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-compare__before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .cs-compare__bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 28, 38, 0.2); pointer-events: none; }
 .cs-compare__knob { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--cs-dark); box-shadow: 0 4px 14px rgba(20, 28, 38, 0.25); font-size: 15px; }
-.cs-compare__tag { position: absolute; top: 12px; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; background: rgba(255, 255, 255, 0.92); color: var(--cs-dark); pointer-events: none; }
+.cs-compare__tag { position: absolute; top: 12px; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; background: rgba(255, 255, 255, 0.92); color: var(--cs-dark); pointer-events: none; }
 .cs-compare__tag--b { left: 12px; } .cs-compare__tag--a { right: 12px; }
 .cs-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .cs-compare:has(input:focus-visible) { outline: 2px solid var(--cs-dark); outline-offset: 3px; }
@@ -615,7 +615,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-pillar__img img { display: block; width: 100%; height: auto; }
 .cs-pillars--strip .cs-pillar:not(:nth-child(2)) .cs-pillar__img img { height: 100%; object-fit: cover; }
 .cs-pillar__text { padding: 2px 4px 2px; }
-.cs-pillar strong { display: block; font-size: 18px; font-weight: 500; color: var(--cs-dark); }
+.cs-pillar strong { display: block; font-size: 18px; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; color: var(--cs-dark); }
 .cs-pillar span { display: block; margin-top: 4px; font-size: 14px; color: var(--cs-muted); }
 .cs-main .cs-outcome > .cs-body { margin-top: 32px; }
 .cs-outcome .cs-intro { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
@@ -641,7 +641,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-flow { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 40px; counter-reset: f; }
 .cs-flow li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: var(--radius-glass); border: 1px solid var(--cs-line); background: #fff; }
 .cs-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--cs-accent); }
-.cs-flow strong { font-size: 17px; font-weight: 500; color: var(--cs-ink); }
+.cs-flow strong { font-size: 17px; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; color: var(--cs-ink); }
 .cs-flow span { font-size: 14px; line-height: 1.5; color: var(--cs-muted); }
 /* three numbered cards */
 .cs-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
@@ -666,7 +666,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-vs { display: flex; flex-direction: column; gap: 14px; }
 .cs-vs__row { display: grid; grid-template-columns: calc((100% - 18px) * var(--split)) minmax(0, 1fr); gap: 18px; align-items: end; }
 .cs-vs__fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.cs-vs__tag { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-vs__tag { font-size: 12px; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-muted); }
 .cs-vs__img { overflow: hidden; border-radius: var(--radius-glass); background: #f2f2f2; box-shadow: 0 14px 34px rgba(20, 28, 38, 0.12); }
 .cs-vs__img img { display: block; width: 100%; height: auto; }
 .cs-vs__note { font-size: 15px; line-height: 1.6; color: var(--cs-muted); max-width: 72ch; }
@@ -676,7 +676,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-tabs__list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .cs-tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--cs-line); border-radius: 999px; background: transparent; color: var(--cs-muted); font: inherit; font-size: 15px; font-weight: 500; line-height: 1.3; cursor: pointer; white-space: nowrap; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
 .cs-tab:hover { color: var(--cs-ink); border-color: color-mix(in srgb, var(--cs-accent) 45%, transparent); }
-.cs-tab[aria-selected="true"] { background: color-mix(in srgb, var(--cs-accent) 10%, #fff); border-color: var(--cs-accent); color: var(--cs-accent-text); font-weight: 500; }
+.cs-tab[aria-selected="true"] { background: color-mix(in srgb, var(--cs-accent) 10%, #fff); border-color: var(--cs-accent); color: var(--cs-accent-text); font-weight: 500; -webkit-text-stroke: 0.3px currentColor; }
 .cs-tab:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 2px; }
 .cs-tab__n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 11px; font-weight: 700; }
 .cs-tabs__panel:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 6px; border-radius: 6px; }
@@ -691,7 +691,7 @@ button, input, select, textarea { font-family: inherit; }
 .cs-more { margin-top: 8px; }
 .cs-more summary { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--cs-line); border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--cs-ink); cursor: pointer; list-style: none; transition: border-color 200ms ease; }
 .cs-more summary::-webkit-details-marker { display: none; }
-.cs-more summary::after { content: "+"; font-weight: 500; color: var(--cs-accent-text); }
+.cs-more summary::after { content: "+"; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; color: var(--cs-accent-text); }
 .cs-more[open] summary::after { content: "−"; }
 .cs-more summary:hover { border-color: color-mix(in srgb, var(--cs-accent) 45%, transparent); }
 .cs-more summary:focus-visible { outline: 2px solid var(--cs-accent-text); outline-offset: 2px; }
@@ -860,7 +860,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .ab-asks li { font-family: var(--font-sans); font-weight: 500; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.35; letter-spacing: -0.015em; }   /* sans serif at the owner's request */
 .xp-title, .xp-card__chip [data-xp-title], .xp-card__chip small, .xp-card__desc, .xp-filter, .proj-back, [data-tip-inner] { font-family: var(--font-sans) !important; }
-.xp-card__chip [data-xp-title] { font-weight: 500; }
+.xp-card__chip [data-xp-title] { font-weight: 500; -webkit-text-stroke: 0.3px currentColor; }
 .cs-hero .proj-title { font-size: clamp(28px, 4vw, 54px); }   /* one line; sized so the longest title clears the × */
 </style>
 </head>
@@ -977,7 +977,7 @@ button, input, select, textarea { font-family: inherit; }
   
   <!-- Hover label: follows cursor (moveTip), text/visibility set in updateHover. Glass from the shared .glass tokens. -->
   <div data-tip="" style="position:absolute;left:0;top:0;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .25s ease;will-change:transform,opacity;z-index:10">
-    <div data-tip-inner="" class="glass" style="border-radius:999px;display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(255,255,255,0.92);color:var(--lake-ink);box-shadow:0 2px 10px rgba(20,28,38,0.16);font-family:var(--font-sans);font-size:12px;line-height:1;font-weight: 500;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap;transform:scale(0.94);transform-origin:50% 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">
+    <div data-tip-inner="" class="glass" style="border-radius:999px;display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(255,255,255,0.92);color:var(--lake-ink);box-shadow:0 2px 10px rgba(20,28,38,0.16);font-family:var(--font-sans);font-size:12px;line-height:1;font-weight:500;-webkit-text-stroke:0.3px currentColor;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap;transform:scale(0.94);transform-origin:50% 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)">
       <span data-tip-label="">Resume</span>
       <span style="display:block;line-height:1;letter-spacing:0;transform:translateY(-0.5px)">→</span>
     </div>
