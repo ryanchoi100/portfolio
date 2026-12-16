@@ -205,13 +205,19 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 /* header: the page title, then the filter pills (All / Web / Mobile / Branding); it scrolls away with the cards */
 .xp-head { display: flex; flex-direction: column; gap: 18px; padding-bottom: 22px; margin-bottom: var(--panel-pad); border-bottom: 1px solid var(--hairline); }
 .xp-title { margin: 0; font-size: clamp(28px, 3.2vw, 44px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; color: var(--lake-ink); }
-.xp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-filters { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
+/* one white pill sits behind the chosen filter and slides to the next one (JS sets its box; no fade) */
+.xp-filters__pill { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.72); box-shadow: var(--shadow-resting); pointer-events: none; opacity: 0;
+  transition: transform 420ms var(--ease-out), width 420ms var(--ease-out), height 420ms var(--ease-out); }
+.xp-filters__pill.is-set { opacity: 1; }
+.xp-filters__pill.no-anim { transition: none; }
+@media (prefers-reduced-motion: reduce) { .xp-filters__pill { transition: none; } }
 .xp-filter {
-  min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent;
+  position: relative; z-index: 1; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent;
   font: inherit; font-size: 15px; font-weight: 500; color: var(--lake-ink-muted); cursor: pointer;
   transition: background-color var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover), box-shadow var(--dur-hover) var(--ease-hover), transform var(--dur-press) var(--ease-out);
 }
-.xp-filter[aria-pressed="true"] { background: rgba(255, 255, 255, 0.72); color: var(--lake-ink); box-shadow: var(--shadow-resting); }
+.xp-filter[aria-pressed="true"] { color: var(--lake-ink); }
 .xp-filter:active { transform: scale(0.97); }
 .xp-filter:focus-visible { outline: 2px solid var(--lake-ink); outline-offset: 2px; }
 .xp-cards > li[hidden] { display: none; }
@@ -362,7 +368,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .cc__dot { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; transform: translate(-50%, -50%) scale(var(--cc-press, 1));
   background: rgba(255, 255, 255, 0.55); border: 1.5px solid rgba(47, 53, 60, 0.22); box-shadow: 0 1px 6px rgba(47, 53, 60, 0.12);
   transition: width 260ms cubic-bezier(0.2, 0.8, 0.2, 1), height 260ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms ease, border-color 200ms ease, transform 140ms ease; }
-.cc.is-link .cc__dot { width: 52px; height: 52px; background: rgba(255, 255, 255, 0.22); border-color: rgba(47, 53, 60, 0.4); }
+.cc.is-link .cc__dot { width: 38px; height: 38px; background: rgba(255, 255, 255, 0.22); border-color: rgba(47, 53, 60, 0.4); }
 .cc.is-down { --cc-press: 0.85; }
 html.has-cc, html.has-cc * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) { .cc__dot { transition: none; } }
@@ -1124,6 +1130,7 @@ button, input, select, textarea { font-family: inherit; }
           <header class="xp-head">
             <h2 id="popup-title" class="xp-title">projects</h2>
             <div class="xp-filters" role="group" aria-label="Filter projects" data-xp-filters>
+              <span class="xp-filters__pill" aria-hidden="true" data-xp-pill></span>
               <button class="xp-filter" type="button" data-filter="all" aria-pressed="true">All</button>
               <button class="xp-filter" type="button" data-filter="web" aria-pressed="false">Web</button>
               <button class="xp-filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
@@ -1965,10 +1972,17 @@ class SeasonsScene {
     this.xpLayout(xp);
     xp.querySelector('.xp-card')?.focus({ preventScroll: true });   // focus starts on the first project
     // filter pills: show only the cards whose data-tags include the chosen one ("all" shows every card)
-    const fl = xp.querySelector('[data-xp-filters]');
+    const fl = xp.querySelector('[data-xp-filters]'), pill = fl?.querySelector('[data-xp-pill]');
+    // the white pill slides from the old filter to the new one; it jumps without sliding on open and on resize
+    const pillTo = (b, slide) => { if (!pill || !b) return; pill.classList.toggle('no-anim', !slide);
+      pill.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`; pill.style.width = b.offsetWidth + 'px'; pill.style.height = b.offsetHeight + 'px';
+      pill.classList.add('is-set'); if (!slide) void pill.offsetWidth; };
+    const pressed = () => fl.querySelector('[data-filter][aria-pressed="true"]');
+    if (fl) { pillTo(pressed(), false); new ResizeObserver(() => pillTo(pressed(), false)).observe(fl); }
     fl?.addEventListener('click', e => {
       const b = e.target.closest('[data-filter]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
       fl.querySelectorAll('[data-filter]').forEach(n => n.setAttribute('aria-pressed', String(n === b)));
+      pillTo(b, true);
       const f = b.dataset.filter;
       xp.querySelectorAll('.xp-cards > li').forEach(li => {
         const on = f === 'all' || (li.dataset.tags || '').split(' ').includes(f);
