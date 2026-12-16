@@ -356,6 +356,16 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
   .site-foot__nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 36px; justify-items: start; }
   .site-foot__nav button { text-align: left; }
 }
+/* --- Circle cursor (mouse and trackpad only): a soft light dot that grows into a ring over anything clickable --- */
+.cc { position: fixed; left: 0; top: 0; z-index: 1000; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 160ms ease; }
+.cc.is-on { opacity: 1; }
+.cc__dot { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; transform: translate(-50%, -50%) scale(var(--cc-press, 1));
+  background: rgba(255, 255, 255, 0.55); border: 1.5px solid rgba(47, 53, 60, 0.22); box-shadow: 0 1px 6px rgba(47, 53, 60, 0.12);
+  transition: width 260ms cubic-bezier(0.2, 0.8, 0.2, 1), height 260ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms ease, border-color 200ms ease, transform 140ms ease; }
+.cc.is-link .cc__dot { width: 52px; height: 52px; background: rgba(255, 255, 255, 0.22); border-color: rgba(47, 53, 60, 0.4); }
+.cc.is-down { --cc-press: 0.85; }
+html.has-cc, html.has-cc * { cursor: none !important; }
+@media (prefers-reduced-motion: reduce) { .cc__dot { transition: none; } }
 .site-intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: pointer; isolation: isolate; }
 /* frosted glass over the scene (not white): the painting shows through, blurred and softened */
 .site-intro__frost { position: absolute; inset: 0; background: rgba(244, 241, 238, 0.58); -webkit-backdrop-filter: blur(24px) saturate(1.1); backdrop-filter: blur(24px) saturate(1.1); }
@@ -3006,6 +3016,31 @@ const scene = new SeasonsScene();
 scene.props = { snap: true, scrollSpeed: 3, swayAmount: 1.5 };
 scene.rootRef.current = document.getElementById('root');
 scene.componentDidMount();
+// CIRCLE CURSOR — mouse and trackpad only (touch keeps the system's behavior). A soft light dot follows the pointer
+// exactly; over anything clickable (links, buttons, project cards, the resume paper, the About balls, and the scene's
+// house, tree, boat and snowman) it grows into a larger, clearer ring; it dips slightly while pressed. Listens on the
+// window in the capture phase, since the pop-up stops pointer events from reaching the page.
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const cc = document.createElement('div'); cc.className = 'cc'; cc.setAttribute('aria-hidden', 'true');
+  cc.innerHTML = '<div class="cc__dot"></div>'; document.body.appendChild(cc);
+  document.documentElement.classList.add('has-cc');
+  const root = document.getElementById('root');
+  const CLICK = 'a[href], button, summary, label, select, input, [role="button"], .paper, .ab-ball, .xp-card';
+  let x = -100, y = -100, target = null, raf = 0;
+  const clickable = t => !!t && t.nodeType === 1 && (!!t.closest(CLICK) || (t.closest('#root') === root && root.style.cursor === 'pointer'
+    && !t.closest('[data-popup], [data-site-intro]')));
+  const paint = () => { raf = 0; cc.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    cc.classList.toggle('is-link', clickable(target)); };
+  const tick = () => { paint(); if (cc.classList.contains('is-on')) raf = requestAnimationFrame(tick); };   // re-checks each frame (the scene's hover changes under a still pointer)
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; x = e.clientX; y = e.clientY; target = e.target;
+    if (!cc.classList.contains('is-on')) { cc.classList.add('is-on'); if (!raf) raf = requestAnimationFrame(tick); } }, { capture: true, passive: true });
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') cc.classList.add('is-down'); }, { capture: true, passive: true });
+  addEventListener('pointerup', () => cc.classList.remove('is-down'), { capture: true, passive: true });
+  const off = () => { cc.classList.remove('is-on', 'is-down'); cancelAnimationFrame(raf); raf = 0; };
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget) off(); });
+  addEventListener('blur', off);
+})();
 </script>
 </body>
 </html>

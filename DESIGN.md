@@ -238,6 +238,9 @@ One gently curved corner (`rounded.glass`, 9px) on every glass surface: label, p
 ### Hover Label
 *The scene's whisper.* A small pill (fully rounded, 999px) that follows the cursor 22px below it (flipping above near the bottom edge). It names the object under the pointer in uppercase label type (Inter 600, 12px, 0.07em) with a → arrow. For legibility over busy artwork like the blossoming tree it uses a near-solid white fill (92%) and lake-ink text with a soft shadow, instead of the standard frost. It fades in over 0.25s while scaling from 0.94 to 1.
 
+### Circle Cursor
+*A soft dot that becomes a ring.* On a mouse or trackpad, the system pointer is replaced by a 30px circle (55% white, a 1.5px lake-ink ring at 22%, a faint shadow) that follows the pointer exactly. Over anything clickable (links, buttons, project cards, the resume paper, the About balls, and the scene's house, tree, boat and snowman) it grows to 52px and turns into a clearer, see-through ring (22% white, 40% ring), over 260ms with a soft ease-out; it dips to 85% while pressed. It hides when the pointer leaves the window. Phones and tablets keep their normal touch behavior, and with reduced motion the size change is instant. Inspired by a reference the owner shared.
+
 ### Pop-up Shell (signature)
 *One pane of glass for every page.* Dusk Scrim over the scene, a centred frost panel whose body scrolls inside it, and a 44px frost close button (×) pinned 12px from the panel's top-right. Pages differ only in their content, which is a header (headline plus an intro line) and a body.
 - **Open:** panel scales 0.96 → 1 and fades in with the scrim over 300ms on an expo ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`). The panel grows from the scene object that was clicked.
