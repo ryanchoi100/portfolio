@@ -293,7 +293,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-a { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
 .is-in .ab-a, .ab-a.is-in { opacity: 1; transform: none; }
 .ab-a:has(> .ab-br) { opacity: 1; transform: none; transition: none; }
-.ab-br { --br-bar: #21b685; background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
+.ab-br { --br-bar: #21b685; background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; }
 .is-in .ab-br { animation: cs-br 1300ms calc(var(--i, 0) * 110ms) both; }
 /* rows alternate sides so the page balances: photo | text, text | photo, text | quote */
 .ab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4.5vw, 64px); align-items: center; }
@@ -731,14 +731,14 @@ button, input, select, textarea { font-family: inherit; }
 /* block reveal (section heads): the head itself doesn't fade or rise; its words are hidden until a bar in the text color has
    swept across each line, then show as the bar retracts to the right. 1s in all, delayed like the head's own atom. */
 .cs .cs-head.cs-a:has(> .cs-br) { opacity: 1; transform: none; transition: none; }
-.cs-br { --br-bar: color-mix(in srgb, var(--cs-accent) 72%, #fff); background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; }
+.cs-br { --br-bar: color-mix(in srgb, var(--cs-accent) 72%, #fff); background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; }
 .is-in .cs-br { animation: cs-br 1300ms calc(var(--i, 0) * 120ms) both; }
-@keyframes cs-br {   /* bar sweeps in (0-40%), the words fade in on the full bar (40-58%), the bar retracts to the right (58-100%) */
-  0% { background-size: 0% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  40% { background-size: 100% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; }
-  40.01% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: transparent; animation-timing-function: ease-out; }
-  58% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  100% { background-size: 0% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; }
+@keyframes cs-br {   /* bar sweeps in (0-40%), the words fade in on the full bar (40-58%), the bar retracts to the right (58-100%); the semibold outline fades with the fill */
+  0% { background-size: 0% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40% { background-size: 100% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; }
+  40.01% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; animation-timing-function: ease-out; }
+  58% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; -webkit-text-stroke-color: currentColor; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { background-size: 0% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; -webkit-text-stroke-color: currentColor; }
 }
 /* scroll reveal */
 [data-cs-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); }
