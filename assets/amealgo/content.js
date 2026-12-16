@@ -8,7 +8,7 @@
 window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.amealgo = {
   assets: 'assets/amealgo/',
-  theme: { accent: '#307A59' },   // Amealgo's green from its design style; type is Inter, shared by every case study
+  theme: { accent: '#307A59' },   // Amealgo's green from its design style; type is Univers Next Pro, shared by every case study
   hires: ['cover', 'screens-profile', 'screens-communities', 'screens-chat', 'screens-recipes', 'screens-create', 'design-style', 'after-chat', 'after-recipes'],
 
   hero: {

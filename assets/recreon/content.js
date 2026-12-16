@@ -8,7 +8,7 @@ window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.recreon = {
   assets: 'assets/recreon/',
   // Recreon's green is 3.7:1 on white, so labels, fact keys and numbers use a darker green (5.4:1)
-  theme: { accent: '#009964', accentText: '#007A50' },   // type is Inter, shared by every case study
+  theme: { accent: '#009964', accentText: '#007A50' },   // type is Univers Next Pro, shared by every case study
   hires: ['cover-phone', 'sketches', 'design-style', 'logo'],
 
   hero: {

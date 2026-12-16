@@ -30,7 +30,7 @@ keeps the simple project page.
    - Ask before assuming anything that isn't in them: role, dates, team, client, results.
    - Unknowns become labelled placeholders, `[TBD: …]`.
 4. **Export the images** with `tools/cs_images.py` (section 7), then paste each name and size into `content.js`.
-5. **Set the theme.** Set `theme.accent` to the project's brand color. If that color is under 4.5:1 on white (BCAN's orange is 3.2:1), also set `theme.accentText` to a darker shade for labels, fact keys and numbers (BCAN: `#AD4C1B`, 5.5:1 on white, still 4.5:1 or more on the grey opening); rules, bars and images keep the brand color. Don't set a font: every case study uses Inter.
+5. **Set the theme.** Set `theme.accent` to the project's brand color. If that color is under 4.5:1 on white (BCAN's orange is 3.2:1), also set `theme.accentText` to a darker shade for labels, fact keys and numbers (BCAN: `#AD4C1B`, 5.5:1 on white, still 4.5:1 or more on the grey opening); rules, bars and images keep the brand color. Don't set a font: every case study uses Univers Next Pro.
 6. **Point the template at the engine.** In `index.html`, replace the project's `<template data-project="<id>">` body with the mount (copy it from BCAN's):
    ```html
    <template data-project="<id>">
@@ -136,7 +136,7 @@ this order, and every one except the hero is optional.
 
 ### Type
 
-- **Typeface:** Inter (`--cs-type`) for every case study, from top to bottom, whatever the project's own type is. Only the accent color changes per project.
+- **Typeface:** Univers Next Pro (`--cs-type`) for every case study, from top to bottom, whatever the project's own type is. Only the accent color changes per project.
 - **Weights:** the title, section heads and card heads are weight 600 in every case study, shift or not.
 
 | Role | Class | Size / weight / tracking |

@@ -21,7 +21,10 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Univers Next Pro (the sans serif: everything but headings and the tally), from the owner's Adobe Fonts web project -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ruh4qzl.css">
 <!-- EB Garamond (headings) is self-hosted (OFL, assets/fonts/EBGaramond-OFL.txt): Latin subset, weights 400–800. -->
 <link rel="preload" href="assets/fonts/EBGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face { font-family: 'EB Garamond'; src: url("assets/fonts/EBGaramond-var.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }</style>
@@ -53,8 +56,8 @@
   --paper-back: #f7f4ef;                      /* back of the folded sheet */
   --paper-back-shade: #ebe6de;
   /* type */
-  /* Two families: EB Garamond (the only serif) for headings; Inter for everything else, small text included. */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Two families: EB Garamond (the only serif) for headings; Univers Next Pro for everything else, small text included. */
+  --font-sans: 'univers-next-pro', 'Helvetica Neue', Arial, sans-serif;   /* Adobe Fonts kit ruh4qzl: 400, 500, 700 */
   --font-serif: 'EB Garamond', Garamond, 'Times New Roman', serif;            /* headings */
   /* shape */
   --radius-glass: 9px;
@@ -349,7 +352,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
   .ab-photo--cut { width: 78%; }
 }
 /* SITE FOOTER (siteFooter) — the end of About Me and the Projects list: identity and Boston time on the left, the four
-   pages in the middle, contact on the right; copyright and last-updated date centered below. Inter throughout. */
+   pages in the middle, contact on the right; copyright and last-updated date centered below. Univers Next Pro throughout. */
 .site-foot { margin-top: clamp(56px, 9vh, 96px); padding: 36px 0 8px; border-top: 1px solid var(--hairline); color: var(--lake-ink-muted); }
 .site-foot p { margin: 0; }
 .site-foot__top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
@@ -488,7 +491,7 @@ button, input, select, textarea { font-family: inherit; }
   --cs-ink: var(--lake-ink); --cs-muted: var(--read-grey); --cs-line: var(--hairline); --cs-bg: rgba(246, 244, 243, 0.94);
   --cs-red: #d7263d; --cs-pink: rgba(255, 196, 204, 0.75);
   --cs-accent: #e16f39; --cs-accent-text: var(--cs-accent); --cs-blue: #0070e9; --cs-dark: #212529; --cs-grey: #8b959e;   /* --cs-accent is overridden per case study (theme in its content.js) */
-  --cs-type: var(--font-sans);   /* one typeface for every case study (BCAN's Inter, loaded from Google Fonts) */
+  --cs-type: var(--font-sans);   /* one typeface for every case study (Univers Next Pro, from the Adobe Fonts kit) */
   position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
   --cs-pad: clamp(24px, 3.5vw, 48px);   /* one gutter: the panel's left and top edges to the side menu, at rest and while scrolling */
   min-height: 100%; box-sizing: border-box; padding: var(--cs-pad) var(--cs-pad) 80px; border-radius: 0; overflow-x: clip;   /* the phone tab strip bleeds to the panel edge; never past it */
@@ -574,8 +577,8 @@ button, input, select, textarea { font-family: inherit; }
 .cs-compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .cs-compare:has(input:focus-visible) { outline: 2px solid var(--cs-dark); outline-offset: 3px; }
 .cs-hint { margin-top: 12px; font-size: 13px; color: var(--cs-muted); }
-/* AFTER: the project's accent (--cs-accent); the type stays Inter (--cs-type) */
-.cs-after { display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); font-family: var(--cs-type); }   /* every case study uses Inter, never a per-project font */
+/* AFTER: the project's accent (--cs-accent); the type stays Univers Next Pro (--cs-type) */
+.cs-after { display: flex; flex-direction: column; gap: clamp(72px, 9vw, 112px); font-family: var(--cs-type); }   /* every case study uses Univers Next Pro, never a per-project font */
 .cs-figure { margin: 0; overflow: hidden; border-radius: var(--radius-glass); background: #f2f2f2; box-shadow: 0 14px 34px rgba(20, 28, 38, 0.12); }
 .cs-figure img { display: block; width: 100%; height: auto; }
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
@@ -628,7 +631,7 @@ button, input, select, textarea { font-family: inherit; }
 /* --- optional parts (docs/case-study-system.md, section 2) --- */
 /* project type: one font for everything after the shift (or the whole page when there is none), and an optional
    heading font for titles and heads */
-.cs, .cs :is(h2, h3, h4, p, li, figcaption, button, strong) { font-family: var(--cs-type); }   /* one typeface across all case studies: Inter */
+.cs, .cs :is(h2, h3, h4, p, li, figcaption, button, strong) { font-family: var(--cs-type); }   /* one typeface across all case studies: Univers Next Pro */
 /* to-do placeholder: unmistakably unfinished */
 .cs-todo { display: inline; padding: 2px 8px; border: 1.5px dashed #b4690e; border-radius: 6px; background: #fff6e0; color: #6b3d05; font-family: var(--cs-type); font-size: 0.92em; font-style: normal; line-height: 1.9; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .cs-todo b { margin-right: 4px; font-weight: 700; font-size: max(12px, 0.78em); letter-spacing: 0.08em; text-transform: uppercase; color: #8a4f0a; }
@@ -849,7 +852,7 @@ button, input, select, textarea { font-family: inherit; }
   .proj-figure > .shot { transform: none; transition: opacity 150ms ease; }
 }
 /* TYPE PAIRING — headings in EB Garamond; everything else, small text included (meta lines, captions, credits,
-   kickers, labels, fact-sheet keys, the section list, Back, filters, dates, the hover label), in Inter. Last in the
+   kickers, labels, fact-sheet keys, the section list, Back, filters, dates, the hover label), in Univers Next Pro. Last in the
    sheet so it wins. */
 .pop-head h2, .proj-title,
 .cs .cs-head, .cs :is(h3, h4), .cs .proj-title {
@@ -2355,7 +2358,7 @@ class SeasonsScene {
     ];
     const body = [...before, `<div class="cs-after">${after.filter(Boolean).join('')}</div>`].filter(Boolean).join('');
     const has = new Set(['cs-overview', ...[...body.matchAll(/class="cs-sec[^"]*" id="([^"]+)"/g)].map(m => m[1])]);
-    const theme = [T.accent && `--cs-accent:${T.accent}`, T.accentText && `--cs-accent-text:${T.accentText}`, T.onAccent && `--cs-on-accent:${T.onAccent}`].filter(Boolean).join(';');   // type is never per project: every case study uses Inter (--cs-type)
+    const theme = [T.accent && `--cs-accent:${T.accent}`, T.accentText && `--cs-accent-text:${T.accentText}`, T.onAccent && `--cs-on-accent:${T.onAccent}`].filter(Boolean).join(';');   // type is never per project: every case study uses Univers Next Pro (--cs-type)
     mount.outerHTML = `<div class="cs${SH ? '' : ' cs--brand'}" data-cs data-phase="${SH ? 'before' : 'after'}"${theme ? ` style="${theme}"` : ''}>
       <button class="proj-back glass cs-back cs-back--top" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>
       <nav class="cs-nav" aria-label="Case study sections"><button class="proj-back glass cs-back" type="button" data-proj-back><span aria-hidden="true">←</span> Back</button>${(C.nav || []).filter(([sid]) => has.has(sid)).map(([sid, t]) => `<button type="button" data-cs-go="${sid}">${t}</button>`).join('')}</nav>

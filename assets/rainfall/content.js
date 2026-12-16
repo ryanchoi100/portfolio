@@ -7,7 +7,7 @@
 window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.rainfall = {
   assets: 'assets/rainfall/',
-  theme: { accent: '#28358E' },   // Rainfall's navy from its design style; type is Inter, shared by every case study
+  theme: { accent: '#28358E' },   // Rainfall's navy from its design style; type is Univers Next Pro, shared by every case study
   hires: ['cover', 'sketches', 'design-style', 'embroidery'],
 
   hero: {

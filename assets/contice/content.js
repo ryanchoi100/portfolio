@@ -9,7 +9,7 @@ window.CASE_STUDIES = window.CASE_STUDIES || {};
 window.CASE_STUDIES.contice = {
   assets: 'assets/contice/',
   // contice's taxi yellow leads; it's too light for small text on white, so labels use a darkened yellow
-  theme: { accent: '#F2C040', accentText: '#8A6400', onAccent: '#111111' },   // onAccent: black on yellow badges   // type is Inter, shared by every case study
+  theme: { accent: '#F2C040', accentText: '#8A6400', onAccent: '#111111' },   // onAccent: black on yellow badges   // type is Univers Next Pro, shared by every case study
   hires: ['cover', 'screens-start', 'note-move', 'every-note', 'screens-record', 'screens-tracker', 'screens-closure', 'screens-notes', 'screens-appstore',
     'poster-v1', 'poster-v5', 'poster-final', 'poster-process'],
 
