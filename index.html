@@ -4,6 +4,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* LITE MODE — for browsers drawing without a graphics chip (e.g. Edge or Chrome with hardware acceleration off),
+   where the frosted-glass blurs and canvas blur filters cost a whole frame each. It is set before anything is drawn:
+   WebGL refuses a context when only software rendering is available (failIfMajorPerformanceCaveat), or names a
+   software renderer. html.is-lite swaps the blurs for slightly denser glass and drops the canvas blur filters; the
+   scene, motion and layout are unchanged. The scene also turns it on later if frames stay slow (SeasonsScene.liteWatch).
+   ?lite=1 / ?lite=0 force it on or off. */
+(function () {
+  var q = /[?&]lite=([01])/.exec(location.search), on = false;
+  if (q) on = q[1] === '1';
+  else try {
+    // no hardware-backed WebGL at all (software only, or WebGL switched off) also means software drawing
+    var gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+    if (!gl) on = true;
+    else {
+      var x = gl.getExtension('WEBGL_debug_renderer_info');
+      on = !!x && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(x.UNMASKED_RENDERER_WEBGL));
+      var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    }
+  } catch (e) {}
+  window.liteOn = function () {
+    if (document.documentElement.classList.contains('is-lite')) return;
+    document.documentElement.classList.add('is-lite');
+    try { Object.defineProperty(CanvasRenderingContext2D.prototype, 'filter', { configurable: true, get: function () { return 'none'; }, set: function () {} }); } catch (e) {}
+  };
+  window.liteForced = !!q;
+  if (on) window.liteOn();
+})();
+</script>
 <title>ryan choi</title>
 <meta name="description" content="Ryan Choi's portfolio: UI/UX design, branding and interface design.">
 <!-- link previews (LinkedIn, iMessage, Slack…): a 1200 × 627 picture of the homepage, so they never pick a scene layer -->
@@ -29,7 +58,7 @@
 <!-- EB Garamond (headings) is self-hosted (OFL, assets/fonts/EBGaramond-OFL.txt): Latin subset, weights 400–800. -->
 <link rel="preload" href="assets/fonts/EBGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face { font-family: 'EB Garamond'; src: url("assets/fonts/EBGaramond-var.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }</style>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:var(--night-water);color:var(--lake-ink);overscroll-behavior:none}a{color:var(--lake-ink)}a:hover{color:var(--lake-ink)}</style>
+<style>html{-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:var(--night-water);color:var(--lake-ink);overscroll-behavior:none}a{color:var(--lake-ink)}a:hover{color:var(--lake-ink)}</style>
 <style>
 /* ======================================================================
    GLASS TOKENS — extracted verbatim from the original hover label + Playground pop-up.
@@ -92,6 +121,11 @@
   box-shadow: var(--shadow-resting); color: var(--lake-ink);
 }
 .glass--dense { background: var(--frost-dense); }
+/* Lite mode (html.is-lite, set by the LITE MODE script in <head>): without a graphics chip every blur re-blurs the
+   screen on the processor each frame, so the blurs go and the glass gets denser to stay readable; nothing else changes */
+html.is-lite { --frost: rgba(255, 255, 255, 0.84); --frost-dense: rgba(255, 255, 255, 0.9); --dusk-scrim: rgba(28, 34, 42, 0.32); }
+html.is-lite *, html.is-lite *::before, html.is-lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.is-lite .site-intro__frost { background: rgba(244, 241, 238, 0.94); }
 
 /* ======================================================================
    POP-UP SHELL — one scrim + panel + close button, reused by every page.
@@ -232,6 +266,7 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .xp-filter {
   position: relative; z-index: 1; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent;
   font: inherit; font-size: 15px; font-weight: 500; color: var(--lake-ink-muted); cursor: pointer;
+  touch-action: manipulation;   /* no double-tap zoom delay on phones; the grey tap flash is off site-wide (html) */
   transition: background-color var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover), box-shadow var(--dur-hover) var(--ease-hover), transform var(--dur-press) var(--ease-out);
 }
 .xp-filter[aria-pressed="true"] { color: var(--lake-ink); }
@@ -294,8 +329,9 @@ a.pop-row:focus-visible { background: var(--frost-dense); border-color: var(--fr
 .ab-a { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
 .is-in .ab-a, .ab-a.is-in { opacity: 1; transform: none; }
 .ab-a:has(> .ab-br) { opacity: 1; transform: none; transition: none; }
-.ab-br { --br-bar: #21b685; background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; }
-.is-in .ab-br { animation: cs-br 1300ms calc(var(--i, 0) * 110ms) both; }
+.ab-br { --br-bar: #21b685; background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-stroke-color: currentColor; }
+.ab-br:not(.is-in .ab-br) { color: transparent; }   /* waiting for its turn (the outline follows the text color) */
+.is-in .ab-br { animation: cs-br 1300ms calc(var(--i, 0) * 110ms) both, br-ink 754ms calc(var(--i, 0) * 110ms) backwards; }
 /* rows alternate sides so the page balances: photo | text, text | photo, text | quote */
 .ab-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4.5vw, 64px); align-items: center; }
 .ab-row + .ab-row { margin-top: clamp(40px, 7vh, 80px); }
@@ -455,7 +491,7 @@ html.has-cc, html.has-cc * { cursor: none !important; }
   .xp-head { gap: 14px; padding-bottom: 16px; }
   .xp-filter { min-height: 36px; padding: 0 14px; font-size: 14px; }
   .xp-card__img { flex: none; aspect-ratio: 16 / 10; }
-  .xp-card__desc { position: static; white-space: normal; padding: 0 2px; }
+  .xp-card__desc { position: static; white-space: normal; padding: 0 2px; text-wrap: pretty; }   /* + an &nbsp; before each last word: never one word alone on the last line */
   .proj-main { padding-top: 24px; }
   .proj-figure {
     order: -1; z-index: 1; top: -4px; width: 100%; height: var(--fig-h, 200px); margin: 0; padding: 6px; box-sizing: border-box;
@@ -732,15 +768,21 @@ button, input, select, textarea { font-family: inherit; }
 /* block reveal (section heads): the head itself doesn't fade or rise; its words are hidden until a bar in the text color has
    swept across each line, then show as the bar retracts to the right. 1s in all, delayed like the head's own atom. */
 .cs .cs-head.cs-a:has(> .cs-br) { opacity: 1; transform: none; transition: none; }
-.cs-br { --br-bar: color-mix(in srgb, var(--cs-accent) 72%, #fff); background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; }
-.is-in .cs-br { animation: cs-br 1300ms calc(var(--i, 0) * 120ms) both; }
-@keyframes cs-br {   /* bar sweeps in (0-40%), the words fade in on the full bar (40-58%), the bar retracts to the right (58-100%); the semibold outline fades with the fill */
-  0% { background-size: 0% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  40% { background-size: 100% 100%; background-position: 0 0; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; }
-  40.01% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: transparent; -webkit-text-stroke-color: transparent; animation-timing-function: ease-out; }
-  58% { background-size: 100% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; -webkit-text-stroke-color: currentColor; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  100% { background-size: 0% 100%; background-position: 100% 0; -webkit-text-fill-color: currentColor; -webkit-text-stroke-color: currentColor; }
+.cs-br { --br-bar: color-mix(in srgb, var(--cs-accent) 72%, #fff); background: linear-gradient(var(--br-bar), var(--br-bar)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-text-stroke-color: currentColor; }
+.cs-br:not(.is-in .cs-br) { color: transparent; }
+.is-in .cs-br { animation: cs-br 1300ms calc(var(--i, 0) * 120ms) both, br-ink 754ms calc(var(--i, 0) * 120ms) backwards; }
+/* The words are visible at rest; they are hidden only while waiting (above) and, through br-ink's backwards fill,
+   during the bar's sweep. br-ink animates plain color (every browser animates it; some Safari versions don't animate
+   -webkit-text-fill-color, which left the words blank) and has no end keyframe, so it always lands on the element's
+   own color. 754ms = 58% of the 1300ms sweep: the words fade in over 40-58%, as before. */
+@keyframes cs-br {   /* bar sweeps in (0-40%), the bar retracts to the right (58-100%) */
+  0% { background-size: 0% 100%; background-position: 0 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40% { background-size: 100% 100%; background-position: 0 0; }
+  40.01% { background-size: 100% 100%; background-position: 100% 0; }
+  58% { background-size: 100% 100%; background-position: 100% 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { background-size: 0% 100%; background-position: 100% 0; }
 }
+@keyframes br-ink { 0%, 69% { color: transparent; animation-timing-function: ease-out; } }
 /* scroll reveal */
 [data-cs-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); }
 [data-cs-reveal].is-in { opacity: 1; transform: none; }
@@ -815,6 +857,24 @@ button, input, select, textarea { font-family: inherit; }
   transition: box-shadow var(--dur-hover) var(--ease-hover), background-color var(--dur-hover) var(--ease-hover);
 }
 .scene-nav__item:focus-visible { outline: 2px solid var(--lake-ink); outline-offset: 0; background: var(--frost-lit); }
+/* Home bar (m-nav), touch only. Glass, type and entrance match the hover label ([data-tip]): white 0.92 glass,
+   12px uppercase 0.07em with the semibold outline, a .25s fade with a .94 -> 1 scale. data-on is set by SeasonsScene.mNav */
+.m-nav { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .scene-nav { display: none; }   /* the home bar does its job here */
+  .m-nav { display: block; position: absolute; top: 40px; left: 12px; z-index: 15; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s .25s; }
+  .m-nav[data-on] { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+  .m-nav__in { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 10px rgba(20, 28, 38, 0.16);
+    transform: scale(0.94); transform-origin: 0 0; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .m-nav[data-on] .m-nav__in { transform: none; }
+  .m-nav__item { display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent;
+    font-family: var(--font-sans); font-size: 12px; line-height: 1; font-weight: 500; -webkit-text-stroke: 0.3px currentColor; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--lake-ink); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+  .m-nav__item:active { transform: scale(0.96); background-color: rgba(20, 28, 38, 0.06); }
+  .m-nav__item:focus-visible { outline: 2px solid var(--lake-ink); outline-offset: -2px; }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 340px) { .m-nav__item { padding: 0 10px; letter-spacing: 0.05em; } }
 
 /* Staggered entry: items carry data-reveal and --i (set in JS). Hidden only while closed, so closing never snaps. */
 .popup[data-state="closed"] [data-reveal] { opacity: 0; transform: translateY(6px); }
@@ -987,6 +1047,15 @@ button, input, select, textarea { font-family: inherit; }
   <p class="scene-tally" data-tally aria-hidden="true"><svg viewBox="0 0 16 16" data-tally-icon></svg><span><b data-tally-n></b><span data-tally-label></span></span></p>
 
   <!-- Keyboard / screen-reader access to the pop-ups (the scene objects themselves are pointer-only). Hidden until focused. -->
+  <!-- Phones and tablets (touch): the home bar, a glass pill under the season tally with the three pages, since there's
+       no hover to find them. The same glass, type and entrance as the hover label. Shown after the intro, hidden while a page is open. -->
+  <nav class="m-nav" aria-label="Portfolio sections" data-m-nav="">
+    <div class="m-nav__in glass">
+      <button class="m-nav__item" type="button" data-open="about">About Me</button>
+      <button class="m-nav__item" type="button" data-open="experience">Projects</button>
+      <button class="m-nav__item" type="button" data-open="resume">Resume</button>
+    </div>
+  </nav>
   <nav class="scene-nav" aria-label="Portfolio sections" data-scene-nav="">
     <button class="scene-nav__item glass" type="button" data-open="about">About Me</button>
     <button class="scene-nav__item glass" type="button" data-open="resume">Resume</button>
@@ -1161,27 +1230,27 @@ button, input, select, textarea { font-family: inherit; }
           <ul class="xp-cards">
             <li data-tags="web"><button class="xp-card" type="button" data-open-project="bluehill">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(124,146,150,0.42)"><img src="assets/bho/thumbnail-1200.webp" srcset="assets/bho/thumbnail-1200.webp 1200w, assets/bho/thumbnail-2400.webp 1440w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BHO</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
-              <span class="xp-card__desc">A staff tool for logging and reviewing Blue Hill Observatory’s weather data.</span>
+              <span class="xp-card__desc">A staff tool for logging and reviewing Blue Hill Observatory’s weather&nbsp;data.</span>
             </button></li>
             <li data-tags="mobile branding"><button class="xp-card" type="button" data-open-project="contice">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(236,196,128,0.42)"><img src="assets/contice/cover-1200.webp" srcset="assets/contice/cover-1200.webp 1200w, assets/contice/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>contice</span><small aria-hidden="true">·</small><small>Fall 2026</small></span></span>
-              <span class="xp-card__desc">A 311 noise-complaint app that turns complaints into music.</span>
+              <span class="xp-card__desc">A 311 noise-complaint app that turns complaints into&nbsp;music.</span>
             </button></li>
             <li data-tags="web"><button class="xp-card" type="button" data-open-project="bcan">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(158,182,160,0.42)"><img src="assets/bcan/thumbnail-1200.webp" srcset="assets/bcan/thumbnail-1200.webp 1200w, assets/bcan/thumbnail-2400.webp 1500w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>BCAN</span><small aria-hidden="true">·</small><small>Spring 2026</small></span></span>
-              <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for older users.</span>
+              <span class="xp-card__desc">A grant tracker and cashflow page, redesigned for older&nbsp;users.</span>
             </button></li>
             <li data-tags="mobile"><button class="xp-card" type="button" data-open-project="amealgo">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(48,122,89,0.42)"><img src="assets/amealgo/cover-1200.webp" srcset="assets/amealgo/cover-1200.webp 1200w, assets/amealgo/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Amealgo</span><small aria-hidden="true">·</small><small>Fall 2025</small></span></span>
-              <span class="xp-card__desc">An app connecting lonely college students through food.</span>
+              <span class="xp-card__desc">An app connecting lonely college students through&nbsp;food.</span>
             </button></li>
             <li data-tags="branding"><button class="xp-card" type="button" data-open-project="rainfall">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(40,53,142,0.42)"><img src="assets/rainfall/cover-1200.webp" srcset="assets/rainfall/cover-1200.webp 1200w, assets/rainfall/cover-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Rainfall</span><small aria-hidden="true">·</small><small>Summer 2025</small></span></span>
-              <span class="xp-card__desc">Brand identity for a student-led Python tutoring platform.</span>
+              <span class="xp-card__desc">Brand identity for a student-led Python tutoring&nbsp;platform.</span>
             </button></li>
             <li data-tags="branding"><button class="xp-card" type="button" data-open-project="recreon">
               <span class="shot xp-card__img" data-xp-shot style="--tint:rgba(0,153,100,0.42)"><img src="assets/recreon/cover-phone-1200.webp" srcset="assets/recreon/cover-phone-1200.webp 1200w, assets/recreon/cover-phone-2400.webp 2400w" sizes="(max-width: 720px) 90vw, 45vw" alt="" loading="lazy" decoding="async"><span class="xp-card__chip glass"><span data-xp-title>Recreon</span><small aria-hidden="true">·</small><small>Summer 2025</small></span></span>
-              <span class="xp-card__desc">Brand identity for an app that connects people through sports.</span>
+              <span class="xp-card__desc">Brand identity for an app that connects people through&nbsp;sports.</span>
             </button></li>
           </ul>
         </div>
@@ -1562,6 +1631,7 @@ class SeasonsScene {
     const tpl = el?.querySelector(`template[data-popup-page="${page}"]`);
     if (!pop || !tpl || this.pgOpen) return;
     this.pgOpen = true; this.pgOpenAt = performance.now(); this.mouse = null; this.tipP = null;
+    this.mNav();
     this.track(page === 'experience' ? 'projects' : page);
     clearTimeout(this.popupTimer);
     this.popupReturn = document.activeElement;
@@ -1603,7 +1673,7 @@ class SeasonsScene {
   };
   siteIntro() {
     const el = document.querySelector('[data-site-intro]'); if (!el) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); this.mNav(); return; }
     const A = this.AB, W = innerWidth, H = innerHeight;
     const rad = d => d * Math.PI / 180, BIG = 1e5;
     // logo size: about a fifth of the panel's width, 150–260px; centred in the panel
@@ -1672,14 +1742,14 @@ class SeasonsScene {
     // animation's strokes); as they near the edge, the white cover fades out and the About page fades in under them
     const T = { eye: 300, lines: 150, run: 700, fadeAt: 0.55, fade: 400 };
     const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(timer); anims.forEach(a => a.cancel());
-      el.style.pointerEvents = 'none'; el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).finished.then(() => el.remove(), () => el.remove()); };
+      el.style.pointerEvents = 'none'; el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).finished.then(() => { el.remove(); this.mNav(); }, () => { el.remove(); this.mNav(); }); };
     el.addEventListener('pointerdown', e => { e.preventDefault(); finish(); });
     // 4) the page fades in: the cover fades out under the lines, then the intro is removed
     let revealed = false;
     const reveal = () => {
       if (done || revealed) return; revealed = true; el.style.pointerEvents = 'none';
       const a = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.fade, easing: 'ease-out', fill: 'forwards' }); anims.push(a);
-      a.finished.then(() => { if (!done) { done = true; el.remove(); } }, () => {});
+      a.finished.then(() => { if (!done) { done = true; el.remove(); this.mNav(); } }, () => {});
     };
     // 3) the blades: both lines slide along their tracks at a steady speed, each keeping its length
     const run = () => {
@@ -1969,6 +2039,7 @@ class SeasonsScene {
     const el = this.rootRef.current, pop = el?.querySelector('[data-popup]'); if (!pop || !this.pgOpen) return;
     this.pgOpen = false;
     pop.dataset.state = 'closing';
+    this.mNav();
     // Empty the shell only once its fade has ended (transitionend), with a timer as a fallback; runs once.
     let done = false;
     const finish = () => {
@@ -2023,10 +2094,10 @@ class SeasonsScene {
       fl.querySelectorAll('[data-filter]').forEach(n => n.setAttribute('aria-pressed', String(n === b)));
       pillTo(b, true);
       const f = b.dataset.filter;
-      xp.querySelectorAll('.xp-cards > li').forEach(li => {
-        const on = f === 'all' || (li.dataset.tags || '').split(' ').includes(f);
-        li.hidden = !on; li.classList.remove('is-shown'); if (on) { void li.offsetWidth; li.classList.add('is-shown'); }
-      });
+      const lis = [...xp.querySelectorAll('.xp-cards > li')];
+      lis.forEach(li => { li.hidden = !(f === 'all' || (li.dataset.tags || '').split(' ').includes(f)); li.classList.remove('is-shown'); });
+      void fl.offsetWidth;   // one layout for all the cards (not one per card), so the pill's slide doesn't stutter
+      lis.forEach(li => { if (!li.hidden) li.classList.add('is-shown'); });
     });
     // the × fades out while scrolling down and back in while scrolling up (either scroller: the list or a project)
     const lastTop = new WeakMap();
@@ -2044,7 +2115,7 @@ class SeasonsScene {
   // the rest play as they scroll into view. The quote starts typing once its block has arrived. Reduced motion: none.
   abText(pop) {
     const sc = pop.querySelector('.pop-scroll'); if (!sc) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.abTextGo = null; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) { this.abTextGo = null; return; }   // no reveal: the words just show
     sc.querySelectorAll('.ab-lead, .ab-asks li').forEach(h => { h.innerHTML = `<span class="ab-br">${h.innerHTML}</span>`; });
     const ATOM = '.ab-lead, .ab-meta li, .ab-sub, .ab-asks li, .ab-body';
     const blocks = [...sc.querySelectorAll('.ab-copy, .ab-quote, .ab-tools-title')];
@@ -2082,6 +2153,24 @@ class SeasonsScene {
   }
   // no orphans: the last two words of each paragraph, list item and caption are joined by a no-break space, so a
   // line never ends the paragraph with one word on its own (works in every browser; text-wrap: pretty helps too)
+  // Lite mode backup (see the LITE MODE script in <head>): once the intro is over, if the scene keeps drawing under
+  // ~24 frames a second for 2 seconds while the tab is in view, turn lite mode on for the rest of the visit.
+  // Home bar (touch only, CSS decides): shown once the intro has gone, hidden while a page is open
+  mNav() {
+    const n = this.rootRef.current?.querySelector('[data-m-nav]'); if (!n) return;
+    const on = !this.pgOpen && !document.querySelector('[data-site-intro]');
+    if (on) n.dataset.on = ''; else delete n.dataset.on;
+    n.inert = !on;
+  }
+  liteWatch(now) {
+    const w = this.lw ??= { last: 0, n: 0, sum: 0 };
+    const dt = now - w.last; w.last = now;
+    if (!this.warm || w.done || document.hidden || dt > 250 || window.liteForced) { w.n = w.sum = 0; return; }
+    w.n++; w.sum += dt;
+    if (w.sum < 2000) return;
+    if (w.sum / w.n > 42) { window.liteOn?.(); w.done = true; }
+    w.n = w.sum = 0;
+  }
   noOrphans(root) {
     root.querySelectorAll('.ab-sub, .ab-body, .ab-asks li, .ab-meta li > span, .ab-photo figcaption').forEach(el => {
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null, n;
@@ -3014,6 +3103,15 @@ class SeasonsScene {
     };
     // Keyboard nav: open a page with the panel growing out of its scene object
     const centres = { about: [745, 432], resume: [428, 529], experience: [897, 395] };   // resume grows from the boat, projects from the tree
+    // home bar: the same openings as the keyboard nav (same origins, same analytics); it keeps its touches from the scene's swipe
+    const mn = el.querySelector('[data-m-nav]');
+    ['pointerdown', 'pointermove', 'pointerup', 'wheel'].forEach(ev => mn.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+    mn.addEventListener('click', e => {
+      e.stopPropagation();
+      const b = e.target.closest('[data-open]'); if (!b) return;
+      const r = el.querySelector('[data-slide] > div').getBoundingClientRect(), [X, Y] = centres[b.dataset.open];
+      this.openPopup(b.dataset.open, { x: r.left + X / 1456 * r.width, y: r.top + Y / 813 * r.height });
+    });
     el.querySelector('[data-scene-nav]').addEventListener('click', e => {
       e.stopPropagation();
       const b = e.target.closest('[data-open]'); if (!b) return;
@@ -3048,6 +3146,7 @@ class SeasonsScene {
       const now = performance.now();
       if (this.pgOpen && now - (this.pgOpenAt || 0) > 360) { this.pausedFrom ??= now; this.raf = requestAnimationFrame(tick); return; }
       if (this.pausedFrom != null) { this.clockOff = (this.clockOff || 0) + now - this.pausedFrom; this.pausedFrom = null; }
+      this.liteWatch(now);
       if (ty == null && Math.abs(this.panVel) > 0.1) { this.panTarget = this.clampPan(el, this.panTarget + this.panVel); this.panVel *= 0.85; }
       this.panTarget = this.clampPan(el, this.panTarget); // also re-clamps after a resize / rotation
       const np = Math.abs(this.panTarget - this.panX) < 0.05 ? this.panTarget : this.panX + (this.panTarget - this.panX) * 0.35;

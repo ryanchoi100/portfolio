@@ -18,6 +18,8 @@ The objects in the scene are the navigation:
 - **Hosting.** GitHub Pages serves the `main` branch at the custom domain in `CNAME`. A push to `main` goes live in a minute or two.
 - **Type.** EB Garamond for headings (self-hosted in `assets/fonts/`), Univers Next Pro from Adobe Fonts for everything else, and JetBrains Mono for the season tally.
 - **Analytics.** GoatCounter counts visits without cookies or personal data; the dashboard is at rjchoi.goatcounter.com.
+- **Phones.** Touch screens get a glass home bar (About Me, Projects, Resume) under the season tally, since there is no hover to find the scene objects.
+- **Lite mode.** Browsers drawing without a graphics chip (hardware acceleration off) skip the glass blurs so the scene stays smooth. Add `?lite=1` or `?lite=0` to the address to force it on or off.
 - **Case studies.** Each project's text and images live in `assets/<project>/content.js`, rendered by one shared layout.
 
 ## Folders
