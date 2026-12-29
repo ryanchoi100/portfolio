@@ -165,6 +165,15 @@ html.is-lite .site-intro__frost { background: rgba(244, 241, 238, 0.94); }
 .popup :focus-visible { outline: 2px solid var(--lake-ink); outline-offset: 0; }
 .popup ::selection { background: var(--lamplight-selection); color: var(--lake-ink); }
 
+/* Frozen backdrop (freezeBackdrop): while a page is open the scene is paused, so its blurred look is painted once into
+   two small canvases and the live blurs are switched off; scrolling then doesn't re-blur the screen every frame */
+.popup.is-frozen, .popup.is-frozen .popup__panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.popup.is-frozen { will-change: filter; }   /* still the edge of the inner glass's blur, as the live blur made it, so that glass looks the same */
+.popup.is-frozen-panel .popup__panel { background-image: linear-gradient(var(--frz-top), var(--frz-top)); background-color: var(--frz-wash); }
+.popup.is-frozen-panel .popup__panel:has(.xp[data-view="project"] .cs) { background-image: none; background-color: var(--frz-top); }   /* no frost there live either */
+.pop-snap { opacity: 0; transition: opacity var(--dur-open) var(--ease-out); }
+.pop-snap[style*="opacity: 0"] { transition: opacity var(--dur-close) var(--ease-exit); }
+
 /* header + scroll body: the layout every page drops its content into */
 .pop-head { display: flex; flex-direction: column; gap: 8px; padding-right: 52px; }
 .pop-head h2 { margin: 0; font-family: var(--font-sans); font-size: 30px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
@@ -1374,7 +1383,7 @@ class SeasonsScene {
       const name = this.seasons[i].name, snow = name === 'winter', P = this.falls[i];
       const on = this.hlKey === i + ':tree';
       const A = this.props.swayAmount ?? 1, wind = A * (0.7 * Math.sin(t * 1.15 + i) + 0.3 * Math.sin(t * 2.9 + i * 2.1));
-      const src = snow ? null : (on || this.warm) ? this.loadTreeSrc(i) : (this.treeSrc[i] || null);   // leaf colors are read after load (this.warm) or on first hover
+      const src = snow ? null : on ? this.loadTreeSrc(i) : (this.treeSrc[i] || null);   // leaf colors are read by prewarm() after the intro, or on first hover
       if (on && (snow || src)) {
         this.fallAcc[i] += dt * (snow ? 24 : 10);
         while (this.fallAcc[i] >= 1) {
@@ -1396,8 +1405,9 @@ class SeasonsScene {
       }
       this.falls[i] = P.filter(p => p.fade > 0 && p.x < 1145);
       const ctx = cv.getContext('2d');
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-      if (!this.falls[i].length) return;
+      if (!this.falls[i].length && !cv._ink) return;   // nothing falling and already blank: leave the canvas alone (no re-upload)
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); cv._ink = this.falls[i].length > 0;
+      if (!cv._ink) return;
       ctx.setTransform(2, 0, 0, 2, -770 * 2, -280 * 2);
       for (const mir of [true, false]) {
       ctx.save();
@@ -1647,6 +1657,7 @@ class SeasonsScene {
     const ox = origin ? Math.max(0, Math.min(w, origin.x - pr.left - (pr.width - w) / 2)) : w / 2;
     const oy = origin ? Math.max(0, Math.min(h, origin.y - pr.top - (pr.height - h) / 2)) : h / 2;
     panel.style.transformOrigin = `${ox}px ${oy}px`;
+    this.freezeBackdrop(true);   // the blurred scene, painted once, fades in with the pop-up (no live blur while it opens)
     void pop.offsetWidth; // commit the closed state so the open transition runs
     pop.dataset.state = 'open';
     if (pop.dataset.variant === 'paper') this.revealPaper(pop);
@@ -1868,7 +1879,7 @@ class SeasonsScene {
     const sc = field.closest('.pop-scroll'); let armed = false;
     // (the footer now sits below the band, so "the bottom" means the band has fully scrolled into view)
     const onScroll = () => { if (armed && !t0 && sc && (field.getBoundingClientRect().bottom <= sc.getBoundingClientRect().bottom + 24 || sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 24)) this.abBurst?.(); };
-    sc?.addEventListener('scroll', onScroll, { passive: true });
+    sc?.addEventListener('scroll', SeasonsScene.perFrame(onScroll), { passive: true });
     this.abArm = () => { armed = true; onScroll(); };
     let lastW = W; const ro = new ResizeObserver(() => { if (field.clientWidth !== lastW) { lastW = field.clientWidth; T = spots(); } onScroll(); });
     ro.observe(field);
@@ -2038,6 +2049,7 @@ class SeasonsScene {
   closePopup() {
     const el = this.rootRef.current, pop = el?.querySelector('[data-popup]'); if (!pop || !this.pgOpen) return;
     this.pgOpen = false;
+    this.thawBackdrop(true);   // fades out with the pop-up, then is removed
     pop.dataset.state = 'closing';
     this.mNav();
     // Empty the shell only once its fade has ended (transitionend), with a timer as a fallback; runs once.
@@ -2104,8 +2116,8 @@ class SeasonsScene {
     xp.addEventListener('scroll', e => {
       const sc = e.target; if (!(sc instanceof Element) || !sc.classList.contains('pop-scroll')) return;
       const top = sc.scrollTop, prev = lastTop.get(sc) ?? 0, d = top - prev;
-      if (top <= 8 || d < -4) delete pop.dataset.xhide;
-      else if (d > 4) pop.dataset.xhide = '';
+      if (top <= 8 || d < -4) { if ('xhide' in pop.dataset) delete pop.dataset.xhide; }   // written only when it changes:
+      else if (d > 4 && !('xhide' in pop.dataset)) pop.dataset.xhide = '';               // each write re-checks the page's styles
       if (Math.abs(d) > 4 || top <= 8) lastTop.set(sc, top);
     }, { capture: true, passive: true });
   }
@@ -2125,7 +2137,7 @@ class SeasonsScene {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target); }), { root: sc, threshold: 0.18, rootMargin: '0px 0px -10% 0px' });
     // at the very bottom nothing can scroll further into view, so reveal whatever is left
     const atEnd = () => { if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) blocks.forEach(n => n.classList.contains('is-in') || show(n)); };
-    this.abTextGo = () => { if (this.abTextOn) return; this.abTextOn = true; blocks.forEach(n => io.observe(n)); sc.addEventListener('scroll', atEnd, { passive: true }); };
+    this.abTextGo = () => { if (this.abTextOn) return; this.abTextOn = true; blocks.forEach(n => io.observe(n)); sc.addEventListener('scroll', SeasonsScene.perFrame(atEnd), { passive: true }); };
     this.abTextOn = false;
     this.abTextStop = () => { io.disconnect(); sc.removeEventListener('scroll', atEnd); this.abTextOn = false; };
   }
@@ -2153,6 +2165,88 @@ class SeasonsScene {
   }
   // no orphans: the last two words of each paragraph, list item and caption are joined by a no-break space, so a
   // line never ends the paragraph with one word on its own (works in every browser; text-wrap: pretty helps too)
+  // Warm-up, after the intro: one small job per idle moment, so nothing competes with the motion. Each season's plate,
+  // tree and reflection are decoded ahead (img.decode), so the first scroll into a season doesn't stall while a
+  // 2752×1536 picture is unpacked, and its falling-leaf colors are read. Spring's leaf colors first, then the nearest seasons: summer, winter, autumn.
+  prewarm() {
+    const el = this.rootRef.current; if (!el || this.prewarmed) return; this.prewarmed = true;
+    const slides = el.querySelectorAll('[data-slide]'), jobs = [];
+    const smallPlate = i => { const img = slides[i]?.querySelector('img'); if (!img?.naturalWidth || this.plateSmall?.[i]) return;   // for freezeBackdrop
+      const c = document.createElement('canvas'); c.width = img.naturalWidth >> 2; c.height = img.naturalHeight >> 2;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); (this.plateSmall ??= [])[i] = c; };
+    [0, 1, 3, 2].forEach(i => {
+      if (!this.seasons[i]?.isWinter) jobs.push(() => { this.loadTreeSrc(i); });   // leaf colors first: the tree is hovered most
+      jobs.push(() => smallPlate(i));
+      if (i) slides[i]?.querySelectorAll('img').forEach(img => jobs.push(() => img.decode ? img.decode().catch(() => {}) : null));
+    });
+    const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 50);
+    const next = () => { const j = jobs.shift(); if (j) idle(() => Promise.resolve(j()).then(next, next)); };
+    next();
+  }
+  // Frozen backdrop. The pop-up's look comes from two live blurs: the scrim blurs and dims the scene (blur 6px,
+  // brightness 0.9, then the dusk wash) and the panel frosts what is under it (blur 10px, saturate 1.4). Live blurs
+  // are redone every frame anything above them moves, so scrolling a page re-blurred the whole screen twice per frame.
+  // Once a page is open the scene is paused, so the same picture is painted once here: the visible scene (its pictures
+  // and canvases, as placed now) drawn at a quarter size, put through the same filters, and shown in place of the
+  // live blurs (they are switched off by .is-frozen) until the page closes. Blurred, a quarter size loses nothing.
+  // Skipped where canvas filters aren't supported (live blurs stay) and in lite mode (no blurs there anyway).
+  freezeBackdrop(fade) {
+    const el = this.rootRef.current, pop = el?.querySelector('[data-popup]'), panel = pop?.querySelector('[data-popup-panel]');
+    if (!pop || this.frozen || document.documentElement.classList.contains('is-lite')) return;
+    const probe = document.createElement('canvas').getContext('2d'); probe.filter = 'blur(1px)'; if (probe.filter !== 'blur(1px)') return;
+    const W = el.clientWidth, H = el.clientHeight, q = 4, w = Math.ceil(W / q), h = Math.ceil(H / q);
+    const mk = (cw, ch) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; };
+    // 1. the scene as it is now, a quarter size
+    const S = mk(w, h), x = S.getContext('2d'); x.fillStyle = getComputedStyle(el).backgroundColor; x.fillRect(0, 0, w, h); x.scale(1 / q, 1 / q);
+    const slides = [...el.querySelectorAll('[data-slide]')].filter(sl => sl.style.visibility !== 'hidden').sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0));
+    const all = [...el.querySelectorAll('[data-slide]')];
+    for (const sl of slides) {
+      const box = sl.firstElementChild; if (!box) continue; const r = box.getBoundingClientRect(), small = this.plateSmall?.[all.indexOf(sl)];
+      x.save(); const ci = /inset\(0(?:px)? 0(?:px)? 0(?:px)? ([\d.]+)%\)/.exec(sl.style.clipPath || ''); if (ci) { x.beginPath(); x.rect(W * ci[1] / 100, 0, W, H); x.clip(); }
+      for (const n of box.children) {
+        if (!(n instanceof HTMLImageElement || n instanceof HTMLCanvasElement)) continue;
+        const op = +getComputedStyle(n).opacity; if (!op || (n instanceof HTMLImageElement && !n.naturalWidth) || !n.width) continue;
+        const st = n.style, pc = (v, of) => parseFloat(v) / 100 * of;
+        const L = st.left ? pc(st.left, r.width) : 0, T = st.top ? pc(st.top, r.height) : 0, nw = st.width ? pc(st.width, r.width) : r.width, nh = st.height ? pc(st.height, r.height) : r.height;
+        const rot = /rotate\(([-\d.e]+)deg\)/.exec(st.transform || ''), [ox, oy] = (st.transformOrigin || '50% 50%').split(' ').map((v, k) => pc(v, k ? nh : nw));
+        x.save(); x.globalAlpha = op; x.translate(r.left + L + ox, r.top + T + oy); if (rot) x.rotate(rot[1] * Math.PI / 180);
+        x.drawImage(n === box.firstElementChild && small ? small : n, -ox, -oy, nw, nh); x.restore();   // the plate: its ready quarter-size copy
+      }
+      x.restore();
+    }
+    const tl = el.querySelector('[data-tally]');   // the season tally sits under the scrim too
+    if (tl && +getComputedStyle(tl).opacity > 0) { const cs = getComputedStyle(tl), tr = tl.querySelector('span')?.getBoundingClientRect();
+      if (tr) { x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.fillStyle = cs.color; x.textBaseline = 'middle'; x.fillText(tl.textContent.trim(), tr.left, tr.top + tr.height / 2); } }
+    // 2. through the scrim's filter, with the edges extended first so the blur doesn't darken the screen's edges (live blurs mirror them)
+    const pcs = getComputedStyle(pop), f = (pcs.getPropertyValue('--scrim-filter').trim() || 'blur(6px) brightness(0.9)').replace(/blur\(([\d.]+)px\)/, (_, b) => `blur(${b / q}px)`);
+    const m = 10, P = mk(w + 2 * m, h + 2 * m), px = P.getContext('2d'); px.drawImage(S, 0, 0, w + 2 * m, h + 2 * m); px.drawImage(S, m, m);
+    const C = mk(w, h), c = C.getContext('2d'); c.filter = f; c.drawImage(P, -m, -m); c.filter = 'none';
+    // shown just under the pop-up, at full screen size, fading with it; the pop-up keeps its dusk wash on top
+    Object.assign(C.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', zIndex: 19, pointerEvents: 'none' }); C.setAttribute('aria-hidden', 'true');
+    C.className = 'pop-snap'; if (!fade) C.style.transition = 'none'; pop.before(C);
+    // The panel's own frost stops at the pop-up (a blurred pop-up is a "backdrop root"), so it never saw the scene: it
+    // frosted only the pop-up's dusk wash, laying that wash down a second time, saturated, under the panel. That color
+    // goes under the panel's own background (--frz-wash), so nothing under the panel is re-blurred and it scales with it.
+    const pf = panel && getComputedStyle(panel).backdropFilter;
+    if (pf && pf !== 'none') {
+      const sat = +(/saturate\(([\d.]+)\)/.exec(pf)?.[1] ?? 1), [R, G, B, A = 1] = pcs.backgroundColor.match(/[\d.]+/g).map(Number);
+      const mix = (a, b2, c2) => Math.round(Math.max(0, Math.min(255, a * R + b2 * G + c2 * B)));   // the CSS saturate() matrix
+      pop.style.setProperty('--frz-wash', `rgba(${mix(0.213 + 0.787 * sat, 0.715 - 0.715 * sat, 0.072 - 0.072 * sat)},${mix(0.213 - 0.213 * sat, 0.715 + 0.285 * sat, 0.072 - 0.072 * sat)},${mix(0.213 - 0.213 * sat, 0.715 - 0.715 * sat, 0.072 + 0.928 * sat)},${A})`);
+      pop.style.setProperty('--frz-top', getComputedStyle(panel).backgroundColor); pop.classList.add('is-frozen-panel');
+    }
+    pop.classList.add('is-frozen'); this.frozen = C;
+    requestAnimationFrame(() => { C.style.opacity = 1; });
+    if (!this.onFreezeResize) { this.onFreezeResize = () => { if (this.frozen && this.pgOpen) { this.thawBackdrop(); clearTimeout(this.freezeT); this.freezeT = setTimeout(() => this.pgOpen && this.freezeBackdrop(false), 200); } };
+      window.addEventListener('resize', this.onFreezeResize); }
+  }
+  thawBackdrop(fade) {
+    const pop = this.rootRef.current?.querySelector('[data-popup]'), C = this.frozen; this.frozen = null;
+    const off = () => { C?.remove(); if (!this.frozen) pop?.classList.remove('is-frozen', 'is-frozen-panel'); };   // a page reopened meanwhile keeps its own
+    if (!fade || !C) { off(); return; }
+    C.style.transition = ''; C.style.opacity = 0; setTimeout(off, 420);   // live blur only comes back once the pop-up has faded out
+  }
+  // Scroll handlers that measure the page run at most once per frame (scroll events can come faster than frames)
+  static perFrame(fn) { let q = 0; return () => { if (!q) q = requestAnimationFrame(() => { q = 0; fn(); }); }; }
   // Lite mode backup (see the LITE MODE script in <head>): once the intro is over, if the scene keeps drawing under
   // ~24 frames a second for 2 seconds while the tab is in view, turn lite mode on for the rest of the visit.
   // Home bar (touch only, CSS decides): shown once the intro has gone, hidden while a page is open
@@ -2189,8 +2283,8 @@ class SeasonsScene {
     let last = 0; delete pop.dataset.xhide;
     sc.addEventListener('scroll', () => {
       const top = sc.scrollTop, d = top - last;
-      if (top <= 8 || d < -4) delete pop.dataset.xhide;
-      else if (d > 4) pop.dataset.xhide = '';
+      if (top <= 8 || d < -4) { if ('xhide' in pop.dataset) delete pop.dataset.xhide; }   // written only when it changes:
+      else if (d > 4 && !('xhide' in pop.dataset)) pop.dataset.xhide = '';               // each write re-checks the page's styles
       if (Math.abs(d) > 4 || top <= 8) last = top;
     }, { passive: true });
   }
@@ -2217,7 +2311,7 @@ class SeasonsScene {
     const shots = pv.querySelectorAll('[data-proj-figure] > .shot'), line = sc.getBoundingClientRect().top + sc.clientHeight * 0.55;
     let k = 0;
     pv.querySelectorAll('.proj-sec[data-shot]').forEach(s => { if (s.getBoundingClientRect().top <= line) k = +s.dataset.shot; });
-    shots.forEach((n, i) => n.toggleAttribute('data-on', i === k));
+    shots.forEach((n, i) => { if (n.hasAttribute('data-on') !== (i === k)) n.toggleAttribute('data-on', i === k); });
   }
   // a card's name (in its chip) and image
   xpParts(lv, id) {
@@ -2239,7 +2333,7 @@ class SeasonsScene {
     pv.replaceChildren(tpl.content.cloneNode(true));
     if (window.CASE_STUDIES?.[id]) this.csRender(pv, id);   // any project with a content file is a full case study
     pv.querySelector('[data-proj-figure] > .shot')?.setAttribute('data-on', '');
-    pv.querySelector('[data-proj-scroll]').addEventListener('scroll', () => this.projSync(pv), { passive: true });
+    pv.querySelector('[data-proj-scroll]').addEventListener('scroll', SeasonsScene.perFrame(() => this.projSync(pv)), { passive: true });
     delete pv.dataset.hidden; pv.inert = false; lv.inert = true;
     this.xpLayout(xp);
     this.xpProject = id; xp.dataset.view = 'project';
@@ -2504,7 +2598,7 @@ class SeasonsScene {
     root.querySelectorAll('[data-cs-reveal]').forEach(n => io.observe(n)); obs.push(io);
     // at the very bottom nothing can scroll any further into view, so reveal whatever is left
     const atEnd = () => { if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) root.querySelectorAll('[data-cs-reveal]:not(.is-in)').forEach(n => { n.classList.add('is-in'); io.unobserve(n); }); };
-    sc.addEventListener('scroll', atEnd, { passive: true });
+    sc.addEventListener('scroll', SeasonsScene.perFrame(atEnd), { passive: true });
     // section list: scroll-spy and jump buttons (also the "Fixes …" links back to the teardown)
     const nav = [...root.querySelectorAll('.cs-nav [data-cs-go]')];
     const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.forEach(b => b.setAttribute('aria-current', String(b.dataset.csGo === e.target.id))); }),
@@ -2529,8 +2623,9 @@ class SeasonsScene {
     });
     // palette shift at "So here's what I changed": muted grey before, white + BostonCAN orange after
     const shift = root.querySelector('[data-cs-shift]');
-    const onScroll = () => { if (!shift) return; root.dataset.phase = shift.getBoundingClientRect().top < sc.getBoundingClientRect().top + sc.clientHeight * 0.5 ? 'after' : 'before'; };
-    sc.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const onScroll = () => { if (!shift) return; const ph = shift.getBoundingClientRect().top < sc.getBoundingClientRect().top + sc.clientHeight * 0.5 ? 'after' : 'before';
+      if (root.dataset.phase !== ph) root.dataset.phase = ph; };   // only on a change: the switch restyles the whole case study
+    sc.addEventListener('scroll', SeasonsScene.perFrame(onScroll), { passive: true }); onScroll();
     // before / after compare: the slider moves the divide; it sweeps once from mostly-before to the middle on reveal
     const cmp = root.querySelector('[data-cs-compare]'), range = cmp?.querySelector('input');
     const setX = v => { cmp.style.setProperty('--x', v + '%'); range.value = v; range.setAttribute('aria-valuetext', `${Math.round(v)}% before`); };
@@ -2763,8 +2858,9 @@ class SeasonsScene {
   // Reader sitting against the tree trunk turning pages; hat/scarf/breath in winter. Mirrored into the water.
   drawReader(cv, t, a, amb, sk) {
     const o = this.outfit[sk] || this.outfit.summer, win = sk === 'winter', SK = this.skin, HR = this.hair;
-    const ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    if (a <= 0.01) return;
+    // a canvas that changes makes the browser upload it again, so a blank or unchanged reader isn't redrawn
+    const ctx = cv.getContext('2d');
+    if (a <= 0.01) { if (cv._ink) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); cv._ink = 0; } return; }
     const S = cv.width / 100;
     // the pose moves slowly (a nod, the odd page turn), so it is rounded to steps of about a tenth of a screen pixel
     // (1 scene unit ≈ 1px here) and the painted figure is kept and reused until the pose changes (about twice a
@@ -2797,10 +2893,19 @@ class SeasonsScene {
       const bx = 882.2 + nd - ph * 6, by = 480.2 - ph * 2.2, br = 0.7 + ph * 2.6, g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
       g.addColorStop(0, `rgba(240,244,248,${0.38 * env * a * k})`); g.addColorStop(1, 'rgba(240,244,248,0)'); ctx.fillStyle = g; ctx.fillRect(bx - br, by - br, br * 2, br * 2); } };
     const key = `${sk}|${nd}|${pg}|${amb}|${cv.width}x${cv.height}`;
-    let C = cv._fig; if (!C) { C = cv._fig = document.createElement('canvas'); C.key = ''; }
-    if (C.key !== key) { C.width = cv.width; C.height = cv.height; C.key = key; const c = C.getContext('2d');
+    if (!win && cv._ink === key + a) return;   // same pose, same fade: the canvas already shows it (winter's breath moves every frame)
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); cv._ink = key + a;
+    // the last 16 painted poses are kept (the oldest reused): the nod has 9 steps, so between page turns the reader
+    // is reused rather than repainted (a repaint is hundreds of brush strokes)
+    const figs = cv._figs = cv._figs || new Map(); let C = figs.get(key);
+    if (C) { figs.delete(key); figs.set(key, C); }
+    else { if (figs.size >= 16) { const old = figs.keys().next().value; C = figs.get(old); figs.delete(old); } else C = document.createElement('canvas');
+      figs.set(key, C); C.width = cv.width; C.height = cv.height; const c = C.getContext('2d');
       c.setTransform(S, 0, 0, S, -840 * S, -460 * S); fig(c, 1);
-      c.save(); c.beginPath(); c.rect(840, 573, 100, 40); c.clip(); c.translate(0, 1072); c.scale(1, -1); fig(c, 0.32); c.restore(); }
+      // the reflection: the same brush strokes mirrored, so it is the painted figure copied upside down (once, not
+      // painted again); 0.41 gives the strength the old second painting at 0.32 had (its two passes stack less)
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(0, 113 * S, 100 * S, 40 * S); c.clip();
+      c.globalAlpha = 0.41; c.translate(0, 152 * S); c.scale(1, -1); c.drawImage(C, 0, 0); c.restore(); }
     ctx.globalAlpha = a; ctx.drawImage(C, 0, 0); ctx.globalAlpha = 1;
     ctx.setTransform(S, 0, 0, S, -840 * S, -460 * S); breath(1);
     ctx.save(); ctx.beginPath(); ctx.rect(840, 573, 100, 40); ctx.clip(); ctx.translate(0, 1072); ctx.scale(1, -1); breath(0.32); ctx.restore();
@@ -2934,7 +3039,9 @@ class SeasonsScene {
       this.snowA[i] = Math.max(0, Math.min(1, this.snowA[i] + (on ? dt / 0.7 : -dt / 1.2)));
       const sa = this.snowA[i], fa = sa * sa * (3 - 2 * sa);
 
-      const ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      const ctx = cv.getContext('2d');
+      if (fa <= 0.01 && !cv._ink) return;   // hidden and already blank: no redraw
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); cv._ink = fa > 0.01;
       const S = cv.width / 80; ctx.setTransform(S, 0, 0, S, -380 * S, -465 * S);
       if (fa > 0.01) {
         const amb = [226, 234, 242];
@@ -3022,7 +3129,7 @@ class SeasonsScene {
   }
   drawSmoke(cv, t, show = true) {
     const dt = Math.min(0.05, this.lastT ? t - this.lastT : 0.016); this.lastT = t;
-    if (!this.warm) { this.warm = true; for (let i = 0; i < 300; i++) this.stepSmoke(0.06, t - 18 + i * 0.06); }
+    if (!this.smokeWarm) { this.smokeWarm = true; for (let i = 0; i < 300; i++) this.stepSmoke(0.06, t - 18 + i * 0.06); }
     this.stepSmoke(dt, t);
     if (!show) return;
     // one soft dot (the puff's radial gradient at full strength), drawn scaled and faded per puff: the same picture
@@ -3134,7 +3241,7 @@ class SeasonsScene {
     el.addEventListener('pointerleave', this.onLeave);
     el.addEventListener('wheel', this.onWheel, { passive: false });
     this.siteIntro();
-    setTimeout(() => { this.warm = true; }, 4000);   // after the intro: prepare the falling-leaf colors in the background
+    setTimeout(() => { this.warm = true; this.prewarm(); }, 4000);   // after the intro: get the other seasons ready in the background
     this.tallyLoad();
     el.addEventListener('pointerdown', this.onDown); el.addEventListener('pointermove', this.onMove);
     el.addEventListener('pointerup', this.onUp); el.addEventListener('pointercancel', this.onUp);
